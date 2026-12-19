@@ -1,4 +1,4 @@
-{
+window.POLISH_HUB_DATA = {
   "meta": {
     "title": "Dziennik Języka Polskiego",
     "startDate": "17 lipca 2025",
@@ -44,7 +44,7 @@
         { "pl": "Dużo śpię.", "en": "I sleep a lot." }
       ],
       "notes": [
-        "Note on sentence 7: 'Popieram' literally means 'I support'—natural in Polish for political alignment."
+        "Note on sentence 7: 'Popieram' literally means 'I support' — natural in Polish for political alignment."
       ]
     },
     {
@@ -366,7 +366,7 @@
         { "pl": "Jeśli się nie mylę, właśnie to było głównym powodem tej zmiany.", "en": "If I am not mistaken, that was precisely the main reason for this change." }
       ],
       "notes": [
-        "Nie ma pokrycia w danych: literally 'has no coverage in the data'—much more natural than literal translations.",
+        "Nie ma pokrycia w danych: literally 'has no coverage in the data' — much more natural than literal translations.",
         "Kwestia + Genitive: kwestia emocji (a matter of emotion), kwestia czasu (a matter of time).",
         "Opierać się na + Locative: na błędnym założeniu (on a false assumption), na faktach (on facts).",
         "Samo istnienie: putting samo/sam/sama before a noun means 'the mere...'."
@@ -619,11 +619,11 @@
     { "pl": "kawa", "en": "coffee", "category": "Food & Traditions", "source": "lingvist" },
     { "pl": "test", "en": "test", "category": "Communication & Ideas", "source": "lingvist" },
     { "pl": "życie", "en": "life", "category": "Feelings & Life", "source": "lingvist" },
-    { "pl": "firma", "en": "company", "category": "Politics, Economics & Law", "source": "lingvist" },
+    { "pl": "firma", "en": "company", "category": "Economics, Politics & Law", "source": "lingvist" },
     { "pl": "grupa", "en": "group", "category": "Communication & Ideas", "source": "lingvist" },
     { "pl": "rzecz", "en": "thing", "category": "Communication & Ideas", "source": "lingvist" },
     { "pl": "ogień", "en": "fire", "category": "Home, Places & Time", "source": "lingvist" },
-    { "pl": "problem", "en": "problem", "category": "Politics, Economics & Law", "source": "lingvist" },
+    { "pl": "problem", "en": "problem", "category": "Economics, Politics & Law", "source": "lingvist" },
     { "pl": "to", "en": "it / this", "category": "Pronouns & Greetings", "source": "lingvist" },
     { "pl": "oni", "en": "they", "category": "Pronouns & Greetings", "source": "lingvist" },
     { "pl": "my", "en": "we", "category": "Pronouns & Greetings", "source": "lingvist" },
@@ -736,14 +736,14 @@
     { "pl": "łazienka / kuchnia", "en": "bathroom / kitchen", "category": "Home, Places & Time", "source": "inferred" },
     { "pl": "herbata / chleb / piwo", "en": "tea / bread / beer", "category": "Food & Traditions", "source": "inferred" },
     { "pl": "film / pogoda", "en": "movie / weather", "category": "Home, Places & Time", "source": "inferred" },
-    { "pl": "państwo", "en": "state", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "społeczeństwo", "en": "society", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "polityka / polityk / partia", "en": "politics / politician / party", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "decyzja", "en": "decision", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "sytuacja", "en": "situation", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "rozwój", "en": "growth / development", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "możliwość", "en": "opportunity", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "granica", "en": "limit / border", "category": "Politics, Economics & Law", "source": "inferred" },
-    { "pl": "kontrola", "en": "oversight / control", "category": "Politics, Economics & Law", "source": "inferred" }
+    { "pl": "państwo", "en": "state", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "społeczeństwo", "en": "society", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "polityka / polityk / partia", "en": "politics / politician / party", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "decyzja", "en": "decision", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "sytuacja", "en": "situation", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "rozwój", "en": "growth / development", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "możliwość", "en": "opportunity", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "granica", "en": "limit / border", "category": "Economics, Politics & Law", "source": "inferred" },
+    { "pl": "kontrola", "en": "oversight / control", "category": "Economics, Politics & Law", "source": "inferred" }
   ]
-}
+};
