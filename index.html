@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dziennik Języka Polskiego — Polish Learning Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="#lessons" class="brand-link">
+          <h1 id="site-title">Dziennik Języka Polskiego</h1>
+        </a>
+        <div class="brand-meta" id="site-meta"></div>
+      </div>
+      <div class="header-controls">
+        <div class="recall-group" role="group" aria-label="Recall mode">
+          <button class="recall-btn active" data-recall="off" title="Show both Polish and English">Normal</button>
+          <button class="recall-btn" data-recall="pl-en" title="Blur English (reading recall)">PL→EN</button>
+          <button class="recall-btn" data-recall="en-pl" title="Blur Polish (speaking/writing recall)">EN→PL</button>
+        </div>
+        <button id="theme-toggle" class="btn btn-sm" title="Toggle Dark Mode">Dark</button>
+      </div>
+    </div>
+
+    <div class="audio-bar" aria-label="Polish Audio Controls">
+      <span class="audio-label">🔊 Audio:</span>
+      <select id="voice-select" aria-label="Polish voice picker"></select>
+      <select id="speed-select" aria-label="Playback speed">
+        <option value="0.75">0.75×</option>
+        <option value="0.9" selected>0.9×</option>
+        <option value="1">1.0×</option>
+        <option value="1.15">1.15×</option>
+      </select>
+      <label class="mp3-toggle" title="Try playing custom MP3 files from audio/ folder before falling back to browser voice">
+        <input type="checkbox" id="mp3-mode-toggle" />
+        <span>Try <code>audio/</code> MP3</span>
+      </label>
+      <button id="stop-audio-btn" class="btn btn-sm" title="Stop speaking (Esc)">Stop</button>
+      <span id="audio-status" class="audio-status"></span>
+    </div>
+
+    <div class="search-row">
+      <input type="search" id="global-search" placeholder="Search Polish, English, notes, roots, or patterns... (press /)" autocomplete="off" />
+      <div class="stats-bar" id="stats-bar"></div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="lessons" role="tab">Lessons</button>
+      <button class="tab" data-tab="vocab" role="tab">Vocab Bank</button>
+      <button class="tab" data-tab="quiz" role="tab">Quiz</button>
+      <button class="tab" data-tab="test" role="tab">Level Test</button>
+      <button class="tab" data-tab="profile" role="tab">Moja Polska</button>
+      <button class="tab" data-tab="builder" role="tab">Builder &amp; Sync</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="load-error" class="load-error hidden"></div>
+
+    <!-- LESSONS TAB -->
+    <section id="tab-lessons" class="tab-panel active">
+      <details class="mission-card">
+        <summary>
+          <strong>Moja Misja</strong> — <span id="goal-pl" class="pl-accent"></span>
+        </summary>
+        <div class="mission-body">
+          <p><strong>Goal:</strong> <span id="goal-pl-full"></span> <span class="en-sub" id="goal-en-full"></span></p>
+          <p><strong>Idea:</strong> <span id="idea-pl-full"></span> <span class="en-sub" id="idea-en-full"></span></p>
+          <blockquote id="mission-pl"></blockquote>
+          <p class="en-sub" id="mission-en"></p>
+        </div>
+      </details>
+
+      <div class="filter-bar">
+        <div class="chip-row" id="category-filters"></div>
+        <div class="chip-row secondary-chips" id="pattern-filters"></div>
+      </div>
+
+      <div class="lessons-layout">
+        <aside class="lesson-sidebar" id="lesson-sidebar"></aside>
+        <article class="lesson-view" id="lesson-view"></article>
+      </div>
+    </section>
+
+    <!-- VOCAB TAB -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="filter-bar">
+        <div class="chip-row" id="vocab-source-filters"></div>
+        <div class="chip-row secondary-chips" id="vocab-cat-filters"></div>
+        <div id="vocab-active-filter" class="active-filter-banner hidden"></div>
+      </div>
+      <div id="vocab-related-sentences" class="related-sentences-card hidden"></div>
+      <div class="vocab-summary" id="vocab-summary"></div>
+      <div class="table-wrap">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Polish</th>
+              <th>English</th>
+              <th>Category</th>
+              <th>Root / Unit</th>
+              <th>Source</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONTEXT FILL-IN-THE-BLANK QUIZ TAB -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card quiz-controls-card">
+        <div class="quiz-controls">
+          <label>Source:
+            <select id="quiz-scope"></select>
+          </label>
+          <label>Mode:
+            <select id="quiz-mode">
+              <option value="choice">Multiple Choice</option>
+              <option value="type">Type It In</option>
+            </select>
+          </label>
+          <button id="quiz-new-btn" class="btn btn-primary">New Question</button>
+          <button id="quiz-reset-score-btn" class="btn btn-sm">Reset Score</button>
+        </div>
+        <div class="quiz-stats" id="quiz-stats"></div>
+      </div>
+      <div class="card quiz-card" id="quiz-stage"></div>
+    </section>
+
+    <!-- A2 PLACEMENT & PROGRESS LEVEL TEST TAB -->
+    <section id="tab-test" class="tab-panel">
+      <div class="card">
+        <h2>A2 Placement &amp; Progress Check</h2>
+        <p class="helper-text">
+          24 original questions across Vocabulary (8), Grammar Patterns (10), and Reading Comprehension (6).
+          This is an informal self-check to track your progress within A2 — not an official CEFR exam.
+        </p>
+        <div class="btn-row">
+          <button id="start-test-btn" class="btn btn-primary">Start New Attempt</button>
+          <button id="clear-test-history-btn" class="btn btn-sm">Clear History</button>
+        </div>
+      </div>
+      <div id="test-container"></div>
+      <div class="card" id="test-history-card">
+        <h3>Saved Score History</h3>
+        <div id="test-history-list"></div>
+      </div>
+    </section>
+
+    <!-- MOJA POLSKA & WORKBOOKS TAB -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="card privacy-banner">
+        <strong>Privacy reminder:</strong> If this site is hosted on a public GitHub Pages link, anyone with the URL can read what you export to <code>profile.js</code>. Keep personal details general.
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Moja Polska</h2>
+            <button class="audio-btn" id="play-bio-btn" title="Listen to Polish bio">🔊 Read Bio</button>
+          </div>
+          <form id="profile-form" class="stacked-form">
+            <div class="form-row-2">
+              <label>Name <input type="text" id="prof-name" /></label>
+              <label>Home City <input type="text" id="prof-city" /></label>
+            </div>
+            <div class="form-row-2">
+              <label>Country <input type="text" id="prof-country" /></label>
+              <label>University / School (optional) <input type="text" id="prof-school" placeholder="Optional" /></label>
+            </div>
+            <label>Polish Bio <textarea id="prof-bio-pl" rows="3"></textarea></label>
+            <label>English Bio <textarea id="prof-bio-en" rows="2"></textarea></label>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Places &amp; Travel Lists</h3>
+          <div class="tag-editor" data-list="visitedCities">
+            <label class="tag-editor-label">Cities Visited</label>
+            <div class="chip-list" id="list-visitedCities"></div>
+            <div class="inline-add">
+              <input type="text" id="add-visitedCities" placeholder="e.g., Kraków" />
+              <button type="button" class="btn btn-sm" data-add-list="visitedCities">Add</button>
+            </div>
+          </div>
+          <div class="tag-editor" data-list="wishlistCities">
+            <label class="tag-editor-label">Wishlist (Want to Visit)</label>
+            <div class="chip-list" id="list-wishlistCities"></div>
+            <div class="inline-add">
+              <input type="text" id="add-wishlistCities" placeholder="e.g., Gdańsk, Wrocław" />
+              <button type="button" class="btn btn-sm" data-add-list="wishlistCities">Add</button>
+            </div>
+          </div>
+          <div class="tag-editor" data-list="favoritePlaces">
+            <label class="tag-editor-label">Favorite Spots</label>
+            <div class="chip-list" id="list-favoritePlaces"></div>
+            <div class="inline-add">
+              <input type="text" id="add-favoritePlaces" placeholder="e.g., Park Poniatowskiego" />
+              <button type="button" class="btn btn-sm" data-add-list="favoritePlaces">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="workbook-tracker-card">
+        <div class="card-header-row">
+          <div>
+            <h2>Krok po kroku 1 &amp; 2 Tracker</h2>
+            <p class="helper-text">Click any unit to cycle: Not Started → In Progress → Done. Click a book filter badge to see tagged vocab.</p>
+          </div>
+        </div>
+        <div id="workbook-tracker"></div>
+      </div>
+    </section>
+
+    <!-- BUILDER & SYNC TAB -->
+    <section id="tab-builder" class="tab-panel">
+      <div class="card contribution-banner" id="contribution-banner">
+        <div class="card-header-row">
+          <div>
+            <h3>Girlfriend / Teacher Contribution Mode</h3>
+            <p class="helper-text">When turned on, every word, sentence, or lesson you add is automatically tagged <strong>From Her</strong> (<code>source: "gf"</code>). Export a small JSON patch file to merge her additions safely.</p>
+          </div>
+          <label class="switch-label">
+            <input type="checkbox" id="gf-mode-toggle" />
+            <span class="switch-pill">From Her Mode</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <div class="card">
+          <h3>Create New Lesson</h3>
+          <form id="add-lesson-form" class="stacked-form">
+            <label>Polish Title <input type="text" id="new-l-title" required placeholder="e.g., U lekarza" /></label>
+            <label>English Title <input type="text" id="new-l-en" required placeholder="e.g., At the doctor" /></label>
+            <div class="form-row-2">
+              <label>Category
+                <select id="new-l-cat"></select>
+              </label>
+              <label>Source
+                <select id="new-l-source">
+                  <option value="notebook">Notebook</option>
+                  <option value="gf">From Her</option>
+                  <option value="krok1">Krok 1</option>
+                  <option value="krok2">Krok 2</option>
+                  <option value="lesson10">Custom / Argumentation</option>
+                </select>
+              </label>
+            </div>
+            <label>Krok Unit Tag (optional) <input type="text" id="new-l-krok" placeholder="e.g., Krok 1 • Unit 8" /></label>
+            <label>Notes (optional) <input type="text" id="new-l-note" placeholder="Grammar hint or teacher note" /></label>
+            <label>Batch-Paste Sentences <span class="helper-text">(Use <code>Polish | English</code> per line, OR alternating lines)</span>
+              <textarea id="new-l-batch" rows="6" placeholder="Ile to kosztuje? | How much does it cost?&#10;Zapłacę kartą. | I'll pay by card."></textarea>
+            </label>
+            <div class="helper-text" id="batch-preview">0 sentences detected</div>
+            <button type="submit" class="btn btn-primary">Create Lesson</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Add Word</h3>
+          <form id="add-word-form" class="stacked-form">
+            <label>Polish <input type="text" id="new-w-pl" required placeholder="e.g., wniosek" /></label>
+            <label>English <input type="text" id="new-w-en" required placeholder="e.g., conclusion" /></label>
+            <div class="form-row-2">
+              <label>Category <input type="text" id="new-w-cat" list="vocab-cat-list" required placeholder="e.g., Everyday Life" /></label>
+              <label>Source
+                <select id="new-w-source">
+                  <option value="notebook">Notebook</option>
+                  <option value="gf">From Her</option>
+                  <option value="krok1">Krok 1</option>
+                  <option value="krok2">Krok 2</option>
+                  <option value="lingvist">Lingvist</option>
+                  <option value="lesson10">Lesson 10</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>Root Note (optional) <input type="text" id="new-w-root" placeholder="e.g., czyn- (przyczyna)" /></label>
+              <label>Root Family Key (optional) <input type="text" id="new-w-rf" placeholder="e.g., czyn-" /></label>
+            </div>
+            <label>Krok Unit Tag (optional) <input type="text" id="new-w-krok" placeholder="e.g., Krok 1 • Unit 8" /></label>
+            <button type="submit" class="btn btn-primary">Add Word</button>
+          </form>
+          <datalist id="vocab-cat-list"></datalist>
+        </div>
+
+        <div class="card">
+          <h3>Add Sentence to Existing Lesson</h3>
+          <form id="add-sentence-form" class="stacked-form">
+            <label>Lesson <select id="new-s-lesson"></select></label>
+            <label>Polish Sentence <textarea id="new-s-pl" rows="2" required placeholder="Write the Polish sentence..."></textarea></label>
+            <label>English Translation <textarea id="new-s-en" rows="2" required placeholder="Write the English meaning..."></textarea></label>
+            <div class="form-row-2">
+              <label>Source
+                <select id="new-s-source">
+                  <option value="notebook">Notebook</option>
+                  <option value="gf">From Her</option>
+                  <option value="krok1">Krok 1</option>
+                  <option value="krok2">Krok 2</option>
+                </select>
+              </label>
+              <label>Pattern Tag (optional)
+                <input type="text" id="new-s-pattern" list="pattern-datalist" placeholder="e.g., kwestia + Gen." />
+              </label>
+            </div>
+            <label>Teacher / Grammar Note (optional) <input type="text" id="new-s-note" placeholder="Optional explanation..." /></label>
+            <button type="submit" class="btn btn-primary">Add Sentence</button>
+          </form>
+          <datalist id="pattern-datalist"></datalist>
+        </div>
+
+        <div class="card sync-card">
+          <h3>Sync, Patch &amp; Permanent Export</h3>
+          <p class="helper-text">Edits save instantly in this browser (<code>localStorage</code>). Use a <strong>JSON Patch</strong> to exchange only new additions, or download the updated JS files to replace in GitHub.</p>
+
+          <div class="sync-group">
+            <strong>1. Share / Merge Additions (Patch)</strong>
+            <div class="btn-row">
+              <button id="export-patch-btn" class="btn btn-primary">Export Patch (.json)</button>
+              <label class="btn file-btn">
+                Import Patch (.json)
+                <input type="file" id="import-patch-input" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="sync-group">
+            <strong>2. Permanent GitHub Backup (Split Files)</strong>
+            <div class="btn-row">
+              <button id="export-lessons-btn" class="btn">Download lessons.js</button>
+              <button id="export-vocab-btn" class="btn">Download vocab.js</button>
+              <button id="export-profile-btn" class="btn">Download profile.js</button>
+            </div>
+          </div>
+
+          <div class="sync-group">
+            <strong>3. Reset Local Data</strong>
+            <div class="btn-row">
+              <button id="reset-local-btn" class="btn btn-danger">Clear Browser Additions</button>
+            </div>
+          </div>
+
+          <div class="sync-status" id="sync-status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shortcuts">
+      Shortcuts: <kbd>/</kbd> Search · <kbd>Space</kbd> Cycle Recall Mode · <kbd>↑</kbd>/<kbd>↓</kbd> Prev/Next Lesson · <kbd>Esc</kbd> Stop Audio / Clear Focus
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="profile.js"></script>
+  <script src="lessons.js"></script>
+  <script src="vocab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
