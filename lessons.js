@@ -187,8 +187,7 @@ window.POLISH_HUB_LESSONS = [
         "pl": "Chciałbyś kiedyś mieszkać w innym kraju?",
         "en": "Would you like to live in another country someday?",
         "patterns": [
-          "chciałbym / chciałbyś",
-          "Formal / Informal"
+          "chciałbym / chciałbyś"
         ]
       }
     ],
@@ -548,10 +547,7 @@ window.POLISH_HUB_LESSONS = [
       },
       {
         "pl": "Dziękuję za zaproszenie. — Nie ma za co.",
-        "en": "Thank you for the invitation. — You're welcome.",
-        "patterns": [
-          "nie mam / nie ma + Gen."
-        ]
+        "en": "Thank you for the invitation. — You're welcome."
       },
       {
         "pl": "Proszę, usiądź tutaj / tam. — Dobrze.",

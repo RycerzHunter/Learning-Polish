@@ -1,22 +1,27 @@
 (() => {
   "use strict";
 
-  // ── 1. CHECK SPLIT DATA FILES ──────────────────────────────────────────────
+  // ── 1. CHECK ALL 4 SPLIT DATA FILES ────────────────────────────────────────
   const missing = [];
   if (!window.POLISH_HUB_PROFILE) missing.push("profile.js");
   if (!window.POLISH_HUB_LESSONS) missing.push("lessons.js");
   if (!window.POLISH_HUB_VOCAB) missing.push("vocab.js");
+  if (!window.POLISH_HUB_READING) missing.push("reading.js");
   if (missing.length) {
     const errEl = document.getElementById("load-error");
     if (errEl) {
-      errEl.textContent = `Could not load ${missing.join(", ")}. Make sure all 6 files sit in the same folder with exact lowercase names.`;
+      errEl.textContent = `Could not load ${missing.join(", ")}. Make sure all 7 files sit in the same folder with exact lowercase names.`;
       errEl.classList.remove("hidden");
     }
     return;
   }
 
+  const STORAGE_KEY_V3 = "pl_hub_state_v3";
   const STORAGE_KEY_V2 = "pl_hub_state_v2";
   const STORAGE_KEY_V1 = "pl_hub_overrides_v1";
+  const DAILY_GOAL = 10;
+  const VALID_SPEEDS = ["0.5", "0.65", "0.8", "1", "1.25", "1.5"];
+  const WORD_CHARS = "A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż";
 
   const SOURCE_LABELS = {
     notebook: "Notebook",
@@ -28,265 +33,136 @@
     krok2: "Krok 2"
   };
 
-  const LEVEL_TEST_QUESTIONS = [
-    // Section 1: Vocabulary (8)
-    {
-      section: "vocab",
-      prompt: "Nie mam drobnych, więc zapłacę _____.",
-      options: ["kartą", "paragonem", "kasą", "sklepem"],
-      answer: 0,
-      explain: "'Zapłacić kartą' (Instrumental) means 'to pay by card'."
-    },
-    {
-      section: "vocab",
-      prompt: "W sklepie poprosiłem o _____, bo chcę sprawdzić cenę.",
-      options: ["pokój", "paragon", "rozwój", "zysk"],
-      answer: 1,
-      explain: "'Paragon' is a receipt."
-    },
-    {
-      section: "vocab",
-      prompt: "Po pracy chcę po prostu _____, bo to był długi dzień.",
-      options: ["opisać", "wydawać", "odpocząć", "przewyższać"],
-      answer: 2,
-      explain: "'Odpocząć' means 'to rest / relax'."
-    },
-    {
-      section: "vocab",
-      prompt: "Jeśli chcesz kupić coś taniej, sprawdź, czy jest na _____.",
-      options: ["granicy", "kontroli", "teorii", "promocji"],
-      answer: 3,
-      explain: "'Na promocji' means 'on sale'."
-    },
-    {
-      section: "vocab",
-      prompt: "Trzeba odróżnić przyczynę problemu od jego _____.",
-      options: ["skutków", "wniosków", "teorii", "rozmów"],
-      answer: 0,
-      explain: "'Przyczyna' (cause) contrasts with 'skutek / skutki' (effects/outcomes)."
-    },
-    {
-      section: "vocab",
-      prompt: "Ta teoria brzmi logicznie, ale nie ma _____ w danych.",
-      options: ["pomysłu", "pokrycia", "spaceru", "smaku"],
-      answer: 1,
-      explain: "'Nie ma pokrycia w danych' is the natural phrase for 'isn't backed by data'."
-    },
-    {
-      section: "vocab",
-      prompt: "Moim zdaniem kluczowym _____ jest tutaj kontekst historyczny.",
-      options: ["zegarem", "przystankiem", "czynnikiem", "smakiem"],
-      answer: 2,
-      explain: "'Czynnik' means 'factor' (here Instrumental: 'kluczowym czynnikiem')."
-    },
-    {
-      section: "vocab",
-      prompt: "Podsumowując, koszty _____ potencjalne korzyści.",
-      options: ["oglądają", "wspierają", "szukają", "przewyższają"],
-      answer: 3,
-      explain: "'Przewyższać' means 'to outweigh / exceed'."
-    },
+  // Verified prefix-aware / explicit root-family regexes (Unicode-safe boundaries)
+  const ROOT_REGEX_OVERRIDES = {
+    "czyn-": `(?:czynnik|przyczyn|czyn)[${WORD_CHARS}]*`,
+    "ży-": `(?:życi|żyć|żyj|żył|żyw|przeży)[${WORD_CHARS}]*`,
+    "znaj-/zna-": `(?:zna(?:ć|m|sz|my|cie|ł|n)|poznam|pozna|znajom|uzna|ozna)[${WORD_CHARS}]*`,
+    "mów-/mow-": `(?:mów|rozmow|rozmaw|omów|powied|odpowied)[${WORD_CHARS}]*`,
+    "wiedz-/powied-": `(?:wiedzi|wiem(?![${WORD_CHARS}])|wiesz(?![${WORD_CHARS}])|wie(?![${WORD_CHARS}])|wiemy(?![${WORD_CHARS}])|wiecie(?![${WORD_CHARS}])|powied|odpowied|wypowied)[${WORD_CHARS}]*`,
+    "rob-": `(?:robi|zrobi|robót|przerob|dorob)[${WORD_CHARS}]*`,
+    "być-": `(?:być|był|będ|bądź)[${WORD_CHARS}]*`
+  };
 
-    // Section 2: Grammar Patterns (10)
-    {
-      section: "grammar",
-      prompt: "Mieszkam w _____ od roku.",
-      options: ["Łodzi", "Łódź", "Łodzią", "Łódzi"],
-      answer: 0,
-      explain: "'w + Locative' changes 'Łódź' to 'w Łodzi'."
-    },
-    {
-      section: "grammar",
-      prompt: "Dzisiaj rano nie mam _____ na kawę.",
-      options: ["czas", "czasu", "czasem", "czasie"],
-      answer: 1,
-      explain: "Negation ('nie mam / nie ma') requires Genitive: 'nie mam czasu'."
-    },
-    {
-      section: "grammar",
-      prompt: "To nie jest kwestia _____, tylko chłodnej kalkulacji.",
-      options: ["emocja", "emocje", "emocji", "emocjom"],
-      answer: 2,
-      explain: "'Kwestia + Genitive' gives 'kwestia emocji' (plural Genitive)."
-    },
-    {
-      section: "grammar",
-      prompt: "Moja opinia opiera się na błędnym _____.",
-      options: ["założenie", "założenia", "założeniem", "założeniu"],
-      answer: 3,
-      explain: "'Opierać się na + Locative' → 'na błędnym założeniu'."
-    },
-    {
-      section: "grammar",
-      prompt: "To, czy pójdziemy na spacer, zależy od _____.",
-      options: ["pogody", "pogoda", "pogodę", "pogodą"],
-      answer: 0,
-      explain: "'Zależeć od + Genitive' → 'od pogody'."
-    },
-    {
-      section: "grammar",
-      prompt: "Wczoraj Anna długo _____ z przyjaciółmi w parku.",
-      options: ["rozmawiał", "rozmawiała", "rozmawiałem", "rozmawiali"],
-      answer: 1,
-      explain: "Past tense feminine singular ends in '-ła' ('Anna rozmawiała')."
-    },
-    {
-      section: "grammar",
-      prompt: "Chciałbym, żebyśmy jutro _____ razem o wszystkim.",
-      options: ["rozmawiamy", "rozmawiać", "porozmawiali", "porozmawiam"],
-      answer: 2,
-      explain: "'Żebyśmy' pairs with past-tense plural form ('żebyśmy porozmawiali')."
-    },
-    {
-      section: "grammar",
-      prompt: "Pytasz formalnie nieznajomą kobietę: „Czy _____ to powtórzyć?”",
-      options: ["możesz", "może pan", "możecie", "może pani"],
-      answer: 3,
-      explain: "Formal singular addressing a woman uses 'czy może pani...'."
-    },
-    {
-      section: "grammar",
-      prompt: "Idę do sklepu, _____ kupić chleb i wodę.",
-      options: ["żeby", "bo", "ale", "więc"],
-      answer: 0,
-      explain: "'Żeby + infinitive' expresses purpose ('in order to')."
-    },
-    {
-      section: "grammar",
-      prompt: "Nie piję kawy _____ cukru.",
-      options: ["dla", "bez", "po", "przy"],
-      answer: 1,
-      explain: "'Bez + Genitive' means 'without' ('bez cukru')."
-    },
+  const PROPER_NOUNS = new Set([
+    "hunter", "łodzi", "łódź", "polsce", "polska", "polską", "polski", "polskiego",
+    "ameryce", "amerykaninem", "mustanga", "konfederacja", "sławomira", "mentzena",
+    "wielkanoc", "krakowa", "kraków", "warszawy", "warszawa", "gdańska", "gdańsk",
+    "tomka", "anna", "marek"
+  ]);
 
-    // Section 3: Reading Comprehension (6 across 3 passages)
-    {
-      section: "reading",
-      passageId: "A",
-      passageTitle: "Text A — Everyday routine",
-      passage: "Marek mieszka w Łodzi i studiuje ekonomię. W tygodniu wstaje wcześnie, uczy się na uczelni i pracuje w biurze blisko centrum. W weekendy nie lubi siedzieć w domu — woli spotkać się z przyjaciółmi na kawę albo iść na długi spacer do parku, jeśli pogoda jest ładna.",
-      prompt: "Co Marek robi w tygodniu?",
-      options: [
-        "Tylko odpoczywa w domu",
-        "Studiuje i pracuje w biurze",
-        "Podróżuje po Polsce",
-        "Uczy języka angielskiego"
-      ],
-      answer: 1,
-      explain: "The text says: 'uczy się na uczelni i pracuje w biurze blisko centrum'."
-    },
-    {
-      section: "reading",
-      passageId: "A",
-      prompt: "Kiedy Marek idzie na spacer do parku?",
-      options: [
-        "Codziennie rano przed pracą",
-        "Tylko wtedy, gdy pada deszcz",
-        "W weekend, jeśli jest ładna pogoda",
-        "W poniedziałek wieczorem"
-      ],
-      answer: 2,
-      explain: "'W weekendy ... iść na długi spacer do parku, jeśli pogoda jest ładna'."
-    },
-    {
-      section: "reading",
-      passageId: "B",
-      passageTitle: "Text B — At the shop",
-      passage: "W sobotę rano Anna poszła do małego sklepu blisko mieszkania. Chciała kupić herbatę i chleb, ale herbata była za droga. Na szczęście znalazła inną na promocji i zapłaciła kartą, bo nie miała gotówki. Na końcu poprosiła o paragon.",
-      prompt: "Dlaczego Anna nie kupiła pierwszej herbaty?",
-      options: [
-        "Była za droga",
-        "Nie było jej w sklepie",
-        "Nie miała czasu",
-        "Produkt był uszkodzony"
-      ],
-      answer: 0,
-      explain: "'herbata była za droga' = the tea was too expensive."
-    },
-    {
-      section: "reading",
-      passageId: "B",
-      prompt: "Jak Anna zapłaciła w sklepie?",
-      options: [
-        "Drobnych miała dużo",
-        "Nie zapłaciła, bo to był prezent",
-        "Gotówką za chleb i kartą za herbatę",
-        "Kartą, bo nie miała gotówki"
-      ],
-      answer: 3,
-      explain: "'zapłaciła kartą, bo nie miała gotówki'."
-    },
-    {
-      section: "reading",
-      passageId: "C",
-      passageTitle: "Text C — Short opinion",
-      passage: "Niektórzy mówią, że niższe podatki zawsze pomagają gospodarce. Jednak w praktyce sytuacja zależy od wielu czynników. Z jednej strony firmy mają więcej pieniędzy na rozwój, ale z drugiej państwo może mieć mniejsze dochody na ważne usługi. Dlatego przed decyzją warto spojrzeć na dane, a nie tylko na emocje.",
-      prompt: "Co według tekstu wpływa na efekt niższych podatków?",
-      options: [
-        "Tylko opinia jednego polityka",
-        "Wiele różnych czynników",
-        "Wyłącznie pogoda w kraju",
-        "Ceny biletów w kinie"
-      ],
-      answer: 1,
-      explain: "'sytuacja zależy od wielu czynników' = it depends on many factors."
-    },
-    {
-      section: "reading",
-      passageId: "C",
-      prompt: "Co autor radzi zrobić przed podjęciem decyzji?",
-      options: [
-        "Zawsze podnosić wszystkie podatki",
-        "Ignorować dochody państwa",
-        "Spojrzeć na dane zamiast tylko na emocje",
-        "Słuchać tylko prostych haseł"
-      ],
-      answer: 2,
-      explain: "'warto spojrzeć na dane, a nie tylko na emocje'."
-    }
-  ];
+  const QUIZ_STOPWORDS = new Set([
+    "jest", "są", "będzie", "było", "był", "była", "nie", "tak", "czy", "albo",
+    "ale", "więc", "dla", "bez", "pod", "nad", "przy", "przed", "przez", "jako",
+    "tego", "tej", "tym", "tę", "ten", "ta", "to", "już", "jeszcze", "tutaj", "tam",
+    "może", "tylko", "żeby", "który", "która", "które", "bardzo", "trochę", "się",
+    "mnie", "tobie", "tobą", "ciebie", "nami", "wami", "jaki", "jakie", "gdzie", "kiedy",
+    "sobie", "moim", "mojej", "naszej", "nasze", "pana", "pani", "państwa", "oraz"
+  ]);
 
-  // ── 2. LOAD & MERGE STATE (with v1 migration) ──────────────────────────────
+  // ── 2. DATE & STORAGE HELPERS (with v2 + v1 migration) ─────────────────────
   const clone = (x) => JSON.parse(JSON.stringify(x));
+
+  function localDateStr(offsetDays = 0) {
+    const d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function defaultStore() {
+    return {
+      addedLessons: [],
+      addedWords: [],
+      addedSentences: [],
+      completedLessons: {},
+      flaggedSentences: {},
+      flaggedWords: {},
+      workbookProgress: {},
+      profileOverrides: null,
+      testHistory: [],
+      quizStats: { right: 0, total: 0, streak: 0 },
+      dailyLog: { date: localDateStr(), count: 0, lastCompletedDate: "", streak: 0 },
+      dirtyFlags: { lessons: false, vocab: false, profile: false },
+      audioPrefs: { speed: "1", voiceURI: "" },
+      dark: false
+    };
+  }
 
   function loadStore() {
     let raw = null;
-    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY_V2) || "null"); } catch { raw = null; }
+    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY_V3) || "null"); } catch { raw = null; }
+
     if (!raw) {
-      raw = {
-        addedLessons: [],
-        addedWords: [],
-        addedSentences: [],
-        completedLessons: {},
-        flaggedSentences: {},
-        flaggedWords: {},
-        workbookProgress: {},
-        profileOverrides: null,
-        testHistory: [],
-        quizStats: { right: 0, total: 0, streak: 0 },
-        audioPrefs: { speed: "0.9", voiceURI: "", tryMp3: false },
-        dark: false
-      };
-      // Migrate from v1 if present
-      try {
-        const v1 = JSON.parse(localStorage.getItem(STORAGE_KEY_V1) || "null");
-        if (v1) {
-          if (Array.isArray(v1.addedWords)) raw.addedWords = v1.addedWords;
-          if (Array.isArray(v1.addedSentences)) raw.addedSentences = v1.addedSentences;
-          if (typeof v1.dark === "boolean") raw.dark = v1.dark;
+      // Try v2 migration
+      let v2 = null;
+      try { v2 = JSON.parse(localStorage.getItem(STORAGE_KEY_V2) || "null"); } catch { v2 = null; }
+      raw = defaultStore();
+
+      if (v2 && typeof v2 === "object") {
+        if (Array.isArray(v2.addedLessons)) raw.addedLessons = v2.addedLessons;
+        if (Array.isArray(v2.addedWords)) raw.addedWords = v2.addedWords;
+        if (Array.isArray(v2.addedSentences)) raw.addedSentences = v2.addedSentences;
+        if (v2.completedLessons && typeof v2.completedLessons === "object") raw.completedLessons = v2.completedLessons;
+        if (v2.flaggedSentences && typeof v2.flaggedSentences === "object") raw.flaggedSentences = v2.flaggedSentences;
+        if (v2.flaggedWords && typeof v2.flaggedWords === "object") raw.flaggedWords = v2.flaggedWords;
+        if (v2.workbookProgress && typeof v2.workbookProgress === "object") raw.workbookProgress = v2.workbookProgress;
+        if (v2.profileOverrides && typeof v2.profileOverrides === "object") raw.profileOverrides = v2.profileOverrides;
+        if (Array.isArray(v2.testHistory)) raw.testHistory = v2.testHistory;
+        if (v2.quizStats && typeof v2.quizStats === "object") raw.quizStats = v2.quizStats;
+        if (typeof v2.dark === "boolean") raw.dark = v2.dark;
+        if (v2.audioPrefs && typeof v2.audioPrefs === "object") {
+          raw.audioPrefs.voiceURI = String(v2.audioPrefs.voiceURI || "");
+          raw.audioPrefs.speed = String(v2.audioPrefs.speed || "1");
         }
-      } catch { /* ignore */ }
+        // Mark dirty if user already had local additions or profile overrides
+        raw.dirtyFlags.lessons = raw.addedLessons.length > 0 || raw.addedSentences.length > 0;
+        raw.dirtyFlags.vocab = raw.addedWords.length > 0;
+        raw.dirtyFlags.profile = Boolean(raw.profileOverrides);
+      } else {
+        // Try v1 migration (properly converting object-shaped addedSentences!)
+        try {
+          const v1 = JSON.parse(localStorage.getItem(STORAGE_KEY_V1) || "null");
+          if (v1 && typeof v1 === "object") {
+            if (Array.isArray(v1.addedWords)) raw.addedWords = v1.addedWords;
+            if (Array.isArray(v1.addedSentences)) {
+              raw.addedSentences = v1.addedSentences;
+            } else if (v1.addedSentences && typeof v1.addedSentences === "object") {
+              Object.entries(v1.addedSentences).forEach(([lessonId, arr]) => {
+                if (Array.isArray(arr)) {
+                  arr.forEach((s) => {
+                    if (s && s.pl && s.en) raw.addedSentences.push({ lessonId, pl: s.pl, en: s.en });
+                  });
+                }
+              });
+            }
+            if (typeof v1.dark === "boolean") raw.dark = v1.dark;
+            raw.dirtyFlags.lessons = raw.addedSentences.length > 0;
+            raw.dirtyFlags.vocab = raw.addedWords.length > 0;
+          }
+        } catch { /* ignore */ }
+      }
     }
+
+    // Normalize missing fields & snap audio speed to valid dropdown options
+    const base = defaultStore();
     raw.addedLessons = Array.isArray(raw.addedLessons) ? raw.addedLessons : [];
     raw.addedWords = Array.isArray(raw.addedWords) ? raw.addedWords : [];
     raw.addedSentences = Array.isArray(raw.addedSentences) ? raw.addedSentences : [];
-    raw.completedLessons = raw.completedLessons || {};
-    raw.flaggedSentences = raw.flaggedSentences || {};
-    raw.flaggedWords = raw.flaggedWords || {};
-    raw.workbookProgress = raw.workbookProgress || {};
+    raw.completedLessons = raw.completedLessons && typeof raw.completedLessons === "object" ? raw.completedLessons : {};
+    raw.flaggedSentences = raw.flaggedSentences && typeof raw.flaggedSentences === "object" ? raw.flaggedSentences : {};
+    raw.flaggedWords = raw.flaggedWords && typeof raw.flaggedWords === "object" ? raw.flaggedWords : {};
+    raw.workbookProgress = raw.workbookProgress && typeof raw.workbookProgress === "object" ? raw.workbookProgress : {};
     raw.testHistory = Array.isArray(raw.testHistory) ? raw.testHistory : [];
-    raw.quizStats = raw.quizStats || { right: 0, total: 0, streak: 0 };
-    raw.audioPrefs = raw.audioPrefs || { speed: "0.9", voiceURI: "", tryMp3: false };
+    raw.quizStats = Object.assign({}, base.quizStats, raw.quizStats || {});
+    raw.dailyLog = Object.assign({}, base.dailyLog, raw.dailyLog || {});
+    raw.dirtyFlags = Object.assign({}, base.dirtyFlags, raw.dirtyFlags || {});
+    raw.audioPrefs = Object.assign({}, base.audioPrefs, raw.audioPrefs || {});
+    if (!VALID_SPEEDS.includes(String(raw.audioPrefs.speed))) {
+      raw.audioPrefs.speed = "1";
+    }
     return raw;
   }
 
@@ -294,84 +170,24 @@
   let DATA = null;
 
   function saveStore() {
-    localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(store));
-  }
-
-  function rebuildData() {
-    const profileBase = clone(window.POLISH_HUB_PROFILE);
-    if (store.profileOverrides) {
-      profileBase.profile = Object.assign({}, profileBase.profile, store.profileOverrides);
+    try {
+      localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(store));
+    } catch {
+      // Ignore storage quota or private-mode restrictions
     }
-    const lessons = clone(window.POLISH_HUB_LESSONS);
-    store.addedLessons.forEach((nl) => {
-      if (!lessons.some((l) => l.id === nl.id)) lessons.push(clone(nl));
-    });
-    store.addedSentences.forEach((s) => {
-      const target = lessons.find((l) => l.id === s.lessonId);
-      if (target) {
-        target.sentences.push({
-          pl: s.pl,
-          en: s.en,
-          source: s.source || undefined,
-          patterns: s.patterns || undefined,
-          note: s.note || undefined,
-          isAdded: true
-        });
-      }
-    });
-    const vocab = clone(window.POLISH_HUB_VOCAB);
-    store.addedWords.forEach((w) => vocab.push(clone(w)));
-
-    DATA = {
-      meta: profileBase.meta,
-      categories: profileBase.categories,
-      profile: profileBase.profile,
-      workbooks: profileBase.workbooks,
-      lessons,
-      vocab
-    };
   }
-  rebuildData();
 
-  // ── 3. UI STATE ────────────────────────────────────────────────────────────
-  const ui = {
-    tab: "lessons",
-    category: "All",
-    patternFilter: null,
-    lessonReviewOnly: false,
-    activeLessonId: DATA.lessons[0]?.id || "",
-    vocabSource: "all",
-    vocabCat: "All",
-    vocabRoot: null,
-    vocabUnit: null,
-    vocabReviewOnly: false,
-    search: "",
-    recall: "off",
-    gfMode: false,
-    quizCurrent: null,
-    quizAnswered: false,
-    quizFeedback: null,
-    testActive: false,
-    testSubmitted: false,
-    testAnswers: {}
-  };
-
-  // ── 4. UTILITIES ───────────────────────────────────────────────────────────
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
   const norm = (s) => String(s ?? "").toLowerCase().trim();
-
-  function sentKey(lessonId, idx) {
-    return `${lessonId}::${idx}`;
-  }
-
-  function wordKey(w) {
-    return `${norm(w.pl)}||${norm(w.en)}`;
-  }
+  const escapeRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const sentKey = (lessonId, idx) => `${lessonId}::${idx}`;
+  const wordKey = (w) => `${norm(w.pl)}||${norm(w.en)}`;
 
   function slugify(s) {
     return String(s || "item")
@@ -382,6 +198,99 @@
       .replace(/^-|-$/g, "") || "item";
   }
 
+  function rebuildData() {
+    const profileBase = clone(window.POLISH_HUB_PROFILE);
+    if (store.profileOverrides && typeof store.profileOverrides === "object") {
+      profileBase.profile = Object.assign({}, profileBase.profile, store.profileOverrides);
+    }
+
+    const lessons = clone(window.POLISH_HUB_LESSONS);
+    const seenLessonIds = new Set(lessons.map((l) => l.id));
+    store.addedLessons.forEach((nl) => {
+      if (nl && nl.id && !seenLessonIds.has(nl.id)) {
+        lessons.push(clone(nl));
+        seenLessonIds.add(nl.id);
+      }
+    });
+
+    // Deduplicate addedSentences against base + already merged lessons
+    store.addedSentences.forEach((s) => {
+      if (!s || !s.lessonId || !s.pl || !s.en) return;
+      const target = lessons.find((l) => l.id === s.lessonId);
+      if (!target) return;
+      const dup = target.sentences.some((ex) => norm(ex.pl) === norm(s.pl) && norm(ex.en) === norm(s.en));
+      if (!dup) {
+        target.sentences.push({
+          pl: s.pl,
+          en: s.en,
+          source: s.source || undefined,
+          patterns: s.patterns || undefined,
+          note: s.note || undefined,
+          isAdded: true
+        });
+      }
+    });
+
+    // Deduplicate addedWords against base vocab
+    const vocab = clone(window.POLISH_HUB_VOCAB);
+    const seenWordKeys = new Set(vocab.map((w) => wordKey(w)));
+    store.addedWords.forEach((w) => {
+      if (!w || !w.pl || !w.en) return;
+      const k = wordKey(w);
+      if (!seenWordKeys.has(k)) {
+        vocab.push(clone(w));
+        seenWordKeys.add(k);
+      }
+    });
+
+    const reading = clone(window.POLISH_HUB_READING);
+
+    DATA = {
+      meta: profileBase.meta,
+      categories: profileBase.categories,
+      profile: profileBase.profile,
+      workbooks: profileBase.workbooks,
+      lessons,
+      vocab,
+      passages: Array.isArray(reading.passages) ? reading.passages : [],
+      grammarPatterns: Array.isArray(reading.grammarPatterns) ? reading.grammarPatterns : [],
+      a2Test: Array.isArray(reading.a2Test) ? reading.a2Test : []
+    };
+  }
+  rebuildData();
+
+  // ── 3. UI STATE ────────────────────────────────────────────────────────────
+  const ui = {
+    tab: "lessons",
+    practiceMode: "blank", // "blank" | "cards"
+    category: "All",
+    patternFilter: null,
+    lessonReviewOnly: false,
+    activeLessonId: DATA.lessons[0]?.id || "",
+    vocabSource: "all",
+    vocabCat: "All",
+    vocabRoot: null,
+    vocabUnit: null,
+    vocabReviewOnly: false,
+    readingTopic: "All",
+    readingAnswers: {},
+    readingShowEn: {},
+    search: "",
+    recall: "off",
+    gfMode: false,
+    quizCurrent: null,
+    quizAnswered: false,
+    quizFeedback: null,
+    cardDeck: [],
+    cardMastered: 0,
+    cardFlipped: false,
+    cardCustomList: null,
+    testActive: false,
+    testSubmitted: false,
+    testAnswers: {}
+  };
+
+  // ── 4. UTILITIES, DAILY GOAL & DIRTY INDICATORS ────────────────────────────
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -397,10 +306,72 @@
     return `<span class="badge badge-${esc(key)}">${esc(SOURCE_LABELS[key] || key)}</span>`;
   }
 
+  function syncDailyDay() {
+    const today = localDateStr();
+    const yest = localDateStr(-1);
+    if (store.dailyLog.date !== today) {
+      store.dailyLog.date = today;
+      store.dailyLog.count = 0;
+    }
+    if (store.dailyLog.lastCompletedDate && store.dailyLog.lastCompletedDate !== today && store.dailyLog.lastCompletedDate !== yest) {
+      store.dailyLog.streak = 0;
+    }
+  }
+
+  function logStudyAction(amount = 1) {
+    syncDailyDay();
+    const today = localDateStr();
+    const yest = localDateStr(-1);
+    store.dailyLog.count += amount;
+    if (store.dailyLog.count >= DAILY_GOAL && store.dailyLog.lastCompletedDate !== today) {
+      store.dailyLog.streak = store.dailyLog.lastCompletedDate === yest
+        ? (store.dailyLog.streak || 0) + 1
+        : 1;
+      store.dailyLog.lastCompletedDate = today;
+      showToast(`Daily goal hit (${DAILY_GOAL}/${DAILY_GOAL})! Streak: ${store.dailyLog.streak}d`);
+    }
+    saveStore();
+    renderHeader();
+  }
+
+  function updateDirtyIndicators() {
+    const df = store.dirtyFlags || {};
+    const anyDirty = Boolean(df.lessons || df.vocab || df.profile);
+    document.getElementById("unsaved-tab-dot")?.classList.toggle("hidden", !anyDirty);
+    document.querySelectorAll("[data-dot]").forEach((el) => {
+      const k = el.dataset.dot;
+      el.classList.toggle("hidden", !df[k]);
+    });
+    const profHint = document.getElementById("profile-unsaved-hint");
+    if (profHint) {
+      if (df.profile) {
+        profHint.textContent = "● Unsaved profile changes in this browser — click Download profile.js to save to GitHub.";
+        profHint.classList.add("dirty");
+      } else {
+        profHint.textContent = "Saves in this browser first; click Download profile.js to update GitHub.";
+        profHint.classList.remove("dirty");
+      }
+    }
+  }
+
   function allPatterns() {
     const set = new Set();
     DATA.lessons.forEach((l) => l.sentences.forEach((s) => (s.patterns || []).forEach((p) => set.add(p))));
     return [...set].sort();
+  }
+
+  function matchesRootFamily(rf, text) {
+    if (!rf) return false;
+    if (ROOT_REGEX_OVERRIDES[rf]) {
+      const rx = new RegExp(`(?<![${WORD_CHARS}])${ROOT_REGEX_OVERRIDES[rf]}`, "i");
+      return rx.test(text);
+    }
+    const prefixes = "(?:przy|roz|przed|prze|nad|pod|nie|od|po|za|na|wy|do|z|o|u|w)?";
+    const stems = rf.split("/").map((p) => p.replace(/-/g, "").trim()).filter((p) => p.length >= 2);
+    return stems.some((st) => {
+      const rx = new RegExp(`(?<![${WORD_CHARS}])${prefixes}${escapeRegExp(st)}`, "i");
+      return rx.test(text);
+    });
   }
 
   function cleanPolishForTTS(text) {
@@ -413,74 +384,147 @@
       .trim();
   }
 
-  // ── 5. AUDIO ENGINE (Web Speech pl-PL + Optional MP3 Folder Fallback) ──────
+  function updateHeaderOffset() {
+    const hdr = document.querySelector(".site-header");
+    if (hdr) {
+      document.documentElement.style.setProperty("--header-h", `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
+    }
+  }
+
+  // ── 5. AUDIO ENGINE (Browser / Microsoft pl-PL Voices + Shadowing Auto-Play) ─
   let polishVoices = [];
-  let activeAudioEl = null;
+  let speakDelayTimer = null;
+  let shadowTimer = null;
+  let shadowToken = 0;
+  let isShadowing = false;
 
   function loadVoices() {
     const sel = document.getElementById("voice-select");
+    const status = document.getElementById("audio-status");
     if (!sel) return;
     if (!("speechSynthesis" in window)) {
       sel.innerHTML = `<option value="">TTS unsupported</option>`;
+      if (status) status.textContent = "Speech Synthesis unavailable in this browser.";
       return;
     }
     const all = window.speechSynthesis.getVoices() || [];
     polishVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("pl"));
     if (!polishVoices.length) {
-      sel.innerHTML = `<option value="">No pl-PL voice installed</option>`;
-      document.getElementById("audio-status").textContent = "No Polish browser voice found.";
+      sel.innerHTML = `<option value="">No pl-PL voice found</option>`;
+      if (status) status.textContent = "Install Polish Text-to-speech in Windows Settings.";
       return;
     }
-    document.getElementById("audio-status").textContent = `${polishVoices.length} Polish voice(s)`;
+    if (status) status.textContent = `${polishVoices.length} Polish voice(s)`;
     sel.innerHTML = polishVoices.map((v) =>
       `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`
     ).join("");
     if (store.audioPrefs.voiceURI && polishVoices.some((v) => v.voiceURI === store.audioPrefs.voiceURI)) {
       sel.value = store.audioPrefs.voiceURI;
+    } else {
+      const preferred = polishVoices.find((v) => /natural|neural|paulina|zofia|marek|adam/i.test(v.name)) || polishVoices[0];
+      store.audioPrefs.voiceURI = preferred.voiceURI;
+      sel.value = preferred.voiceURI;
     }
+  }
+
+  function clearSpeakingHighlight() {
+    document.querySelectorAll(".sentence-item.is-speaking").forEach((el) => el.classList.remove("is-speaking"));
+  }
+
+  function stopShadowing() {
+    shadowToken += 1;
+    isShadowing = false;
+    clearTimeout(shadowTimer);
+    shadowTimer = null;
+    clearSpeakingHighlight();
+    const btn = document.getElementById("play-lesson-btn");
+    if (btn) btn.textContent = "▶ Play Lesson";
   }
 
   function stopAudio() {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    if (activeAudioEl) {
-      activeAudioEl.pause();
-      activeAudioEl = null;
+    stopShadowing();
+    clearTimeout(speakDelayTimer);
+    speakDelayTimer = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
     }
   }
 
-  function speakTTS(text) {
+  function speakTTS(text, onDone = null) {
     const cleaned = cleanPolishForTTS(text);
-    if (!cleaned) return;
-    if (!("speechSynthesis" in window)) {
-      showToast("Your browser doesn't support Speech Synthesis.");
+    if (!cleaned) {
+      if (onDone) onDone();
       return;
     }
-    stopAudio();
-    const utt = new SpeechSynthesisUtterance(cleaned);
-    utt.lang = "pl-PL";
-    utt.rate = parseFloat(store.audioPrefs.speed || "0.9");
-    const chosen = polishVoices.find((v) => v.voiceURI === store.audioPrefs.voiceURI) || polishVoices[0];
-    if (chosen) utt.voice = chosen;
-    window.speechSynthesis.speak(utt);
+    if (!("speechSynthesis" in window)) {
+      showToast("Your browser doesn't support built-in text-to-speech.");
+      if (onDone) onDone();
+      return;
+    }
+
+    const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+    clearTimeout(speakDelayTimer);
+    if (wasBusy) window.speechSynthesis.cancel();
+
+    const startUtterance = () => {
+      const utt = new SpeechSynthesisUtterance(cleaned);
+      const chosen = polishVoices.find((v) => v.voiceURI === store.audioPrefs.voiceURI) || polishVoices[0];
+      if (chosen) {
+        utt.voice = chosen;
+        utt.lang = chosen.lang || "pl-PL";
+      } else {
+        utt.lang = "pl-PL";
+      }
+      const rateNum = parseFloat(store.audioPrefs.speed);
+      utt.rate = Number.isFinite(rateNum) && rateNum >= 0.4 && rateNum <= 2 ? rateNum : 1;
+      if (onDone) {
+        utt.onend = () => onDone();
+        utt.onerror = () => onDone();
+      }
+      window.speechSynthesis.speak(utt);
+    };
+
+    if (wasBusy) {
+      speakDelayTimer = setTimeout(startUtterance, 45);
+    } else {
+      startUtterance();
+    }
   }
 
-  function playPolish(text, mp3Path) {
-    stopAudio();
-    if (store.audioPrefs.tryMp3 && mp3Path) {
-      const audio = new Audio(mp3Path);
-      audio.playbackRate = parseFloat(store.audioPrefs.speed || "0.9");
-      activeAudioEl = audio;
-      audio.onerror = () => {
-        activeAudioEl = null;
-        speakTTS(text);
-      };
-      audio.play().catch(() => {
-        activeAudioEl = null;
-        speakTTS(text);
-      });
+  function startLessonShadowing(lesson, pairs) {
+    if (isShadowing) {
+      stopAudio();
       return;
     }
-    speakTTS(text);
+    if (!pairs.length) return;
+    stopAudio();
+    isShadowing = true;
+    const myToken = shadowToken;
+    const btn = document.getElementById("play-lesson-btn");
+    if (btn) btn.textContent = "■ Stop Lesson";
+
+    let cursor = 0;
+    const playStep = () => {
+      if (myToken !== shadowToken || !isShadowing) return;
+      if (cursor >= pairs.length) {
+        stopShadowing();
+        showToast("Lesson audio finished!");
+        return;
+      }
+      const { s, idx } = pairs[cursor];
+      clearSpeakingHighlight();
+      const row = document.querySelector(`[data-sent-row="${lesson.id}::${idx}"]`);
+      if (row) {
+        row.classList.add("is-speaking");
+        row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      cursor += 1;
+      speakTTS(s.pl, () => {
+        if (myToken !== shadowToken || !isShadowing) return;
+        shadowTimer = setTimeout(playStep, 3000);
+      });
+    };
+    playStep();
   }
 
   // ── 6. HEADER, THEME, RECALL & HASH ROUTING ────────────────────────────────
@@ -507,6 +551,7 @@
   }
 
   function renderHeader() {
+    syncDailyDay();
     document.getElementById("site-title").textContent = DATA.meta.title;
     document.getElementById("site-meta").textContent =
       `Started ${DATA.meta.startDate} · ${DATA.meta.level} · Home: ${DATA.profile.city || "Poland"}`;
@@ -522,8 +567,11 @@
     const doneCount = DATA.lessons.filter((l) => store.completedLessons[l.id]).length;
     const revSent = Object.values(store.flaggedSentences).filter(Boolean).length;
     const revWord = Object.values(store.flaggedWords).filter(Boolean).length;
-    document.getElementById("stats-bar").textContent =
-      `${DATA.lessons.length} lessons (${doneCount} done) · ${totalSentences} sentences · ${DATA.vocab.length} words · ${revSent + revWord} ★`;
+    document.getElementById("stats-bar").innerHTML = `
+      <span>${DATA.lessons.length} lessons (${doneCount} done) · ${totalSentences} sentences · ${DATA.vocab.length} words · ${revSent + revWord} ★</span>
+      <span class="streak-pill" title="Logs +1 for each quiz answer, flashcard rating, reading question, level test, or completed lesson">Today: ${store.dailyLog.count}/${DAILY_GOAL} · Streak: ${store.dailyLog.streak || 0}d</span>
+    `;
+    updateDirtyIndicators();
   }
 
   function updateHash(hashStr) {
@@ -532,18 +580,36 @@
     }
   }
 
+  function switchPracticeMode(mode) {
+    ui.practiceMode = mode;
+    document.querySelectorAll(".subtab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.practice === mode);
+    });
+    document.getElementById("practice-blank").classList.toggle("hidden", mode !== "blank");
+    document.getElementById("practice-cards").classList.toggle("hidden", mode !== "cards");
+    if (mode === "blank" && !ui.quizCurrent) loadNewQuizQuestion();
+    if (mode === "cards" && !ui.cardDeck.length) buildCardDeck();
+  }
+
   function switchTab(tabName, pushHash = true) {
+    if (tabName !== "lessons" && isShadowing) stopAudio();
     ui.tab = tabName;
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
     if (pushHash) {
       if (tabName === "lessons" && ui.activeLessonId) {
         updateHash(`#${ui.activeLessonId}`);
+      } else if (tabName === "quiz" && ui.practiceMode === "cards") {
+        updateHash("#flashcards");
       } else {
         updateHash(`#${tabName}`);
       }
     }
-    if (tabName === "quiz" && !ui.quizCurrent) loadNewQuizQuestion();
+    if (tabName === "reading") renderReadingTab();
+    if (tabName === "quiz") {
+      if (ui.practiceMode === "blank" && !ui.quizCurrent) loadNewQuizQuestion();
+      if (ui.practiceMode === "cards" && !ui.cardDeck.length) buildCardDeck();
+    }
     if (tabName === "profile") renderProfileTab();
     if (tabName === "test") renderTestTab();
   }
@@ -551,7 +617,13 @@
   function applyHashRoute() {
     const raw = (window.location.hash || "").replace(/^#/, "").trim();
     if (!raw) return;
-    if (["lessons", "vocab", "quiz", "test", "profile", "builder"].includes(raw)) {
+    if (raw === "flashcards") {
+      ui.practiceMode = "cards";
+      switchTab("quiz", false);
+      switchPracticeMode("cards");
+      return;
+    }
+    if (["lessons", "vocab", "reading", "quiz", "test", "profile", "builder"].includes(raw)) {
       switchTab(raw, false);
       return;
     }
@@ -571,17 +643,31 @@
     }
   }
 
-  // ── 7. LESSONS TAB (Grouping, Completion, Patterns, Audio, Flags, Copy) ────
+  // ── 7. LESSONS TAB (Compact Filters, Cheat-Sheet, Shadowing, Copy) ─────────
+  function renderCheatSheet() {
+    const grid = document.getElementById("cheat-sheet-grid");
+    if (!grid) return;
+    grid.innerHTML = DATA.grammarPatterns.map((gp) => `
+      <div class="cheat-item">
+        <div class="cheat-item-head">
+          <strong>${esc(gp.pattern)}</strong>
+          ${gp.filterable
+            ? `<button type="button" class="pattern-tag" data-jump-pat="${esc(gp.pattern)}">Show Examples</button>`
+            : `<span class="badge">Reference</span>`}
+        </div>
+        <div class="en-sub">${esc(gp.rule)}</div>
+        <div class="cheat-ex">${esc(gp.examplePl)} <span class="en-sub">— ${esc(gp.exampleEn)}</span></div>
+        ${gp.note ? `<div class="en-sub" style="margin-top:0.15rem;"><em>${esc(gp.note)}</em></div>` : ""}
+      </div>
+    `).join("");
+  }
+
   function getFilteredLessons() {
     const q = norm(ui.search);
     return DATA.lessons.filter((l) => {
       if (ui.category !== "All" && l.category !== ui.category) return false;
-      if (ui.patternFilter) {
-        if (!l.sentences.some((s) => (s.patterns || []).includes(ui.patternFilter))) return false;
-      }
-      if (ui.lessonReviewOnly) {
-        if (!l.sentences.some((_, idx) => store.flaggedSentences[sentKey(l.id, idx)])) return false;
-      }
+      if (ui.patternFilter && !l.sentences.some((s) => (s.patterns || []).includes(ui.patternFilter))) return false;
+      if (ui.lessonReviewOnly && !l.sentences.some((_, idx) => store.flaggedSentences[sentKey(l.id, idx)])) return false;
       if (!q) return true;
       return (
         norm(l.title).includes(q) ||
@@ -596,20 +682,35 @@
 
   function renderLessonFilters() {
     const cats = ["All", ...new Set([...DATA.categories, ...DATA.lessons.map((l) => l.category)])];
-    const flaggedSentCount = Object.values(store.flaggedSentences).filter(Boolean).length;
-    document.getElementById("category-filters").innerHTML =
-      cats.map((c) =>
-        `<button class="chip ${ui.category === c && !ui.lessonReviewOnly ? "active" : ""}" data-lcat="${esc(c)}">${esc(c)}</button>`
-      ).join("") +
-      `<button class="chip chip-review ${ui.lessonReviewOnly ? "active" : ""}" id="lesson-review-chip">★ Review Queue (${flaggedSentCount})</button>`;
+    const catSel = document.getElementById("lesson-cat-select");
+    catSel.innerHTML = cats.map((c) =>
+      `<option value="${esc(c)}" ${ui.category === c ? "selected" : ""}>${c === "All" ? "All Categories" : esc(c)}</option>`
+    ).join("");
 
     const pats = allPatterns();
-    document.getElementById("pattern-filters").innerHTML =
-      `<span class="helper-text" style="margin:0 0.2rem 0 0;">Patterns:</span>` +
+    const patSel = document.getElementById("lesson-pattern-select");
+    patSel.innerHTML =
+      `<option value="">All Grammar Patterns</option>` +
       pats.map((p) =>
-        `<button class="chip chip-pattern ${ui.patternFilter === p ? "active" : ""}" data-pat="${esc(p)}">${esc(p)}</button>`
-      ).join("") +
-      (ui.patternFilter ? `<button class="chip" id="clear-pat-btn">Clear Pattern ✕</button>` : "");
+        `<option value="${esc(p)}" ${ui.patternFilter === p ? "selected" : ""}>${esc(p)}</option>`
+      ).join("");
+
+    const flaggedSentCount = Object.values(store.flaggedSentences).filter(Boolean).length;
+    const revBtn = document.getElementById("lesson-review-chip");
+    revBtn.textContent = `★ Review Queue (${flaggedSentCount})`;
+    revBtn.classList.toggle("active", ui.lessonReviewOnly);
+
+    const activePill = document.getElementById("lesson-active-filter");
+    const activeLabels = [];
+    if (ui.category !== "All") activeLabels.push(ui.category);
+    if (ui.patternFilter) activeLabels.push(`Pattern: ${ui.patternFilter}`);
+    if (ui.lessonReviewOnly) activeLabels.push("Review Queue");
+    if (activeLabels.length) {
+      activePill.innerHTML = `${esc(activeLabels.join(" · "))} <button type="button" id="clear-lesson-filters-btn" title="Clear filters">✕</button>`;
+      activePill.classList.remove("hidden");
+    } else {
+      activePill.classList.add("hidden");
+    }
 
     const patList = document.getElementById("pattern-datalist");
     if (patList) patList.innerHTML = pats.map((p) => `<option value="${esc(p)}"></option>`).join("");
@@ -618,16 +719,15 @@
   function buildSentenceRow(lesson, s, idx, showLessonOrigin = false) {
     const key = sentKey(lesson.id, idx);
     const isFlagged = Boolean(store.flaggedSentences[key]);
-    const mp3 = `audio/${lesson.id}-${String(idx + 1).padStart(2, "0")}.mp3`;
     const pats = (s.patterns || []).map((p) =>
-      `<button class="pattern-tag" data-jump-pat="${esc(p)}" title="Filter all sentences with pattern: ${esc(p)}">${esc(p)}</button>`
+      `<button type="button" class="pattern-tag" data-jump-pat="${esc(p)}" title="Filter all sentences with pattern: ${esc(p)}">${esc(p)}</button>`
     ).join("");
     const srcBadge = s.source && s.source !== lesson.source ? badgeHtml(s.source) : "";
     const noteLine = s.note ? `<div class="s-origin">Note: ${esc(s.note)}</div>` : "";
     const originLine = showLessonOrigin ? `<div class="s-origin">Lesson ${esc(lesson.number)}: ${esc(lesson.title)}</div>` : "";
 
     return `
-      <li class="sentence-item">
+      <li class="sentence-item" data-sent-row="${esc(key)}">
         <span class="s-num">${idx + 1}.</span>
         <div class="s-body">
           <div class="s-pl" data-pl-reveal>${esc(s.pl)}</div>
@@ -637,10 +737,18 @@
           ${(pats || srcBadge) ? `<div class="s-tags">${srcBadge}${pats}</div>` : ""}
         </div>
         <div class="s-controls">
-          <button class="audio-btn" data-speak-text="${esc(s.pl)}" data-mp3="${esc(mp3)}" title="Play Polish audio (or ${esc(mp3)})">🔊</button>
-          <button class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-sent="${esc(key)}" title="Flag for Review Again queue">${isFlagged ? "★" : "☆"}</button>
+          <button type="button" class="audio-btn" data-speak-text="${esc(s.pl)}" title="Play Polish audio">🔊</button>
+          <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-sent="${esc(key)}" title="Flag for Review Again queue">${isFlagged ? "★" : "☆"}</button>
         </div>
       </li>`;
+  }
+
+  function getActiveLessonDisplayPairs(lesson) {
+    const q = norm(ui.search);
+    const matchingPairs = lesson.sentences
+      .map((s, idx) => ({ s, idx }))
+      .filter(({ s }) => !q || norm(s.pl).includes(q) || norm(s.en).includes(q) || norm(s.note).includes(q) || norm(lesson.title).includes(q));
+    return matchingPairs.length ? matchingPairs : lesson.sentences.map((s, idx) => ({ s, idx }));
   }
 
   function renderLessons() {
@@ -653,6 +761,7 @@
     if (ui.patternFilter || ui.lessonReviewOnly) {
       const matches = [];
       DATA.lessons.forEach((l) => {
+        if (ui.category !== "All" && l.category !== ui.category) return;
         l.sentences.forEach((s, idx) => {
           if (ui.patternFilter && !(s.patterns || []).includes(ui.patternFilter)) return;
           if (ui.lessonReviewOnly && !store.flaggedSentences[sentKey(l.id, idx)]) return;
@@ -671,8 +780,8 @@
             <div class="en-sub">${matches.length} sentence(s) across your lessons</div>
           </div>
           <div class="lesson-actions">
-            ${ui.lessonReviewOnly ? `<button class="btn btn-sm btn-primary" id="quiz-review-btn">Quiz Review Queue</button>` : ""}
-            <button class="btn btn-sm" id="back-to-lessons-btn">Back to Lessons</button>
+            ${ui.lessonReviewOnly ? `<button type="button" class="btn btn-sm btn-primary" id="quiz-review-btn">Quiz Review Queue</button>` : ""}
+            <button type="button" class="btn btn-sm" id="back-to-lessons-btn">Back to Lessons</button>
           </div>
         </div>
         ${matches.length
@@ -691,7 +800,6 @@
       ui.activeLessonId = list[0].id;
     }
 
-    // Group sidebar by category when viewing All with no search
     const showGroups = ui.category === "All" && !norm(ui.search);
     if (showGroups) {
       const grouped = new Map();
@@ -710,12 +818,7 @@
     }
 
     const active = list.find((l) => l.id === ui.activeLessonId) || list[0];
-    const q = norm(ui.search);
-    const matchingPairs = active.sentences
-      .map((s, idx) => ({ s, idx }))
-      .filter(({ s }) => !q || norm(s.pl).includes(q) || norm(s.en).includes(q) || norm(s.note).includes(q) || norm(active.title).includes(q));
-    const displayPairs = matchingPairs.length ? matchingPairs : active.sentences.map((s, idx) => ({ s, idx }));
-
+    const displayPairs = getActiveLessonDisplayPairs(active);
     const notesHtml = active.notes.length
       ? `<div class="notes-box"><strong>Notes</strong><ul>${active.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`
       : "";
@@ -734,9 +837,10 @@
           <div class="en-sub">${esc(active.englishTitle)}</div>
         </div>
         <div class="lesson-actions">
-          <button class="btn btn-sm" id="copy-notebook-btn" title="Copy clean numbered lines for your Oxford notebook">Copy for Notebook</button>
-          <button class="btn btn-sm" id="quiz-this-lesson-btn">Quiz This Lesson</button>
-          <button class="btn btn-sm" id="toggle-active-done-btn">${isDone ? "✓ Completed" : "Mark Done"}</button>
+          <button type="button" class="btn btn-sm btn-primary" id="play-lesson-btn" title="Auto-play each Polish line with a 3-second shadowing pause">${isShadowing ? "■ Stop Lesson" : "▶ Play Lesson"}</button>
+          <button type="button" class="btn btn-sm" id="copy-notebook-btn" title="Copy clean numbered lines for your Oxford notebook">Copy for Notebook</button>
+          <button type="button" class="btn btn-sm" id="quiz-this-lesson-btn">Quiz This Lesson</button>
+          <button type="button" class="btn btn-sm" id="toggle-active-done-btn">${isDone ? "✓ Completed" : "Mark Done"}</button>
         </div>
       </div>
       <ul class="sentence-list">
@@ -749,9 +853,9 @@
   function renderSidebarItem(l) {
     const done = Boolean(store.completedLessons[l.id]);
     return `
-      <div class="lesson-nav-row ${l.id === ui.activeLessonId ? "active" : ""} ${done ? "is-done" : ""}">
+      <div class="lesson-nav-row ${l.id === ui.activeLessonId ? "active" : ""}">
         <input type="checkbox" class="lesson-check" data-done-id="${esc(l.id)}" ${done ? "checked" : ""} title="Mark lesson complete" />
-        <button class="lesson-nav-btn" data-lesson-id="${esc(l.id)}">
+        <button type="button" class="lesson-nav-btn" data-lesson-id="${esc(l.id)}">
           <span class="ln-num">Lesson ${esc(l.number)} · ${l.sentences.length}${done ? '<span class="done-dot">✓</span>' : ""}</span>
           <span class="ln-title">${esc(l.title)}</span>
           <span class="ln-en">${esc(l.englishTitle)}</span>
@@ -760,10 +864,7 @@
   }
 
   function copyLessonForNotebook(lesson) {
-    const lines = [
-      `Lesson ${lesson.number} — ${lesson.title} (${lesson.englishTitle})`,
-      ""
-    ];
+    const lines = [`Lesson ${lesson.number} — ${lesson.title} (${lesson.englishTitle})`, ""];
     lesson.sentences.forEach((s, i) => {
       lines.push(`${i + 1}. ${s.pl}`);
       lines.push(`   → ${s.en}`);
@@ -798,72 +899,10 @@
     document.body.removeChild(ta);
   }
 
-  // ── 8. VOCAB TAB (Root Families, Unit Tag, Review Queue, Audio) ────────────
-  function renderVocab() {
-    const srcCounts = { all: DATA.vocab.length };
-    DATA.vocab.forEach((v) => { srcCounts[v.source] = (srcCounts[v.source] || 0) + 1; });
-    const revCount = Object.values(store.flaggedWords).filter(Boolean).length;
-
-    const srcList = [
-      ["all", `All (${srcCounts.all})`],
-      ["notebook", `Notebook (${srcCounts.notebook || 0})`],
-      ["lesson10", `Lesson 10 (${srcCounts.lesson10 || 0})`],
-      ["lingvist", `Lingvist (${srcCounts.lingvist || 0})`],
-      ["inferred", `Inferred A2 (${srcCounts.inferred || 0})`],
-      ["gf", `From Her (${srcCounts.gf || 0})`],
-      ["krok1", `Krok 1 (${srcCounts.krok1 || 0})`],
-      ["krok2", `Krok 2 (${srcCounts.krok2 || 0})`]
-    ].filter(([key]) => key === "all" || srcCounts[key] || key === ui.vocabSource);
-
-    document.getElementById("vocab-source-filters").innerHTML =
-      srcList.map(([k, lbl]) =>
-        `<button class="chip ${ui.vocabSource === k && !ui.vocabReviewOnly ? "active" : ""}" data-vsrc="${esc(k)}">${esc(lbl)}</button>`
-      ).join("") +
-      `<button class="chip chip-review ${ui.vocabReviewOnly ? "active" : ""}" id="vocab-review-chip">★ Review Queue (${revCount})</button>`;
-
-    const cats = ["All", ...new Set(DATA.vocab.map((v) => v.category))];
-    document.getElementById("vocab-cat-filters").innerHTML = cats.map((c) =>
-      `<button class="chip ${ui.vocabCat === c ? "active" : ""}" data-vcat="${esc(c)}">${esc(c)}</button>`
-    ).join("");
-
-    // Active root / unit banner
-    const banner = document.getElementById("vocab-active-filter");
-    const relatedCard = document.getElementById("vocab-related-sentences");
-    if (ui.vocabRoot || ui.vocabUnit) {
-      const desc = ui.vocabRoot ? `Root family: ${ui.vocabRoot}` : `Workbook tag: ${ui.vocabUnit}`;
-      banner.innerHTML = `<span><strong>Filtered by ${esc(desc)}</strong></span><button class="btn btn-sm" id="clear-vocab-special-btn">Clear Filter</button>`;
-      banner.classList.remove("hidden");
-    } else {
-      banner.classList.add("hidden");
-    }
-
-    // Show matching sentences when clicking a root family!
-    if (ui.vocabRoot) {
-      const stems = ui.vocabRoot.split("/").map((p) => norm(p.replace(/-/g, ""))).filter((p) => p.length >= 2);
-      const hits = [];
-      DATA.lessons.forEach((l) => {
-        l.sentences.forEach((s, idx) => {
-          const low = norm(s.pl);
-          if (stems.some((st) => low.includes(st))) {
-            hits.push({ lesson: l, s, idx });
-          }
-        });
-      });
-      if (hits.length) {
-        relatedCard.innerHTML = `<strong>Sentences matching root family <code>${esc(ui.vocabRoot)}</code> (${hits.length})</strong>
-          <ul style="margin:0.45rem 0 0;padding-left:1.2rem;">
-            ${hits.slice(0, 10).map((h) => `<li><strong>${esc(h.s.pl)}</strong> <span class="en-sub">— ${esc(h.s.en)} (Lesson ${esc(h.lesson.number)})</span></li>`).join("")}
-          </ul>`;
-        relatedCard.classList.remove("hidden");
-      } else {
-        relatedCard.classList.add("hidden");
-      }
-    } else {
-      relatedCard.classList.add("hidden");
-    }
-
+  // ── 8. VOCAB TAB (Compact Dropdown Filters, Root Families, Audio) ──────────
+  function getFilteredVocab() {
     const q = norm(ui.search);
-    const filtered = DATA.vocab.filter((v) => {
+    return DATA.vocab.filter((v) => {
       if (ui.vocabReviewOnly && !store.flaggedWords[wordKey(v)]) return false;
       if (ui.vocabSource !== "all" && v.source !== ui.vocabSource) return false;
       if (ui.vocabCat !== "All" && v.category !== ui.vocabCat) return false;
@@ -882,7 +921,75 @@
         norm(v.krokUnit).includes(q)
       );
     });
+  }
 
+  function renderVocab() {
+    const srcCounts = { all: DATA.vocab.length };
+    DATA.vocab.forEach((v) => { srcCounts[v.source] = (srcCounts[v.source] || 0) + 1; });
+    const revCount = Object.values(store.flaggedWords).filter(Boolean).length;
+
+    const srcOpts = [
+      ["all", `All Sources (${srcCounts.all})`],
+      ["notebook", `Notebook (${srcCounts.notebook || 0})`],
+      ["lesson10", `Lesson 10 (${srcCounts.lesson10 || 0})`],
+      ["lingvist", `Lingvist (${srcCounts.lingvist || 0})`],
+      ["inferred", `Inferred A2 (${srcCounts.inferred || 0})`],
+      ["gf", `From Her (${srcCounts.gf || 0})`],
+      ["krok1", `Krok 1 (${srcCounts.krok1 || 0})`],
+      ["krok2", `Krok 2 (${srcCounts.krok2 || 0})`]
+    ];
+    document.getElementById("vocab-source-select").innerHTML = srcOpts.map(([k, lbl]) =>
+      `<option value="${esc(k)}" ${ui.vocabSource === k ? "selected" : ""}>${esc(lbl)}</option>`
+    ).join("");
+
+    const cats = ["All", ...new Set(DATA.vocab.map((v) => v.category))];
+    document.getElementById("vocab-cat-select").innerHTML = cats.map((c) =>
+      `<option value="${esc(c)}" ${ui.vocabCat === c ? "selected" : ""}>${c === "All" ? "All Categories" : esc(c)}</option>`
+    ).join("");
+
+    const revBtn = document.getElementById("vocab-review-chip");
+    revBtn.textContent = `★ Review Queue (${revCount})`;
+    revBtn.classList.toggle("active", ui.vocabReviewOnly);
+
+    const activePill = document.getElementById("vocab-active-filter");
+    const activeLabels = [];
+    if (ui.vocabSource !== "all") activeLabels.push(SOURCE_LABELS[ui.vocabSource] || ui.vocabSource);
+    if (ui.vocabCat !== "All") activeLabels.push(ui.vocabCat);
+    if (ui.vocabRoot) activeLabels.push(`Root: ${ui.vocabRoot}`);
+    if (ui.vocabUnit) activeLabels.push(`Unit: ${ui.vocabUnit}`);
+    if (ui.vocabReviewOnly) activeLabels.push("Review Queue");
+    if (activeLabels.length) {
+      activePill.innerHTML = `${esc(activeLabels.join(" · "))} <button type="button" id="clear-vocab-filters-btn" title="Clear filters">✕</button>`;
+      activePill.classList.remove("hidden");
+    } else {
+      activePill.classList.add("hidden");
+    }
+
+    // Show verified matching sentences when clicking a root family
+    const relatedCard = document.getElementById("vocab-related-sentences");
+    if (ui.vocabRoot) {
+      const hits = [];
+      DATA.lessons.forEach((l) => {
+        l.sentences.forEach((s) => {
+          if (matchesRootFamily(ui.vocabRoot, s.pl)) {
+            hits.push({ lesson: l, s });
+          }
+        });
+      });
+      if (hits.length) {
+        relatedCard.innerHTML = `<strong>Sentences matching root family <code>${esc(ui.vocabRoot)}</code> (${hits.length})</strong>
+          <ul style="margin:0.45rem 0 0;padding-left:1.2rem;">
+            ${hits.slice(0, 10).map((h) => `<li><strong>${esc(h.s.pl)}</strong> <span class="en-sub">— ${esc(h.s.en)} (Lesson ${esc(h.lesson.number)})</span></li>`).join("")}
+          </ul>`;
+        relatedCard.classList.remove("hidden");
+      } else {
+        relatedCard.classList.add("hidden");
+      }
+    } else {
+      relatedCard.classList.add("hidden");
+    }
+
+    const filtered = getFilteredVocab();
     document.getElementById("vocab-summary").textContent =
       `Showing ${filtered.length} of ${DATA.vocab.length} words`;
 
@@ -895,13 +1002,12 @@
     tbody.innerHTML = filtered.map((v) => {
       const wk = wordKey(v);
       const flagged = Boolean(store.flaggedWords[wk]);
-      const mp3 = `audio/vocab-${slugify(v.pl)}.mp3`;
       const rootParts = [];
       if (v.rootFamily) {
-        rootParts.push(`<button class="root-chip" data-root="${esc(v.rootFamily)}" title="Filter word family">${esc(v.rootFamily)}</button>`);
+        rootParts.push(`<button type="button" class="root-chip" data-root="${esc(v.rootFamily)}" title="Filter word family">${esc(v.rootFamily)}</button>`);
       }
       if (v.root) rootParts.push(`<span class="en-sub">${esc(v.root)}</span>`);
-      if (v.krokUnit) rootParts.push(`<button class="root-chip" data-unit-filter="${esc(v.krokUnit)}">${esc(v.krokUnit)}</button>`);
+      if (v.krokUnit) rootParts.push(`<button type="button" class="root-chip" data-unit-filter="${esc(v.krokUnit)}">${esc(v.krokUnit)}</button>`);
 
       return `
         <tr>
@@ -912,33 +1018,109 @@
           <td>${badgeHtml(v.source)}</td>
           <td>
             <div class="row-actions">
-              <button class="audio-btn" data-speak-text="${esc(v.pl)}" data-mp3="${esc(mp3)}" title="Listen">🔊</button>
-              <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag-word="${esc(wk)}" title="Flag for Review Queue">${flagged ? "★" : "☆"}</button>
+              <button type="button" class="audio-btn" data-speak-text="${esc(v.pl)}" title="Listen">🔊</button>
+              <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" data-flag-word="${esc(wk)}" title="Flag for Review Queue">${flagged ? "★" : "☆"}</button>
             </div>
           </td>
         </tr>`;
     }).join("");
   }
 
-  // ── 9. CONTEXT FILL-IN-THE-BLANK QUIZ TAB ──────────────────────────────────
-  const QUIZ_STOPWORDS = new Set([
-    "jest", "są", "będzie", "było", "był", "była", "nie", "tak", "czy", "albo",
-    "ale", "więc", "dla", "bez", "pod", "nad", "przy", "przed", "przez", "jako",
-    "tego", "tej", "tym", "tę", "ten", "ta", "to", "już", "jeszcze", "tutaj", "tam",
-    "może", "tylko", "żeby", "który", "która", "które", "bardzo", "trochę", "się",
-    "mnie", "tobie", "tobą", "ciebie", "nami", "wami", "jaki", "jakie", "gdzie", "kiedy",
-    "sobie", "moim", "mojej", "naszej", "nasze", "pana", "pani", "państwa", "oraz"
-  ]);
+  // ── 9. B1 READING CORNER TAB ───────────────────────────────────────────────
+  function renderReadingTab() {
+    const topics = ["All", ...new Set(DATA.passages.map((p) => p.topic))];
+    const topicSel = document.getElementById("reading-topic-select");
+    topicSel.innerHTML = topics.map((t) =>
+      `<option value="${esc(t)}" ${ui.readingTopic === t ? "selected" : ""}>${t === "All" ? "All Topics" : esc(t)}</option>`
+    ).join("");
 
+    const list = DATA.passages.filter((p) => ui.readingTopic === "All" || p.topic === ui.readingTopic);
+    const container = document.getElementById("reading-list");
+    if (!list.length) {
+      container.innerHTML = `<div class="card empty-state">No reading passages for this topic.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map((p) => {
+      const showEn = Boolean(ui.readingShowEn[p.id]);
+      const kwHtml = (p.keyWords || []).map((kw) =>
+        `<span class="kw-pill"><strong>${esc(kw.pl)}</strong> — ${esc(kw.en)}</span>`
+      ).join("");
+
+      const qsHtml = (p.questions || []).map((q, qi) => {
+        const key = `${p.id}::${qi}`;
+        const picked = ui.readingAnswers[key];
+        const answered = picked !== undefined;
+        return `
+          <div class="reading-q">
+            <div class="reading-q-prompt">${qi + 1}. ${esc(q.prompt)}</div>
+            <div class="reading-q-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = "reading-opt";
+                if (answered) {
+                  if (oi === q.answer) cls += " correct";
+                  else if (oi === picked) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" data-read-q="${esc(key)}" data-read-opt="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<div class="reading-explain">${picked === q.answer ? "✓ Correct — " : "✗ "}${esc(q.explain)}</div>` : ""}
+          </div>`;
+      }).join("");
+
+      return `
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+                <span class="badge badge-lesson10">${esc(p.level || "B1")}</span>
+                <span class="badge">${esc(p.topic)}</span>
+              </div>
+              <h3 style="margin-bottom:0.15rem;">${esc(p.title)}</h3>
+              <div class="en-sub">${esc(p.englishTitle)}</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="audio-btn" data-speak-text="${esc(p.text)}" title="Read paragraph aloud">🔊 Read Aloud</button>
+              <button type="button" class="btn btn-sm" data-read-en="${esc(p.id)}">${showEn ? "Hide English" : "Show English"}</button>
+            </div>
+          </div>
+          <p class="reading-text">${esc(p.text)}</p>
+          ${showEn ? `<div class="reading-english">${esc(p.english)}</div>` : ""}
+          <div class="helper-text" style="margin-bottom:0.25rem;"><strong>Key Vocabulary:</strong></div>
+          <div class="reading-keywords">${kwHtml}</div>
+          ${qsHtml}
+        </article>`;
+    }).join("");
+  }
+
+  // ── 10. CONTEXT FILL-IN-THE-BLANK QUIZ ─────────────────────────────────────
   function populateQuizScopes() {
     const sel = document.getElementById("quiz-scope");
-    if (!sel) return;
-    const prev = sel.value;
-    sel.innerHTML =
-      `<option value="all">All Lessons</option>` +
-      `<option value="review">★ Review Queue Only</option>` +
-      DATA.lessons.map((l) => `<option value="${esc(l.id)}">Lesson ${esc(l.number)} — ${esc(l.title)}</option>`).join("");
-    if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    if (sel) {
+      const prev = sel.value;
+      sel.innerHTML =
+        `<option value="all">All Lessons</option>` +
+        `<option value="review">★ Review Queue Only</option>` +
+        DATA.lessons.map((l) => `<option value="${esc(l.id)}">Lesson ${esc(l.number)} — ${esc(l.title)}</option>`).join("");
+      if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    }
+
+    const cSel = document.getElementById("card-scope");
+    if (cSel) {
+      const prev = cSel.value;
+      cSel.innerHTML =
+        `<option value="all">All Vocab (${DATA.vocab.length})</option>` +
+        `<option value="review">★ Review Queue</option>` +
+        `<option value="notebook">Notebook</option>` +
+        `<option value="lesson10">Lesson 10</option>` +
+        `<option value="lingvist">Lingvist</option>` +
+        `<option value="inferred">Inferred A2</option>` +
+        `<option value="gf">From Her</option>` +
+        `<option value="krok1">Krok 1</option>` +
+        `<option value="krok2">Krok 2</option>` +
+        (ui.cardCustomList ? `<option value="filtered">Current Vocab Filter (${ui.cardCustomList.length})</option>` : "");
+      if ([...cSel.options].some((o) => o.value === prev)) cSel.value = prev;
+    }
   }
 
   function extractQuizCandidates(scope) {
@@ -948,11 +1130,18 @@
       l.sentences.forEach((s, idx) => {
         if (scope === "review" && !store.flaggedSentences[sentKey(l.id, idx)]) return;
         const cleanPl = cleanPolishForTTS(s.pl).replace(/—/g, " ");
-        const tokens = cleanPl.match(/[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/g) || [];
-        const goodTokens = tokens.filter((w) => w.length >= 4 && !QUIZ_STOPWORDS.has(w.toLowerCase()));
-        if (goodTokens.length) {
-          pool.push({ lesson: l, s, idx, cleanPl, goodTokens });
-        }
+        const matches = [...cleanPl.matchAll(new RegExp(`[${WORD_CHARS}]+`, "g"))];
+        const goodTokens = matches
+          .map((m) => ({ word: m[0], pos: m.index ?? 0 }))
+          .filter(({ word, pos }) => {
+            const low = word.toLowerCase();
+            if (word.length < 4 || QUIZ_STOPWORDS.has(low) || PROPER_NOUNS.has(low)) return false;
+            // Skip mid-sentence capitalized proper nouns
+            if (pos > 0 && word[0] === word[0].toUpperCase() && word[0] !== word[0].toLowerCase()) return false;
+            return true;
+          })
+          .map((x) => x.word);
+        if (goodTokens.length) pool.push({ lesson: l, s, idx, cleanPl, goodTokens });
       });
     });
     return pool;
@@ -961,8 +1150,9 @@
   function buildWordPool() {
     const words = new Set();
     DATA.lessons.forEach((l) => l.sentences.forEach((s) => {
-      (cleanPolishForTTS(s.pl).match(/[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/g) || []).forEach((w) => {
-        if (w.length >= 4 && !QUIZ_STOPWORDS.has(w.toLowerCase())) words.add(w);
+      (cleanPolishForTTS(s.pl).match(new RegExp(`[${WORD_CHARS}]+`, "g")) || []).forEach((w) => {
+        const low = w.toLowerCase();
+        if (w.length >= 4 && !QUIZ_STOPWORDS.has(low) && !PROPER_NOUNS.has(low)) words.add(low);
       });
     }));
     return [...words];
@@ -982,23 +1172,20 @@
 
     const pick = candidates[Math.floor(Math.random() * candidates.length)];
     const targetWord = pick.goodTokens[Math.floor(Math.random() * pick.goodTokens.length)];
-    const re = new RegExp(`(?<![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])${targetWord}(?![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])`);
+    const re = new RegExp(`(?<![${WORD_CHARS}])${escapeRegExp(targetWord)}(?![${WORD_CHARS}])`);
     const blanked = pick.cleanPl.replace(re, "____");
 
-    // Pick 3 distractors of similar length
-    const allWords = buildWordPool().filter((w) => w.toLowerCase() !== targetWord.toLowerCase());
+    const answerLower = targetWord.toLowerCase();
+    const allWords = buildWordPool().filter((w) => w !== answerLower);
     const similar = allWords.filter((w) => Math.abs(w.length - targetWord.length) <= 2);
     const sourcePool = similar.length >= 10 ? similar : allWords;
     const distractors = [];
     let guard = 0;
-    while (distractors.length < 3 && guard < 100) {
+    while (distractors.length < 3 && guard < 120) {
       guard++;
       const d = sourcePool[Math.floor(Math.random() * sourcePool.length)];
-      if (d && !distractors.some((x) => x.toLowerCase() === d.toLowerCase())) {
-        distractors.push(d.toLowerCase());
-      }
+      if (d && !distractors.includes(d)) distractors.push(d);
     }
-    const answerLower = targetWord.toLowerCase();
     const options = [answerLower, ...distractors].sort(() => Math.random() - 0.5);
 
     ui.quizCurrent = { ...pick, targetWord, answerLower, blanked, options };
@@ -1032,7 +1219,7 @@
             if (opt === q.answerLower) cls += " correct";
             else if (feedback && feedback.chosen === opt) cls += " wrong";
           }
-          return `<button class="${cls}" data-quiz-choice="${esc(opt)}" ${ui.quizAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
+          return `<button type="button" class="${cls}" data-quiz-choice="${esc(opt)}" ${ui.quizAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
         }).join("")}
       </div>`;
     } else {
@@ -1054,9 +1241,9 @@
           <strong>${feedback.ok ? "Dobrze! ✓" : `Not quite — expected "${esc(q.targetWord)}"`}</strong>
           <div style="margin-top:0.3rem;">Full sentence: <strong>${esc(q.s.pl)}</strong></div>
           <div class="btn-row" style="margin-top:0.5rem;">
-            <button class="audio-btn" data-speak-text="${esc(q.s.pl)}" data-mp3="audio/${esc(q.lesson.id)}-${String(q.idx + 1).padStart(2, "0")}.mp3">🔊 Listen</button>
-            <button class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-sent="${esc(skey)}">${isFlagged ? "★ Flagged" : "☆ Flag for Review"}</button>
-            <button class="btn btn-sm btn-primary" id="quiz-next-inline">Next Question →</button>
+            <button type="button" class="audio-btn" data-speak-text="${esc(q.s.pl)}">🔊 Listen</button>
+            <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-sent="${esc(skey)}">${isFlagged ? "★ Flagged" : "☆ Flag for Review"}</button>
+            <button type="button" class="btn btn-sm btn-primary" id="quiz-next-inline">Next Question →</button>
           </div>
         </div>`
       : "";
@@ -1088,23 +1275,107 @@
     } else {
       store.quizStats.streak = 0;
     }
-    saveStore();
+    logStudyAction(1);
     renderQuizStats();
     renderQuizStage(ui.quizFeedback);
   }
 
-  // ── 10. A2 PLACEMENT & PROGRESS LEVEL TEST TAB ─────────────────────────────
+  // ── 11. SIMPLE FLIP FLASHCARDS (Got It / Again) ────────────────────────────
+  function shuffle(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function buildCardDeck(customList = null) {
+    if (customList) {
+      ui.cardCustomList = customList;
+      populateQuizScopes();
+      document.getElementById("card-scope").value = "filtered";
+    }
+    const scope = document.getElementById("card-scope").value || "all";
+    let base = [];
+    if (scope === "filtered" && ui.cardCustomList) {
+      base = ui.cardCustomList.slice();
+    } else if (scope === "review") {
+      base = DATA.vocab.filter((v) => store.flaggedWords[wordKey(v)]);
+    } else if (scope === "all") {
+      base = DATA.vocab.slice();
+    } else {
+      base = DATA.vocab.filter((v) => v.source === scope);
+    }
+    ui.cardDeck = shuffle(base);
+    ui.cardMastered = 0;
+    ui.cardFlipped = false;
+    renderCardStage();
+  }
+
+  function renderCardStage() {
+    const stats = document.getElementById("card-stats");
+    const stage = document.getElementById("card-stage");
+    stats.textContent = `${ui.cardDeck.length} remaining · ${ui.cardMastered} got it this session`;
+
+    if (!ui.cardDeck.length) {
+      stage.innerHTML = `<div class="card empty-state">
+        <h3>${ui.cardMastered > 0 ? "Session complete! 🎉" : "No cards in this deck."}</h3>
+        <p class="helper-text">${ui.cardMastered > 0 ? `You cleared ${ui.cardMastered} card(s).` : "Star words (☆) in the Vocab Bank or pick another deck."}</p>
+        <button type="button" class="btn btn-primary" id="card-restart-btn">Shuffle Deck Again</button>
+      </div>`;
+      return;
+    }
+
+    const card = ui.cardDeck[0];
+    const wk = wordKey(card);
+    const flagged = Boolean(store.flaggedWords[wk]);
+    const dir = document.getElementById("card-dir").value || "pl-en";
+    const frontText = dir === "pl-en" ? card.pl : card.en;
+    const backText = dir === "pl-en" ? card.en : card.pl;
+
+    stage.innerHTML = `
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="flashcard-box" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="flashcard-top">
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              ${badgeHtml(card.source)}
+              <span class="badge">${esc(card.category)}</span>
+            </div>
+            <div style="display:flex;gap:0.3rem;">
+              <button type="button" class="audio-btn" data-speak-text="${esc(card.pl)}" title="Listen to Polish">🔊</button>
+              <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" data-flag-word="${esc(wk)}" title="Flag for Review Queue">${flagged ? "★" : "☆"}</button>
+            </div>
+          </div>
+          <div class="flashcard-main">${esc(frontText)}</div>
+          ${ui.cardFlipped
+            ? `<div class="flashcard-back">${esc(backText)}${card.root ? `<div class="en-sub" style="margin-top:0.25rem;">root: ${esc(card.root)}</div>` : ""}</div>`
+            : `<div class="flashcard-hint">Click card (or press Space) to flip</div>`}
+        </div>
+        ${ui.cardFlipped
+          ? `<div class="flashcard-actions">
+              <button type="button" class="btn btn-danger" id="card-again-btn">Again (Back of Pile)</button>
+              <button type="button" class="btn btn-ok" id="card-got-btn">Got It ✓</button>
+            </div>`
+          : `<div class="flashcard-actions">
+              <button type="button" class="btn btn-primary" id="card-flip-btn">Show Answer</button>
+            </div>`}
+      </div>`;
+  }
+
+  // ── 12. RECALIBRATED A2 LEVEL TEST (loaded from reading.js) ────────────────
   function getBand(pct) {
-    if (pct >= 88) return "A2+ / Ready for B1";
-    if (pct >= 75) return "Solid A2";
-    if (pct >= 55) return "Mid A2";
-    if (pct >= 35) return "Early A2";
-    return "Foundation (A1 / Entering A2)";
+    if (pct >= 88) return "Solid A2 / Ready for B1";
+    if (pct >= 72) return "Solid A2";
+    if (pct >= 52) return "Mid A2";
+    if (pct >= 32) return "Early A2";
+    return "Foundation (A1+ / Entering A2)";
   }
 
   function renderTestTab() {
     renderTestHistory();
     const container = document.getElementById("test-container");
+    const questions = DATA.a2Test;
     if (!ui.testActive && !ui.testSubmitted) {
       container.innerHTML = "";
       return;
@@ -1113,14 +1384,14 @@
     if (ui.testSubmitted) {
       const counts = { vocab: [0, 0], grammar: [0, 0], reading: [0, 0] };
       let totalRight = 0;
-      LEVEL_TEST_QUESTIONS.forEach((q, idx) => {
+      questions.forEach((q, idx) => {
         counts[q.section][1] += 1;
         if (ui.testAnswers[idx] === q.answer) {
           counts[q.section][0] += 1;
           totalRight += 1;
         }
       });
-      const pct = Math.round((totalRight / LEVEL_TEST_QUESTIONS.length) * 100);
+      const pct = questions.length ? Math.round((totalRight / questions.length) * 100) : 0;
       const band = getBand(pct);
 
       const barRow = (lbl, [r, t]) => {
@@ -1132,7 +1403,7 @@
         </div>`;
       };
 
-      const reviewHtml = LEVEL_TEST_QUESTIONS.map((q, idx) => {
+      const reviewHtml = questions.map((q, idx) => {
         const picked = ui.testAnswers[idx];
         const ok = picked === q.answer;
         return `<div class="test-q">
@@ -1146,26 +1417,25 @@
 
       container.innerHTML = `
         <div class="card">
-          <h3>Result: ${totalRight} / ${LEVEL_TEST_QUESTIONS.length} (${pct}%) — <span class="pl-accent">${esc(band)}</span></h3>
+          <h3>Result: ${totalRight} / ${questions.length} (${pct}%) — <span class="pl-accent">${esc(band)}</span></h3>
           <div class="score-bars">
             ${barRow("Vocabulary", counts.vocab)}
             ${barRow("Grammar Patterns", counts.grammar)}
             ${barRow("Reading", counts.reading)}
           </div>
-          <p class="helper-text">Saved to your local score history below. (Informal self-check, not an official CEFR exam.)</p>
+          <p class="helper-text">Saved to your local score history below. (Informal A2 check — not an official CEFR exam.)</p>
           <details>
-            <summary style="cursor:pointer;font-weight:600;">Review all 24 answers &amp; explanations</summary>
+            <summary style="cursor:pointer;font-weight:600;">Review all ${questions.length} answers &amp; explanations</summary>
             ${reviewHtml}
           </details>
         </div>`;
       return;
     }
 
-    // Active test form
     const seenPassages = new Set();
     const renderSection = (sec, heading) => {
       let html = `<div class="card"><h3>${heading}</h3>`;
-      LEVEL_TEST_QUESTIONS.forEach((q, idx) => {
+      questions.forEach((q, idx) => {
         if (q.section !== sec) return;
         if (q.passage && !seenPassages.has(q.passageId)) {
           seenPassages.add(q.passageId);
@@ -1188,8 +1458,8 @@
 
     container.innerHTML = `
       <form id="level-test-form">
-        ${renderSection("vocab", "Part 1 — Vocabulary in Context (8)")}
-        ${renderSection("grammar", "Part 2 — Grammar Patterns in Sentences (10)")}
+        ${renderSection("vocab", "Part 1 — Everyday Vocabulary (8)")}
+        ${renderSection("grammar", "Part 2 — Core A2 Grammar Patterns (10)")}
         ${renderSection("reading", "Part 3 — Reading Comprehension (6)")}
         <div class="card">
           <button type="submit" class="btn btn-primary">Grade My Test</button>
@@ -1210,15 +1480,8 @@
       </div>`).join("");
   }
 
-  // ── 11. MOJA POLSKA PROFILE & KROK PO KROKU TRACKER ────────────────────────
-  function renderProfileTab() {
-    document.getElementById("prof-name").value = DATA.profile.name || "";
-    document.getElementById("prof-city").value = DATA.profile.city || "";
-    document.getElementById("prof-country").value = DATA.profile.country || "";
-    document.getElementById("prof-school").value = DATA.profile.school || "";
-    document.getElementById("prof-bio-pl").value = DATA.profile.bioPl || "";
-    document.getElementById("prof-bio-en").value = DATA.profile.bioEn || "";
-
+  // ── 13. MOJA POLSKA PROFILE (No Form Wipe!) & KROK TRACKER ─────────────────
+  function renderProfileListsOnly() {
     ["visitedCities", "wishlistCities", "favoritePlaces"].forEach((key) => {
       const items = DATA.profile[key] || [];
       document.getElementById(`list-${key}`).innerHTML = items.length
@@ -1227,8 +1490,18 @@
           ).join("")
         : `<span class="helper-text" style="margin:0;">None added yet.</span>`;
     });
+  }
 
+  function renderProfileTab() {
+    document.getElementById("prof-name").value = DATA.profile.name || "";
+    document.getElementById("prof-city").value = DATA.profile.city || "";
+    document.getElementById("prof-country").value = DATA.profile.country || "";
+    document.getElementById("prof-school").value = DATA.profile.school || "";
+    document.getElementById("prof-bio-pl").value = DATA.profile.bioPl || "";
+    document.getElementById("prof-bio-en").value = DATA.profile.bioEn || "";
+    renderProfileListsOnly();
     renderWorkbookTracker();
+    updateDirtyIndicators();
   }
 
   function renderWorkbookTracker() {
@@ -1249,9 +1522,9 @@
               <strong>${esc(wb.title)}</strong> <span class="badge badge-${esc(wb.id)}">${esc(wb.level)}</span>
               <div class="helper-text" style="margin:0.15rem 0;">${esc(wb.note)}</div>
             </div>
-            <div style="display:flex;align-items:center;gap:0.5rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
               <span class="en-sub">${done}/${unitNums.length} done · ${inProg} in progress (${pct}%)</span>
-              <button class="btn btn-sm" data-filter-book="${esc(wb.id)}">View Tagged Vocab</button>
+              <button type="button" class="btn btn-sm" data-filter-book="${esc(wb.id)}">View Tagged Vocab</button>
             </div>
           </div>
           <div class="bar-track" style="margin-top:0.4rem;"><div class="bar-fill" style="width:${pct}%;background:var(--ok);"></div></div>
@@ -1259,14 +1532,14 @@
             ${unitNums.map((u) => {
               const st = store.workbookProgress[`${wb.id}:${u}`] || "none";
               const label = st === "done" ? `U${u} ✓` : st === "progress" ? `U${u} …` : `U${u}`;
-              return `<button class="unit-btn status-${st}" data-wb-unit="${esc(wb.id)}:${u}" title="Click to cycle status">${label}</button>`;
+              return `<button type="button" class="unit-btn status-${st}" data-wb-unit="${esc(wb.id)}:${u}" title="Click to cycle status">${label}</button>`;
             }).join("")}
           </div>
         </div>`;
     }).join("");
   }
 
-  // ── 12. BUILDER, CONTRIBUTION MODE, PATCH & SPLIT EXPORT ───────────────────
+  // ── 14. BUILDER, CONTRIBUTION MODE, PATCH & SPLIT EXPORT ───────────────────
   function renderBuilderSelects() {
     const lCat = document.getElementById("new-l-cat");
     const cats = [...new Set([...DATA.categories, ...DATA.lessons.map((l) => l.category)])];
@@ -1316,7 +1589,7 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function exportJsModule(filename, varName, obj) {
@@ -1324,17 +1597,35 @@
     downloadFile(filename, `window.${varName} = ${serialized};\n`);
   }
 
+  function downloadProfileJs() {
+    exportJsModule("profile.js", "POLISH_HUB_PROFILE", {
+      meta: DATA.meta,
+      categories: DATA.categories,
+      profile: DATA.profile,
+      workbooks: DATA.workbooks
+    });
+    store.dirtyFlags.profile = false;
+    saveStore();
+    updateDirtyIndicators();
+    const st = document.getElementById("sync-status");
+    if (st) st.textContent = "Downloaded updated profile.js.";
+    showToast("Downloaded profile.js — upload to GitHub to save permanently.");
+  }
+
   function refreshAll() {
     rebuildData();
     renderHeader();
+    renderCheatSheet();
     renderLessons();
     renderVocab();
     populateQuizScopes();
     renderBuilderSelects();
-    if (ui.tab === "profile") renderProfileTab();
+    if (ui.tab === "reading") renderReadingTab();
+    if (ui.tab === "profile") renderProfileListsOnly();
+    updateHeaderOffset();
   }
 
-  // ── 13. EVENT WIRING ───────────────────────────────────────────────────────
+  // ── 15. EVENT WIRING ───────────────────────────────────────────────────────
   document.getElementById("theme-toggle").addEventListener("click", () => {
     store.dark = !store.dark;
     saveStore();
@@ -1352,11 +1643,7 @@
   document.getElementById("speed-select").addEventListener("change", (e) => {
     store.audioPrefs.speed = e.target.value;
     saveStore();
-  });
-  document.getElementById("mp3-mode-toggle").addEventListener("change", (e) => {
-    store.audioPrefs.tryMp3 = e.target.checked;
-    saveStore();
-    showToast(e.target.checked ? "Will try audio/*.mp3 first, then browser TTS" : "Using browser pl-PL voice directly");
+    showToast(`Audio speed: ${e.target.value}×`);
   });
   document.getElementById("stop-audio-btn").addEventListener("click", stopAudio);
 
@@ -1366,11 +1653,58 @@
     renderVocab();
   });
 
+  // Compact dropdown filters on Lessons & Vocab
+  document.getElementById("lesson-cat-select").addEventListener("change", (e) => {
+    stopShadowing();
+    ui.category = e.target.value;
+    renderLessons();
+  });
+  document.getElementById("lesson-pattern-select").addEventListener("change", (e) => {
+    stopShadowing();
+    ui.patternFilter = e.target.value || null;
+    ui.lessonReviewOnly = false;
+    renderLessons();
+  });
+  document.getElementById("vocab-source-select").addEventListener("change", (e) => {
+    ui.vocabSource = e.target.value;
+    ui.vocabReviewOnly = false;
+    renderVocab();
+  });
+  document.getElementById("vocab-cat-select").addEventListener("change", (e) => {
+    ui.vocabCat = e.target.value;
+    renderVocab();
+  });
+  document.getElementById("reading-topic-select").addEventListener("change", (e) => {
+    ui.readingTopic = e.target.value;
+    renderReadingTab();
+  });
+
+  document.getElementById("practice-filtered-cards-btn").addEventListener("click", () => {
+    const filtered = getFilteredVocab();
+    if (!filtered.length) {
+      showToast("No words in the current filter.");
+      return;
+    }
+    switchTab("quiz", false);
+    switchPracticeMode("cards");
+    updateHash("#flashcards");
+    buildCardDeck(filtered);
+    showToast(`Loaded ${filtered.length} filtered card(s).`);
+  });
+
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => switchTab(tab.dataset.tab));
   });
 
+  document.querySelectorAll(".subtab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchPracticeMode(btn.dataset.practice);
+      updateHash(btn.dataset.practice === "cards" ? "#flashcards" : "#quiz");
+    });
+  });
+
   window.addEventListener("hashchange", applyHashRoute);
+  window.addEventListener("resize", updateHeaderOffset);
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
@@ -1391,13 +1725,19 @@
     }
     if (e.key === " " && tag !== "button" && tag !== "a") {
       e.preventDefault();
-      cycleRecall();
+      if (ui.tab === "quiz" && ui.practiceMode === "cards" && ui.cardDeck.length) {
+        ui.cardFlipped = !ui.cardFlipped;
+        renderCardStage();
+      } else {
+        cycleRecall();
+      }
       return;
     }
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && ui.tab === "lessons" && !ui.patternFilter && !ui.lessonReviewOnly) {
       const list = getFilteredLessons();
       if (!list.length) return;
       e.preventDefault();
+      stopShadowing();
       const idx = list.findIndex((l) => l.id === ui.activeLessonId);
       const nextIdx = e.key === "ArrowDown"
         ? (idx + 1) % list.length
@@ -1412,6 +1752,21 @@
   document.addEventListener("click", (e) => {
     const t = e.target;
 
+    // Diacritic buttons under global search
+    const searchDia = t.closest("[data-search-char]");
+    if (searchDia) {
+      const inp = document.getElementById("global-search");
+      const start = inp.selectionStart ?? inp.value.length;
+      const end = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, start) + searchDia.dataset.searchChar + inp.value.slice(end);
+      inp.focus();
+      inp.setSelectionRange(start + 1, start + 1);
+      ui.search = inp.value;
+      renderLessons();
+      renderVocab();
+      return;
+    }
+
     // Reveal individual blurred text in recall mode
     if ((t.matches("[data-en-reveal]") && ui.recall === "pl-en") ||
         (t.matches("[data-pl-reveal]") && ui.recall === "en-pl")) {
@@ -1422,7 +1777,8 @@
     // Audio buttons
     const speakBtn = t.closest("[data-speak-text]");
     if (speakBtn) {
-      playPolish(speakBtn.dataset.speakText, speakBtn.dataset.mp3);
+      stopShadowing();
+      speakTTS(speakBtn.dataset.speakText);
       return;
     }
 
@@ -1435,7 +1791,7 @@
       saveStore();
       renderHeader();
       renderLessons();
-      if (ui.tab === "quiz" && ui.quizAnswered) renderQuizStage(ui.quizFeedback);
+      if (ui.tab === "quiz" && ui.practiceMode === "blank" && ui.quizAnswered) renderQuizStage(ui.quizFeedback);
       return;
     }
 
@@ -1448,37 +1804,29 @@
       saveStore();
       renderHeader();
       renderVocab();
+      if (ui.tab === "quiz" && ui.practiceMode === "cards") renderCardStage();
       return;
     }
 
-    // Lessons category filter
-    const lcat = t.closest("[data-lcat]");
-    if (lcat) {
-      ui.category = lcat.dataset.lcat;
-      ui.lessonReviewOnly = false;
-      renderLessons();
-      return;
-    }
-
+    // Review queue chips & clear buttons
     if (t.id === "lesson-review-chip") {
+      stopShadowing();
       ui.lessonReviewOnly = !ui.lessonReviewOnly;
       ui.patternFilter = null;
       renderLessons();
       return;
     }
-
-    // Pattern filters
-    const patBtn = t.closest("[data-pat]");
-    if (patBtn) {
-      const p = patBtn.dataset.pat;
-      ui.patternFilter = ui.patternFilter === p ? null : p;
+    if (t.id === "clear-lesson-filters-btn" || t.id === "back-to-lessons-btn") {
+      stopShadowing();
+      ui.category = "All";
+      ui.patternFilter = null;
       ui.lessonReviewOnly = false;
       renderLessons();
       return;
     }
-
     const jumpPat = t.closest("[data-jump-pat]");
     if (jumpPat) {
+      stopShadowing();
       ui.patternFilter = jumpPat.dataset.jumpPat;
       ui.lessonReviewOnly = false;
       switchTab("lessons");
@@ -1486,16 +1834,10 @@
       return;
     }
 
-    if (t.id === "clear-pat-btn" || t.id === "back-to-lessons-btn") {
-      ui.patternFilter = null;
-      ui.lessonReviewOnly = false;
-      renderLessons();
-      return;
-    }
-
     // Sidebar lesson select
     const lessonBtn = t.closest("[data-lesson-id]");
     if (lessonBtn) {
+      stopShadowing();
       ui.activeLessonId = lessonBtn.dataset.lessonId;
       updateHash(`#${ui.activeLessonId}`);
       renderLessons();
@@ -1503,52 +1845,57 @@
     }
 
     // Lesson header actions
+    if (t.id === "play-lesson-btn") {
+      const active = DATA.lessons.find((l) => l.id === ui.activeLessonId);
+      if (active) startLessonShadowing(active, getActiveLessonDisplayPairs(active));
+      return;
+    }
     if (t.id === "copy-notebook-btn") {
       const active = DATA.lessons.find((l) => l.id === ui.activeLessonId);
       if (active) copyLessonForNotebook(active);
       return;
     }
-
     if (t.id === "toggle-active-done-btn") {
       const id = ui.activeLessonId;
-      store.completedLessons[id] = !store.completedLessons[id];
-      if (!store.completedLessons[id]) delete store.completedLessons[id];
-      saveStore();
-      renderHeader();
+      const markingDone = !store.completedLessons[id];
+      if (markingDone) {
+        store.completedLessons[id] = true;
+        logStudyAction(1);
+      } else {
+        delete store.completedLessons[id];
+        saveStore();
+        renderHeader();
+      }
       renderLessons();
       return;
     }
-
     if (t.id === "quiz-this-lesson-btn") {
       document.getElementById("quiz-scope").value = ui.activeLessonId;
       switchTab("quiz");
+      switchPracticeMode("blank");
       loadNewQuizQuestion();
       return;
     }
-
     if (t.id === "quiz-review-btn") {
       document.getElementById("quiz-scope").value = "review";
       switchTab("quiz");
+      switchPracticeMode("blank");
       loadNewQuizQuestion();
       return;
     }
 
     // Vocab filters
-    const vsrc = t.closest("[data-vsrc]");
-    if (vsrc) {
-      ui.vocabSource = vsrc.dataset.vsrc;
-      ui.vocabReviewOnly = false;
-      renderVocab();
-      return;
-    }
     if (t.id === "vocab-review-chip") {
       ui.vocabReviewOnly = !ui.vocabReviewOnly;
       renderVocab();
       return;
     }
-    const vcat = t.closest("[data-vcat]");
-    if (vcat) {
-      ui.vocabCat = vcat.dataset.vcat;
+    if (t.id === "clear-vocab-filters-btn") {
+      ui.vocabSource = "all";
+      ui.vocabCat = "All";
+      ui.vocabRoot = null;
+      ui.vocabUnit = null;
+      ui.vocabReviewOnly = false;
       renderVocab();
       return;
     }
@@ -1558,6 +1905,7 @@
       ui.vocabUnit = null;
       ui.vocabSource = "all";
       ui.vocabCat = "All";
+      ui.vocabReviewOnly = false;
       renderVocab();
       return;
     }
@@ -1567,13 +1915,27 @@
       ui.vocabRoot = null;
       ui.vocabSource = "all";
       ui.vocabCat = "All";
+      ui.vocabReviewOnly = false;
       renderVocab();
       return;
     }
-    if (t.id === "clear-vocab-special-btn") {
-      ui.vocabRoot = null;
-      ui.vocabUnit = null;
-      renderVocab();
+
+    // Reading Corner toggles & answers
+    const readEnBtn = t.closest("[data-read-en]");
+    if (readEnBtn) {
+      const pid = readEnBtn.dataset.readEn;
+      ui.readingShowEn[pid] = !ui.readingShowEn[pid];
+      renderReadingTab();
+      return;
+    }
+    const readOptBtn = t.closest("[data-read-opt]");
+    if (readOptBtn) {
+      const qkey = readOptBtn.dataset.readQ;
+      if (ui.readingAnswers[qkey] === undefined) {
+        ui.readingAnswers[qkey] = Number(readOptBtn.dataset.readOpt);
+        logStudyAction(1);
+        renderReadingTab();
+      }
       return;
     }
 
@@ -1600,7 +1962,43 @@
       return;
     }
 
-    // Profile list add/remove
+    // Flashcard interactions (ignore audio/flag button clicks inside card)
+    if (t.closest("#flashcard-box") && !t.closest(".audio-btn") && !t.closest(".flag-btn")) {
+      ui.cardFlipped = !ui.cardFlipped;
+      renderCardStage();
+      return;
+    }
+    if (t.id === "card-flip-btn") {
+      ui.cardFlipped = true;
+      renderCardStage();
+      return;
+    }
+    if (t.id === "card-again-btn") {
+      if (ui.cardDeck.length) {
+        const cur = ui.cardDeck.shift();
+        ui.cardDeck.push(cur);
+        ui.cardFlipped = false;
+        logStudyAction(1);
+        renderCardStage();
+      }
+      return;
+    }
+    if (t.id === "card-got-btn") {
+      if (ui.cardDeck.length) {
+        ui.cardDeck.shift();
+        ui.cardMastered += 1;
+        ui.cardFlipped = false;
+        logStudyAction(1);
+        renderCardStage();
+      }
+      return;
+    }
+    if (t.id === "card-restart-btn") {
+      buildCardDeck();
+      return;
+    }
+
+    // Profile list add/remove (ONLY updates chip lists — preserves unsaved form fields!)
     const addListBtn = t.closest("[data-add-list]");
     if (addListBtn) {
       const key = addListBtn.dataset.addList;
@@ -1611,12 +2009,14 @@
       val.split(",").map((x) => x.trim()).filter(Boolean).forEach((entry) => {
         if (!cur.includes(entry)) cur.push(entry);
       });
-      store.profileOverrides = Object.assign({}, DATA.profile, { [key]: cur });
+      store.profileOverrides = Object.assign({}, store.profileOverrides || {}, { [key]: cur });
+      store.dirtyFlags.profile = true;
       saveStore();
       inp.value = "";
       rebuildData();
-      renderProfileTab();
-      showToast("List updated.");
+      renderProfileListsOnly();
+      updateDirtyIndicators();
+      showToast("List updated (download profile.js to save to GitHub).");
       return;
     }
     const delListBtn = t.closest("[data-del-list]");
@@ -1625,10 +2025,12 @@
       const idx = Number(delListBtn.dataset.delIdx);
       const cur = clone(DATA.profile[key] || []);
       cur.splice(idx, 1);
-      store.profileOverrides = Object.assign({}, DATA.profile, { [key]: cur });
+      store.profileOverrides = Object.assign({}, store.profileOverrides || {}, { [key]: cur });
+      store.dirtyFlags.profile = true;
       saveStore();
       rebuildData();
-      renderProfileTab();
+      renderProfileListsOnly();
+      updateDirtyIndicators();
       return;
     }
 
@@ -1650,6 +2052,7 @@
       ui.vocabCat = "All";
       ui.vocabRoot = null;
       ui.vocabUnit = null;
+      ui.vocabReviewOnly = false;
       switchTab("vocab");
       renderVocab();
     }
@@ -1659,15 +2062,19 @@
   document.addEventListener("change", (e) => {
     if (e.target.matches("[data-done-id]")) {
       const id = e.target.dataset.doneId;
-      if (e.target.checked) store.completedLessons[id] = true;
-      else delete store.completedLessons[id];
-      saveStore();
-      renderHeader();
+      if (e.target.checked) {
+        store.completedLessons[id] = true;
+        logStudyAction(1);
+      } else {
+        delete store.completedLessons[id];
+        saveStore();
+        renderHeader();
+      }
       renderLessons();
     }
   });
 
-  // Quiz form & buttons
+  // Quiz & Level Test form submissions
   document.addEventListener("submit", (e) => {
     if (e.target.id === "quiz-type-form") {
       e.preventDefault();
@@ -1676,32 +2083,33 @@
     if (e.target.id === "level-test-form") {
       e.preventDefault();
       ui.testAnswers = {};
-      LEVEL_TEST_QUESTIONS.forEach((_, idx) => {
+      const questions = DATA.a2Test;
+      questions.forEach((_, idx) => {
         const picked = e.target.querySelector(`input[name="tq-${idx}"]:checked`);
         if (picked) ui.testAnswers[idx] = Number(picked.value);
       });
       const counts = { vocab: [0, 0], grammar: [0, 0], reading: [0, 0] };
       let totalRight = 0;
-      LEVEL_TEST_QUESTIONS.forEach((q, idx) => {
+      questions.forEach((q, idx) => {
         counts[q.section][1] += 1;
         if (ui.testAnswers[idx] === q.answer) {
           counts[q.section][0] += 1;
           totalRight += 1;
         }
       });
-      const pct = Math.round((totalRight / LEVEL_TEST_QUESTIONS.length) * 100);
+      const pct = questions.length ? Math.round((totalRight / questions.length) * 100) : 0;
       const band = getBand(pct);
       store.testHistory.push({
         date: new Date().toLocaleDateString("en-GB"),
         totalRight,
-        total: LEVEL_TEST_QUESTIONS.length,
+        total: questions.length,
         pct,
         band,
-        vocab: Math.round((counts.vocab[0] / counts.vocab[1]) * 100),
-        grammar: Math.round((counts.grammar[0] / counts.grammar[1]) * 100),
-        reading: Math.round((counts.reading[0] / counts.reading[1]) * 100)
+        vocab: counts.vocab[1] ? Math.round((counts.vocab[0] / counts.vocab[1]) * 100) : 0,
+        grammar: counts.grammar[1] ? Math.round((counts.grammar[0] / counts.grammar[1]) * 100) : 0,
+        reading: counts.reading[1] ? Math.round((counts.reading[0] / counts.reading[1]) * 100) : 0
       });
-      saveStore();
+      logStudyAction(1);
       ui.testSubmitted = true;
       ui.testActive = false;
       renderTestTab();
@@ -1721,6 +2129,13 @@
     showToast("Quiz score reset.");
   });
 
+  document.getElementById("card-scope").addEventListener("change", () => buildCardDeck());
+  document.getElementById("card-dir").addEventListener("change", () => {
+    ui.cardFlipped = false;
+    renderCardStage();
+  });
+  document.getElementById("card-shuffle-btn").addEventListener("click", () => buildCardDeck());
+
   document.getElementById("start-test-btn").addEventListener("click", () => {
     ui.testActive = true;
     ui.testSubmitted = false;
@@ -1734,13 +2149,15 @@
     renderTestHistory();
   });
 
-  // Profile form & bio audio
+  // Profile form & direct profile.js export
   document.getElementById("play-bio-btn").addEventListener("click", () => {
-    playPolish(document.getElementById("prof-bio-pl").value || DATA.profile.bioPl, "audio/profile-bio.mp3");
+    stopShadowing();
+    speakTTS(document.getElementById("prof-bio-pl").value || DATA.profile.bioPl);
   });
+  document.getElementById("profile-download-btn").addEventListener("click", downloadProfileJs);
   document.getElementById("profile-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    store.profileOverrides = Object.assign({}, DATA.profile, {
+    store.profileOverrides = Object.assign({}, store.profileOverrides || {}, {
       name: document.getElementById("prof-name").value.trim(),
       city: document.getElementById("prof-city").value.trim(),
       country: document.getElementById("prof-country").value.trim(),
@@ -1748,9 +2165,11 @@
       bioPl: document.getElementById("prof-bio-pl").value.trim(),
       bioEn: document.getElementById("prof-bio-en").value.trim()
     });
+    store.dirtyFlags.profile = true;
     saveStore();
-    refreshAll();
-    showToast("Moja Polska profile saved!");
+    rebuildData();
+    renderHeader();
+    showToast("Saved in browser! Click Download profile.js to update GitHub.");
   });
 
   // Builder: Contribution mode
@@ -1760,7 +2179,6 @@
     showToast(ui.gfMode ? "From Her mode ON — new entries auto-tagged." : "From Her mode OFF.");
   });
 
-  // Builder: batch preview
   document.getElementById("new-l-batch").addEventListener("input", (e) => {
     const parsed = parseBatchSentences(e.target.value);
     document.getElementById("batch-preview").textContent = `${parsed.length} sentence pair(s) detected`;
@@ -1781,19 +2199,11 @@
     const maxNum = Math.floor(Math.max(10, ...DATA.lessons.map((l) => Number(l.number) || 0)));
     const nextNum = maxNum + 1;
     const id = `lesson-${nextNum}-${slugify(title).slice(0, 12)}`;
-    const lessonObj = {
-      id,
-      number: nextNum,
-      title,
-      englishTitle,
-      category,
-      source,
-      sentences: sentences.length ? sentences : [],
-      notes: note ? [note] : []
-    };
+    const lessonObj = { id, number: nextNum, title, englishTitle, category, source, sentences, notes: note ? [note] : [] };
     if (krokUnit) lessonObj.krokUnit = krokUnit;
 
     store.addedLessons.push(lessonObj);
+    store.dirtyFlags.lessons = true;
     saveStore();
     e.target.reset();
     document.getElementById("batch-preview").textContent = "0 sentences detected";
@@ -1820,7 +2230,14 @@
     if (rootFamily) word.rootFamily = rootFamily;
     if (krokUnit) word.krokUnit = krokUnit;
 
+    if (DATA.vocab.some((v) => wordKey(v) === wordKey(word))) {
+      document.getElementById("sync-status").textContent = `"${pl}" is already in your Vocab Bank.`;
+      showToast(`"${pl}" already exists.`);
+      return;
+    }
+
     store.addedWords.push(word);
+    store.dirtyFlags.vocab = true;
     saveStore();
     e.target.reset();
     refreshAll();
@@ -1839,11 +2256,19 @@
     const note = document.getElementById("new-s-note").value.trim();
     if (!pl || !en) return;
 
+    const target = DATA.lessons.find((l) => l.id === lessonId);
+    if (target && target.sentences.some((s) => norm(s.pl) === norm(pl) && norm(s.en) === norm(en))) {
+      document.getElementById("sync-status").textContent = "That sentence is already in this lesson.";
+      showToast("Sentence already exists.");
+      return;
+    }
+
     const sent = { lessonId, pl, en, source };
     if (pattern) sent.patterns = [pattern];
     if (note) sent.note = note;
 
     store.addedSentences.push(sent);
+    store.dirtyFlags.lessons = true;
     saveStore();
     e.target.reset();
     refreshAll();
@@ -1851,23 +2276,22 @@
     showToast("Sentence added!");
   });
 
-  // Sync: Export Patch JSON (only custom additions)
+  // Sync: Export / Import JSON Patch (deduped against base data!)
   document.getElementById("export-patch-btn").addEventListener("click", () => {
     const patch = {
       type: "polish-hub-patch",
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       addedLessons: store.addedLessons,
       addedWords: store.addedWords,
       addedSentences: store.addedSentences
     };
-    const dateStamp = new Date().toISOString().slice(0, 10);
+    const dateStamp = localDateStr();
     downloadFile(`polish-hub-patch-${dateStamp}.json`, JSON.stringify(patch, null, 2), "application/json");
     document.getElementById("sync-status").textContent =
-      `Exported patch: ${patch.addedLessons.length} lessons, ${patch.addedWords.length} words, ${patch.addedSentences.length} sentences.`;
+      `Exported patch: ${patch.addedLessons.length} lesson(s), ${patch.addedWords.length} word(s), ${patch.addedSentences.length} sentence(s).`;
   });
 
-  // Sync: Import Patch JSON (merge with deduplication)
   document.getElementById("import-patch-input").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -1879,25 +2303,30 @@
         let lAdded = 0, wAdded = 0, sAdded = 0;
 
         (patch.addedLessons || []).forEach((nl) => {
-          if (!DATA.lessons.some((l) => l.id === nl.id) && !store.addedLessons.some((l) => l.id === nl.id)) {
+          if (nl && nl.id && !DATA.lessons.some((l) => l.id === nl.id) && !store.addedLessons.some((l) => l.id === nl.id)) {
             store.addedLessons.push(nl);
             lAdded++;
           }
         });
         (patch.addedWords || []).forEach((nw) => {
-          const dup = DATA.vocab.some((v) => wordKey(v) === wordKey(nw));
-          if (!dup) {
+          if (nw && nw.pl && nw.en && !DATA.vocab.some((v) => wordKey(v) === wordKey(nw))) {
             store.addedWords.push(nw);
             wAdded++;
           }
         });
         (patch.addedSentences || []).forEach((ns) => {
-          const dup = store.addedSentences.some((s) => s.lessonId === ns.lessonId && norm(s.pl) === norm(ns.pl));
-          if (!dup) {
+          if (!ns || !ns.lessonId || !ns.pl || !ns.en) return;
+          const target = DATA.lessons.find((l) => l.id === ns.lessonId);
+          const dupInBase = target && target.sentences.some((s) => norm(s.pl) === norm(ns.pl) && norm(s.en) === norm(ns.en));
+          const dupInStore = store.addedSentences.some((s) => s.lessonId === ns.lessonId && norm(s.pl) === norm(ns.pl) && norm(s.en) === norm(ns.en));
+          if (!dupInBase && !dupInStore) {
             store.addedSentences.push(ns);
             sAdded++;
           }
         });
+
+        if (lAdded || sAdded) store.dirtyFlags.lessons = true;
+        if (wAdded) store.dirtyFlags.vocab = true;
         saveStore();
         refreshAll();
         const msg = `Merged patch: +${lAdded} lesson(s), +${wAdded} word(s), +${sAdded} sentence(s).`;
@@ -1912,53 +2341,57 @@
     reader.readAsText(file);
   });
 
-  // Permanent Split File Exports
+  // Permanent Split Exports
   document.getElementById("export-lessons-btn").addEventListener("click", () => {
     const cleanLessons = DATA.lessons.map((l) => ({
       ...l,
       sentences: l.sentences.map(({ isAdded, ...rest }) => rest)
     }));
     exportJsModule("lessons.js", "POLISH_HUB_LESSONS", cleanLessons);
+    store.dirtyFlags.lessons = false;
+    saveStore();
+    updateDirtyIndicators();
     document.getElementById("sync-status").textContent = "Downloaded updated lessons.js.";
   });
 
   document.getElementById("export-vocab-btn").addEventListener("click", () => {
     exportJsModule("vocab.js", "POLISH_HUB_VOCAB", DATA.vocab);
+    store.dirtyFlags.vocab = false;
+    saveStore();
+    updateDirtyIndicators();
     document.getElementById("sync-status").textContent = "Downloaded updated vocab.js.";
   });
 
-  document.getElementById("export-profile-btn").addEventListener("click", () => {
-    exportJsModule("profile.js", "POLISH_HUB_PROFILE", {
-      meta: DATA.meta,
-      categories: DATA.categories,
-      profile: DATA.profile,
-      workbooks: DATA.workbooks
-    });
-    document.getElementById("sync-status").textContent = "Downloaded updated profile.js.";
-  });
+  document.getElementById("export-profile-btn").addEventListener("click", downloadProfileJs);
 
   document.getElementById("reset-local-btn").addEventListener("click", () => {
-    if (!confirm("Clear locally saved words, lessons, sentences, and flags in this browser? Make sure you downloaded your files or patch first.")) return;
-    localStorage.removeItem(STORAGE_KEY_V2);
+    if (!confirm("Clear locally saved words, lessons, sentences, profile edits, and flags in this browser? Download your updated JS files or patch first.")) return;
+    localStorage.removeItem(STORAGE_KEY_V3);
     store = loadStore();
     refreshAll();
     document.getElementById("sync-status").textContent = "Browser additions cleared.";
     showToast("Cleared browser additions.");
   });
 
-  // ── 14. INIT ───────────────────────────────────────────────────────────────
+  // ── 16. INIT ───────────────────────────────────────────────────────────────
   applyTheme();
-  document.getElementById("speed-select").value = store.audioPrefs.speed || "0.9";
-  document.getElementById("mp3-mode-toggle").checked = Boolean(store.audioPrefs.tryMp3);
+  document.getElementById("speed-select").value = store.audioPrefs.speed || "1";
   if ("speechSynthesis" in window) {
     loadVoices();
     window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
   }
   renderHeader();
+  renderCheatSheet();
   renderLessons();
   renderVocab();
+  renderReadingTab();
   populateQuizScopes();
   renderBuilderSelects();
   renderTestTab();
   applyHashRoute();
+  updateHeaderOffset();
+  if ("ResizeObserver" in window) {
+    const hdr = document.querySelector(".site-header");
+    if (hdr) new ResizeObserver(updateHeaderOffset).observe(hdr);
+  }
 })();
