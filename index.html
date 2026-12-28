@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dziennik Języka Polskiego — Polish Learning Hub</title>
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Polski Hub" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Crect x='8' y='10' width='48' height='22' rx='4' fill='%23ffffff'/%3E%3Ctext x='32' y='52' font-family='system-ui,sans-serif' font-size='20' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EPL%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -42,7 +48,7 @@
 
     <div class="search-row">
       <div class="search-box-wrap">
-        <input type="search" id="global-search" placeholder="Search Polish, English, notes, roots, or patterns... (press /)" autocomplete="off" />
+        <input type="search" id="global-search" placeholder="Search Polish, English, variants, notes, or patterns... (press /)" autocomplete="off" />
         <div class="search-diacritics" aria-label="Insert Polish character into search">
           <button type="button" class="dia-mini" data-search-char="ą">ą</button>
           <button type="button" class="dia-mini" data-search-char="ć">ć</button>
@@ -59,12 +65,10 @@
     </div>
 
     <nav class="tabs" role="tablist">
-      <button type="button" class="tab active" data-tab="lessons" role="tab">Lessons</button>
-      <button type="button" class="tab" data-tab="vocab" role="tab">Vocab Bank</button>
-      <button type="button" class="tab" data-tab="reading" role="tab">Reading (B1)</button>
-      <button type="button" class="tab" data-tab="quiz" role="tab">Quiz &amp; Cards</button>
-      <button type="button" class="tab" data-tab="test" role="tab">Level Test</button>
-      <button type="button" class="tab" data-tab="profile" role="tab">Moja Polska</button>
+      <button type="button" class="tab active" data-tab="study" role="tab">Study</button>
+      <button type="button" class="tab" data-tab="practice" role="tab">Practice</button>
+      <button type="button" class="tab" data-tab="together" role="tab">Together</button>
+      <button type="button" class="tab" data-tab="progress" role="tab">Progress</button>
       <button type="button" class="tab" data-tab="builder" role="tab">
         Builder &amp; Sync <span id="unsaved-tab-dot" class="tab-dot hidden" title="Unsaved local changes — export your JS files to save to GitHub">●</span>
       </button>
@@ -74,98 +78,117 @@
   <main class="container">
     <div id="load-error" class="load-error hidden"></div>
 
-    <!-- LESSONS TAB -->
-    <section id="tab-lessons" class="tab-panel active">
-      <div class="collapsible-row">
-        <details class="mission-card">
-          <summary>
-            <strong>Moja Misja</strong> — <span id="goal-pl" class="pl-accent"></span>
-          </summary>
-          <div class="mission-body">
-            <p><strong>Goal:</strong> <span id="goal-pl-full"></span> <span class="en-sub" id="goal-en-full"></span></p>
-            <p><strong>Idea:</strong> <span id="idea-pl-full"></span> <span class="en-sub" id="idea-en-full"></span></p>
-            <blockquote id="mission-pl"></blockquote>
-            <p class="en-sub" id="mission-en"></p>
-          </div>
-        </details>
-
-        <details class="mission-card cheat-sheet-card">
-          <summary>
-            <strong>Grammar Pattern Cheat-Sheet</strong> <span class="en-sub">(8 core triggers, no tables)</span>
-          </summary>
-          <div class="cheat-sheet-grid" id="cheat-sheet-grid"></div>
-        </details>
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 1. STUDY TAB (Lessons · Reading B1 · Vocab Bank)                       -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="subtab-row" role="tablist" aria-label="Study sections">
+        <button type="button" class="subtab-btn active" data-parent="study" data-subtab="lessons">Lessons</button>
+        <button type="button" class="subtab-btn" data-parent="study" data-subtab="reading">Reading (B1)</button>
+        <button type="button" class="subtab-btn" data-parent="study" data-subtab="vocab">Vocab Bank</button>
       </div>
 
-      <div class="compact-filter-row" id="lesson-filter-bar">
-        <select id="lesson-cat-select" class="filter-select" aria-label="Filter lessons by category"></select>
-        <select id="lesson-pattern-select" class="filter-select" aria-label="Filter lessons by grammar pattern"></select>
-        <button type="button" class="chip chip-review" id="lesson-review-chip">★ Review Queue (0)</button>
-        <span id="lesson-active-filter" class="active-filter-pill hidden"></span>
-      </div>
+      <!-- Study -> Lessons -->
+      <div id="sub-lessons" class="sub-panel">
+        <div id="wotd-bar" class="wotd-bar"></div>
 
-      <div class="lessons-layout">
-        <aside class="lesson-sidebar" id="lesson-sidebar"></aside>
-        <article class="lesson-view" id="lesson-view"></article>
-      </div>
-    </section>
+        <div class="collapsible-row">
+          <details class="mission-card">
+            <summary>
+              <strong>Moja Misja</strong> — <span id="goal-pl" class="pl-accent"></span>
+            </summary>
+            <div class="mission-body">
+              <p><strong>Goal:</strong> <span id="goal-pl-full"></span> <span class="en-sub" id="goal-en-full"></span></p>
+              <p><strong>Idea:</strong> <span id="idea-pl-full"></span> <span class="en-sub" id="idea-en-full"></span></p>
+              <blockquote id="mission-pl"></blockquote>
+              <p class="en-sub" id="mission-en"></p>
+            </div>
+          </details>
 
-    <!-- VOCAB TAB -->
-    <section id="tab-vocab" class="tab-panel">
-      <div class="compact-filter-row" id="vocab-filter-bar">
-        <select id="vocab-source-select" class="filter-select" aria-label="Filter vocabulary by source"></select>
-        <select id="vocab-cat-select" class="filter-select" aria-label="Filter vocabulary by category"></select>
-        <button type="button" class="chip chip-review" id="vocab-review-chip">★ Review Queue (0)</button>
-        <span id="vocab-active-filter" class="active-filter-pill hidden"></span>
-      </div>
+          <details class="mission-card cheat-sheet-card">
+            <summary>
+              <strong>Grammar Pattern Cheat-Sheet</strong> <span class="en-sub">(8 core triggers, no tables)</span>
+            </summary>
+            <div class="cheat-sheet-grid" id="cheat-sheet-grid"></div>
+          </details>
+        </div>
 
-      <div id="vocab-related-sentences" class="related-sentences-card hidden"></div>
-      <div class="vocab-summary-row">
-        <div class="vocab-summary" id="vocab-summary"></div>
-        <button type="button" class="btn btn-sm btn-primary" id="practice-filtered-cards-btn">Flip Cards (Current Filter)</button>
-      </div>
-      <div class="table-wrap">
-        <table class="vocab-table">
-          <thead>
-            <tr>
-              <th>Polish</th>
-              <th>English</th>
-              <th>Category</th>
-              <th>Root / Unit</th>
-              <th>Source</th>
-              <th class="col-actions">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="vocab-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+        <div class="compact-filter-row" id="lesson-filter-bar">
+          <select id="lesson-cat-select" class="filter-select" aria-label="Filter lessons by category"></select>
+          <select id="lesson-pattern-select" class="filter-select" aria-label="Filter lessons by grammar pattern"></select>
+          <button type="button" class="chip chip-review" id="lesson-review-chip">★ Review Queue (0)</button>
+          <span id="lesson-active-filter" class="active-filter-pill hidden"></span>
+        </div>
 
-    <!-- B1 READING CORNER TAB -->
-    <section id="tab-reading" class="tab-panel">
-      <div class="card">
-        <div class="card-header-row">
-          <div>
-            <h2>B1 Reading &amp; Debate Corner</h2>
-            <p class="helper-text" style="margin-bottom:0;">
-              Short opinion paragraphs on economics, law, politics, trade, and history. Listen aloud, toggle English, review key words underneath, and answer 2 quick checks.
-            </p>
-          </div>
-          <select id="reading-topic-select" class="filter-select" aria-label="Filter reading passages by topic"></select>
+        <div class="lessons-layout">
+          <aside class="lesson-sidebar" id="lesson-sidebar"></aside>
+          <article class="lesson-view" id="lesson-view"></article>
         </div>
       </div>
-      <div id="reading-list"></div>
-    </section>
 
-    <!-- QUIZ & FLASHCARDS TAB -->
-    <section id="tab-quiz" class="tab-panel">
-      <div class="subtab-row" role="group" aria-label="Practice mode">
-        <button type="button" class="subtab-btn active" data-practice="blank">Fill-in-the-Blank</button>
-        <button type="button" class="subtab-btn" data-practice="cards">Flip Flashcards</button>
+      <!-- Study -> Reading (B1) -->
+      <div id="sub-reading" class="sub-panel hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2>B1 Reading &amp; Debate Corner</h2>
+              <p class="helper-text" style="margin-bottom:0;">
+                Short opinion paragraphs on economics, law, politics, trade, and history. Listen aloud, toggle English or Teacher Prompts, review key words underneath, and answer 2 quick checks.
+              </p>
+            </div>
+            <select id="reading-topic-select" class="filter-select" aria-label="Filter reading passages by topic"></select>
+          </div>
+        </div>
+        <div id="reading-list"></div>
       </div>
 
-      <!-- Fill-in-the-Blank -->
-      <div id="practice-blank">
+      <!-- Study -> Vocab Bank -->
+      <div id="sub-vocab" class="sub-panel hidden">
+        <div class="compact-filter-row" id="vocab-filter-bar">
+          <select id="vocab-source-select" class="filter-select" aria-label="Filter vocabulary by source"></select>
+          <select id="vocab-cat-select" class="filter-select" aria-label="Filter vocabulary by category"></select>
+          <button type="button" class="chip chip-review" id="vocab-review-chip">★ Review Queue (0)</button>
+          <span id="vocab-active-filter" class="active-filter-pill hidden"></span>
+        </div>
+
+        <div id="vocab-related-sentences" class="related-sentences-card hidden"></div>
+        <div class="vocab-summary-row">
+          <div class="vocab-summary" id="vocab-summary"></div>
+          <button type="button" class="btn btn-sm btn-primary" id="practice-filtered-cards-btn">Flip Cards (Current Filter)</button>
+        </div>
+        <div class="table-wrap">
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>Polish</th>
+                <th>English</th>
+                <th>Category</th>
+                <th>Root / Unit</th>
+                <th>Source</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 2. PRACTICE TAB (6 Active Drills)                                      -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="subtab-row" role="tablist" aria-label="Practice drills">
+        <button type="button" class="subtab-btn active" data-parent="practice" data-subtab="blank">Fill-in-the-Blank</button>
+        <button type="button" class="subtab-btn" data-parent="practice" data-subtab="cards">Flip Cards</button>
+        <button type="button" class="subtab-btn" data-parent="practice" data-subtab="wordbuilder">Word-Builder</button>
+        <button type="button" class="subtab-btn" data-parent="practice" data-subtab="dictation">Dictation</button>
+        <button type="button" class="subtab-btn" data-parent="practice" data-subtab="scramble">Scramble</button>
+        <button type="button" class="subtab-btn" data-parent="practice" data-subtab="cases">Case Sprints</button>
+      </div>
+
+      <!-- Practice -> Fill-in-the-Blank -->
+      <div id="sub-blank" class="sub-panel">
         <div class="card quiz-controls-card">
           <div class="quiz-controls">
             <label>Source:
@@ -185,8 +208,8 @@
         <div class="card quiz-card" id="quiz-stage"></div>
       </div>
 
-      <!-- Flip Flashcards -->
-      <div id="practice-cards" class="hidden">
+      <!-- Practice -> Flip Cards -->
+      <div id="sub-cards" class="sub-panel hidden">
         <div class="card quiz-controls-card">
           <div class="quiz-controls">
             <label>Deck:
@@ -204,105 +227,160 @@
         </div>
         <div id="card-stage"></div>
       </div>
+
+      <!-- Practice -> Word-Builder (Root Families) -->
+      <div id="sub-wordbuilder" class="sub-panel hidden">
+        <div id="wordbuilder-root"></div>
+      </div>
+
+      <!-- Practice -> Listening Dictation -->
+      <div id="sub-dictation" class="sub-panel hidden">
+        <div id="dictation-root"></div>
+      </div>
+
+      <!-- Practice -> Sentence Scramble -->
+      <div id="sub-scramble" class="sub-panel hidden">
+        <div id="scramble-root"></div>
+      </div>
+
+      <!-- Practice -> Case Sprints -->
+      <div id="sub-cases" class="sub-panel hidden">
+        <div id="cases-root"></div>
+      </div>
     </section>
 
-    <!-- A2 PLACEMENT & PROGRESS LEVEL TEST TAB -->
-    <section id="tab-test" class="tab-panel">
-      <div class="card">
-        <h2>A2 Placement &amp; Progress Check</h2>
-        <p class="helper-text">
-          24 everyday questions calibrated from A1+ to Solid A2: Vocabulary (8), Core Grammar Patterns (10), and Reading Comprehension (6).
-          Informal self-check to track your progress inside A2 — not an official CEFR exam.
-        </p>
-        <div class="btn-row">
-          <button type="button" id="start-test-btn" class="btn btn-primary">Start New Attempt</button>
-          <button type="button" id="clear-test-history-btn" class="btn btn-sm">Clear History</button>
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 3. TOGETHER TAB (Her Daily 5 · Spot the Mistake · 3-Sentence Journal)  -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-together" class="tab-panel">
+      <div class="subtab-row" role="tablist" aria-label="Together & writing activities">
+        <button type="button" class="subtab-btn active" data-parent="together" data-subtab="daily5">Her Daily 5</button>
+        <button type="button" class="subtab-btn" data-parent="together" data-subtab="mistake">Spot the Mistake</button>
+        <button type="button" class="subtab-btn" data-parent="together" data-subtab="journal">3-Sentence Journal</button>
+      </div>
+
+      <div id="sub-daily5" class="sub-panel">
+        <div id="daily5-root"></div>
+      </div>
+
+      <div id="sub-mistake" class="sub-panel hidden">
+        <div id="mistake-root"></div>
+      </div>
+
+      <div id="sub-journal" class="sub-panel hidden">
+        <div id="journal-root"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 4. PROGRESS TAB (Level Test · Moja Polska & Workbooks)                 -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-progress" class="tab-panel">
+      <div class="subtab-row" role="tablist" aria-label="Progress & profile">
+        <button type="button" class="subtab-btn active" data-parent="progress" data-subtab="test">Level Test</button>
+        <button type="button" class="subtab-btn" data-parent="progress" data-subtab="profile">Moja Polska</button>
+      </div>
+
+      <!-- Progress -> Level Test -->
+      <div id="sub-test" class="sub-panel">
+        <div class="card">
+          <h2>A2 Placement &amp; Progress Check</h2>
+          <p class="helper-text">
+            24 everyday questions calibrated from A1+ to Solid A2: Vocabulary (8), Core Grammar Patterns (10), and Reading Comprehension (6).
+            Informal self-check to track your progress inside A2 — not an official CEFR exam.
+          </p>
+          <div class="btn-row">
+            <button type="button" id="start-test-btn" class="btn btn-primary">Start New Attempt</button>
+            <button type="button" id="clear-test-history-btn" class="btn btn-sm">Clear History</button>
+          </div>
+        </div>
+        <div id="test-container"></div>
+        <div class="card" id="test-history-card">
+          <h3>Saved Score History</h3>
+          <div id="test-history-list"></div>
         </div>
       </div>
-      <div id="test-container"></div>
-      <div class="card" id="test-history-card">
-        <h3>Saved Score History</h3>
-        <div id="test-history-list"></div>
-      </div>
-    </section>
 
-    <!-- MOJA POLSKA & WORKBOOKS TAB -->
-    <section id="tab-profile" class="tab-panel">
-      <div class="card privacy-banner">
-        <strong>Privacy reminder:</strong> If this site is hosted on a public GitHub Pages link, anyone with the URL can read what you export to <code>profile.js</code>. Keep personal details general.
-      </div>
+      <!-- Progress -> Moja Polska & Workbooks -->
+      <div id="sub-profile" class="sub-panel hidden">
+        <div class="card privacy-banner">
+          <strong>Privacy reminder:</strong> If this site is hosted on a public GitHub Pages link, anyone with the URL can read what you export to <code>profile.js</code>. Keep personal details general.
+        </div>
 
-      <div class="profile-grid">
-        <div class="card">
+        <div class="profile-grid">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 style="margin-bottom:0.2rem;">Moja Polska</h2>
+                <div id="profile-unsaved-hint" class="profile-save-hint">Saves in this browser first; click Download profile.js to update GitHub.</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="audio-btn" id="play-bio-btn" title="Listen to Polish bio">🔊 Read Bio</button>
+                <button type="button" class="btn btn-sm" id="profile-download-btn">Download profile.js <span class="unsaved-dot hidden" data-dot="profile">●</span></button>
+              </div>
+            </div>
+            <form id="profile-form" class="stacked-form" style="margin-top:0.75rem;">
+              <div class="form-row-2">
+                <label>Name <input type="text" id="prof-name" /></label>
+                <label>Home City <input type="text" id="prof-city" /></label>
+              </div>
+              <div class="form-row-2">
+                <label>Country <input type="text" id="prof-country" /></label>
+                <label>University / School (optional) <input type="text" id="prof-school" placeholder="Optional" /></label>
+              </div>
+              <label>Polish Bio <textarea id="prof-bio-pl" rows="3"></textarea></label>
+              <label>English Bio <textarea id="prof-bio-en" rows="2"></textarea></label>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Places &amp; Travel Lists</h3>
+            <p class="helper-text">Adding or removing items updates immediately without clearing anything you typed on the left.</p>
+            <div class="tag-editor" data-list="visitedCities">
+              <label class="tag-editor-label" for="add-visitedCities">Cities Visited</label>
+              <div class="chip-list" id="list-visitedCities"></div>
+              <div class="inline-add">
+                <input type="text" id="add-visitedCities" placeholder="e.g., Kraków" />
+                <button type="button" class="btn btn-sm" data-add-list="visitedCities">Add</button>
+              </div>
+            </div>
+            <div class="tag-editor" data-list="wishlistCities">
+              <label class="tag-editor-label" for="add-wishlistCities">Wishlist (Want to Visit)</label>
+              <div class="chip-list" id="list-wishlistCities"></div>
+              <div class="inline-add">
+                <input type="text" id="add-wishlistCities" placeholder="e.g., Gdańsk, Wrocław" />
+                <button type="button" class="btn btn-sm" data-add-list="wishlistCities">Add</button>
+              </div>
+            </div>
+            <div class="tag-editor" data-list="favoritePlaces">
+              <label class="tag-editor-label" for="add-favoritePlaces">Favorite Spots</label>
+              <div class="chip-list" id="list-favoritePlaces"></div>
+              <div class="inline-add">
+                <input type="text" id="add-favoritePlaces" placeholder="e.g., Park Poniatowskiego" />
+                <button type="button" class="btn btn-sm" data-add-list="favoritePlaces">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="workbook-tracker-card">
           <div class="card-header-row">
             <div>
-              <h2 style="margin-bottom:0.2rem;">Moja Polska</h2>
-              <div id="profile-unsaved-hint" class="profile-save-hint">Saves in this browser first; click Download profile.js to update GitHub.</div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="audio-btn" id="play-bio-btn" title="Listen to Polish bio">🔊 Read Bio</button>
-              <button type="button" class="btn btn-sm" id="profile-download-btn">Download profile.js <span class="unsaved-dot hidden" data-dot="profile">●</span></button>
+              <h2>Krok po kroku 1 &amp; 2 Tracker</h2>
+              <p class="helper-text">Click any unit to cycle: Not Started → In Progress → Done. Click "View Tagged Vocab" to see words from that book.</p>
             </div>
           </div>
-          <form id="profile-form" class="stacked-form" style="margin-top:0.75rem;">
-            <div class="form-row-2">
-              <label>Name <input type="text" id="prof-name" /></label>
-              <label>Home City <input type="text" id="prof-city" /></label>
-            </div>
-            <div class="form-row-2">
-              <label>Country <input type="text" id="prof-country" /></label>
-              <label>University / School (optional) <input type="text" id="prof-school" placeholder="Optional" /></label>
-            </div>
-            <label>Polish Bio <textarea id="prof-bio-pl" rows="3"></textarea></label>
-            <label>English Bio <textarea id="prof-bio-en" rows="2"></textarea></label>
-            <div class="btn-row">
-              <button type="submit" class="btn btn-primary">Save Profile</button>
-            </div>
-          </form>
+          <div id="workbook-tracker"></div>
         </div>
-
-        <div class="card">
-          <h3>Places &amp; Travel Lists</h3>
-          <p class="helper-text">Adding or removing items updates immediately without clearing anything you typed on the left.</p>
-          <div class="tag-editor" data-list="visitedCities">
-            <label class="tag-editor-label" for="add-visitedCities">Cities Visited</label>
-            <div class="chip-list" id="list-visitedCities"></div>
-            <div class="inline-add">
-              <input type="text" id="add-visitedCities" placeholder="e.g., Kraków" />
-              <button type="button" class="btn btn-sm" data-add-list="visitedCities">Add</button>
-            </div>
-          </div>
-          <div class="tag-editor" data-list="wishlistCities">
-            <label class="tag-editor-label" for="add-wishlistCities">Wishlist (Want to Visit)</label>
-            <div class="chip-list" id="list-wishlistCities"></div>
-            <div class="inline-add">
-              <input type="text" id="add-wishlistCities" placeholder="e.g., Gdańsk, Wrocław" />
-              <button type="button" class="btn btn-sm" data-add-list="wishlistCities">Add</button>
-            </div>
-          </div>
-          <div class="tag-editor" data-list="favoritePlaces">
-            <label class="tag-editor-label" for="add-favoritePlaces">Favorite Spots</label>
-            <div class="chip-list" id="list-favoritePlaces"></div>
-            <div class="inline-add">
-              <input type="text" id="add-favoritePlaces" placeholder="e.g., Park Poniatowskiego" />
-              <button type="button" class="btn btn-sm" data-add-list="favoritePlaces">Add</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="workbook-tracker-card">
-        <div class="card-header-row">
-          <div>
-            <h2>Krok po kroku 1 &amp; 2 Tracker</h2>
-            <p class="helper-text">Click any unit to cycle: Not Started → In Progress → Done. Click "View Tagged Vocab" to see words from that book.</p>
-          </div>
-        </div>
-        <div id="workbook-tracker"></div>
       </div>
     </section>
 
-    <!-- BUILDER & SYNC TAB -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 5. BUILDER & SYNC TAB                                                  -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
     <section id="tab-builder" class="tab-panel">
       <div class="card contribution-banner" id="contribution-banner">
         <div class="card-header-row">
@@ -439,7 +517,7 @@
 
   <footer class="site-footer">
     <div class="footer-shortcuts">
-      Shortcuts: <kbd>/</kbd> Search · <kbd>Space</kbd> Cycle Recall Mode · <kbd>↑</kbd>/<kbd>↓</kbd> Prev/Next Lesson · <kbd>Esc</kbd> Stop Audio / Clear Focus · <kbd>Ctrl+P</kbd> Print Lesson
+      Shortcuts: <kbd>/</kbd> Search · <kbd>Space</kbd> Cycle Recall / Flip Card · <kbd>↑</kbd>/<kbd>↓</kbd> Prev/Next Lesson · <kbd>Esc</kbd> Stop Audio / Clear Focus · <kbd>Ctrl+P</kbd> Print Lesson
     </div>
   </footer>
 
@@ -450,5 +528,6 @@
   <script src="vocab.js"></script>
   <script src="reading.js"></script>
   <script src="app.js"></script>
+  <script src="activities.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   if (missing.length) {
     const errEl = document.getElementById("load-error");
     if (errEl) {
-      errEl.textContent = `Could not load ${missing.join(", ")}. Make sure all 7 files sit in the same folder with exact lowercase names.`;
+      errEl.textContent = `Could not load ${missing.join(", ")}. Make sure all site files sit in the same folder with exact lowercase names.`;
       errEl.classList.remove("hidden");
     }
     return;
@@ -33,7 +33,6 @@
     krok2: "Krok 2"
   };
 
-  // Verified prefix-aware / explicit root-family regexes (Unicode-safe boundaries)
   const ROOT_REGEX_OVERRIDES = {
     "czyn-": `(?:czynnik|przyczyn|czyn)[${WORD_CHARS}]*`,
     "ży-": `(?:życi|żyć|żyj|żył|żyw|przeży)[${WORD_CHARS}]*`,
@@ -60,7 +59,15 @@
     "sobie", "moim", "mojej", "naszej", "nasze", "pana", "pani", "państwa", "oraz"
   ]);
 
-  // ── 2. DATE & STORAGE HELPERS (with v2 + v1 migration) ─────────────────────
+  const TAB_SUBTABS = {
+    study: ["lessons", "reading", "vocab"],
+    practice: ["blank", "cards", "wordbuilder", "dictation", "scramble", "cases"],
+    together: ["daily5", "mistake", "journal"],
+    progress: ["test", "profile"],
+    builder: []
+  };
+
+  // ── 2. DATE & STORAGE HELPERS (Preserves v3, migrates v2 & v1) ─────────────
   const clone = (x) => JSON.parse(JSON.stringify(x));
 
   function localDateStr(offsetDays = 0) {
@@ -84,6 +91,7 @@
       profileOverrides: null,
       testHistory: [],
       quizStats: { right: 0, total: 0, streak: 0 },
+      journalEntries: [],
       dailyLog: { date: localDateStr(), count: 0, lastCompletedDate: "", streak: 0 },
       dirtyFlags: { lessons: false, vocab: false, profile: false },
       audioPrefs: { speed: "1", voiceURI: "" },
@@ -96,7 +104,6 @@
     try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY_V3) || "null"); } catch { raw = null; }
 
     if (!raw) {
-      // Try v2 migration
       let v2 = null;
       try { v2 = JSON.parse(localStorage.getItem(STORAGE_KEY_V2) || "null"); } catch { v2 = null; }
       raw = defaultStore();
@@ -117,12 +124,10 @@
           raw.audioPrefs.voiceURI = String(v2.audioPrefs.voiceURI || "");
           raw.audioPrefs.speed = String(v2.audioPrefs.speed || "1");
         }
-        // Mark dirty if user already had local additions or profile overrides
         raw.dirtyFlags.lessons = raw.addedLessons.length > 0 || raw.addedSentences.length > 0;
         raw.dirtyFlags.vocab = raw.addedWords.length > 0;
         raw.dirtyFlags.profile = Boolean(raw.profileOverrides);
       } else {
-        // Try v1 migration (properly converting object-shaped addedSentences!)
         try {
           const v1 = JSON.parse(localStorage.getItem(STORAGE_KEY_V1) || "null");
           if (v1 && typeof v1 === "object") {
@@ -146,7 +151,6 @@
       }
     }
 
-    // Normalize missing fields & snap audio speed to valid dropdown options
     const base = defaultStore();
     raw.addedLessons = Array.isArray(raw.addedLessons) ? raw.addedLessons : [];
     raw.addedWords = Array.isArray(raw.addedWords) ? raw.addedWords : [];
@@ -156,6 +160,7 @@
     raw.flaggedWords = raw.flaggedWords && typeof raw.flaggedWords === "object" ? raw.flaggedWords : {};
     raw.workbookProgress = raw.workbookProgress && typeof raw.workbookProgress === "object" ? raw.workbookProgress : {};
     raw.testHistory = Array.isArray(raw.testHistory) ? raw.testHistory : [];
+    raw.journalEntries = Array.isArray(raw.journalEntries) ? raw.journalEntries : [];
     raw.quizStats = Object.assign({}, base.quizStats, raw.quizStats || {});
     raw.dailyLog = Object.assign({}, base.dailyLog, raw.dailyLog || {});
     raw.dirtyFlags = Object.assign({}, base.dirtyFlags, raw.dirtyFlags || {});
@@ -172,9 +177,7 @@
   function saveStore() {
     try {
       localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(store));
-    } catch {
-      // Ignore storage quota or private-mode restrictions
-    }
+    } catch { /* ignore */ }
   }
 
   const esc = (s) => String(s ?? "")
@@ -198,6 +201,15 @@
       .replace(/^-|-$/g, "") || "item";
   }
 
+  function shuffle(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
   function rebuildData() {
     const profileBase = clone(window.POLISH_HUB_PROFILE);
     if (store.profileOverrides && typeof store.profileOverrides === "object") {
@@ -213,7 +225,6 @@
       }
     });
 
-    // Deduplicate addedSentences against base + already merged lessons
     store.addedSentences.forEach((s) => {
       if (!s || !s.lessonId || !s.pl || !s.en) return;
       const target = lessons.find((l) => l.id === s.lessonId);
@@ -231,7 +242,6 @@
       }
     });
 
-    // Deduplicate addedWords against base vocab
     const vocab = clone(window.POLISH_HUB_VOCAB);
     const seenWordKeys = new Set(vocab.map((w) => wordKey(w)));
     store.addedWords.forEach((w) => {
@@ -254,18 +264,27 @@
       vocab,
       passages: Array.isArray(reading.passages) ? reading.passages : [],
       grammarPatterns: Array.isArray(reading.grammarPatterns) ? reading.grammarPatterns : [],
-      a2Test: Array.isArray(reading.a2Test) ? reading.a2Test : []
+      a2Test: Array.isArray(reading.a2Test) ? reading.a2Test : [],
+      teacherPrompts: reading.teacherPrompts && typeof reading.teacherPrompts === "object" ? reading.teacherPrompts : {},
+      caseSprints: Array.isArray(reading.caseSprints) ? reading.caseSprints : [],
+      builtInMistakes: Array.isArray(reading.builtInMistakes) ? reading.builtInMistakes : []
     };
   }
   rebuildData();
 
-  // ── 3. UI STATE ────────────────────────────────────────────────────────────
+  // ── 3. UI STATE & PLUGIN HOOKS ─────────────────────────────────────────────
   const ui = {
-    tab: "lessons",
-    practiceMode: "blank", // "blank" | "cards"
+    tab: "study",
+    subtab: {
+      study: "lessons",
+      practice: "blank",
+      together: "daily5",
+      progress: "test"
+    },
     category: "All",
     patternFilter: null,
     lessonReviewOnly: false,
+    lessonTeacherMode: false,
     activeLessonId: DATA.lessons[0]?.id || "",
     vocabSource: "all",
     vocabCat: "All",
@@ -276,6 +295,7 @@
     readingTopic: "All",
     readingAnswers: {},
     readingShowEn: {},
+    readingTeacherMode: {},
     search: "",
     recall: "off",
     gfMode: false,
@@ -291,7 +311,11 @@
     testAnswers: {}
   };
 
-  // ── 4. UTILITIES, DAILY GOAL & DIRTY INDICATORS ────────────────────────────
+  const subtabHooks = {};
+  const hashHooks = [];
+  const refreshHooks = [];
+
+  // ── 4. UTILITIES, CLIPBOARD, DAILY GOAL & DIRTY INDICATORS ─────────────────
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -300,6 +324,32 @@
     el.classList.remove("hidden");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  function copyText(text, successMsg = "Copied!") {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(successMsg))
+        .catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg = "Copied!") {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch {
+      showToast("Copy failed — select manually.");
+    }
+    document.body.removeChild(ta);
   }
 
   function badgeHtml(src) {
@@ -451,7 +501,7 @@
     }
   }
 
-  function speakTTS(text, onDone = null) {
+  function speakTTS(text, onDone = null, rateOverride = null) {
     const cleaned = cleanPolishForTTS(text);
     if (!cleaned) {
       if (onDone) onDone();
@@ -476,7 +526,7 @@
       } else {
         utt.lang = "pl-PL";
       }
-      const rateNum = parseFloat(store.audioPrefs.speed);
+      const rateNum = rateOverride !== null ? parseFloat(rateOverride) : parseFloat(store.audioPrefs.speed);
       utt.rate = Number.isFinite(rateNum) && rateNum >= 0.4 && rateNum <= 2 ? rateNum : 1;
       if (onDone) {
         utt.onend = () => onDone();
@@ -528,7 +578,7 @@
     playStep();
   }
 
-  // ── 6. HEADER, THEME, RECALL & HASH ROUTING ────────────────────────────────
+  // ── 6. HEADER, THEME, RECALL & 5-TAB / SUB-TAB NAVIGATION ──────────────────
   function applyTheme() {
     document.body.classList.toggle("dark", Boolean(store.dark));
     document.getElementById("theme-toggle").textContent = store.dark ? "Light" : "Dark";
@@ -570,7 +620,7 @@
     const revWord = Object.values(store.flaggedWords).filter(Boolean).length;
     document.getElementById("stats-bar").innerHTML = `
       <span>${DATA.lessons.length} lessons (${doneCount} done) · ${totalSentences} sentences · ${DATA.vocab.length} words · ${revSent + revWord} ★</span>
-      <span class="streak-pill" title="Logs +1 for each quiz answer, flashcard rating, reading question, level test, or completed lesson">Today: ${store.dailyLog.count}/${DAILY_GOAL} · Streak: ${store.dailyLog.streak || 0}d</span>
+      <span class="streak-pill" title="Logs +1 for each drill answer, journal entry, reading check, level test, or completed lesson">Today: ${store.dailyLog.count}/${DAILY_GOAL} · Streak: ${store.dailyLog.streak || 0}d</span>
     `;
     updateDirtyIndicators();
   }
@@ -581,70 +631,153 @@
     }
   }
 
-  function switchPracticeMode(mode) {
-    ui.practiceMode = mode;
-    document.querySelectorAll(".subtab-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.practice === mode);
-    });
-    document.getElementById("practice-blank").classList.toggle("hidden", mode !== "blank");
-    document.getElementById("practice-cards").classList.toggle("hidden", mode !== "cards");
-    if (mode === "blank" && !ui.quizCurrent) loadNewQuizQuestion();
-    if (mode === "cards" && !ui.cardDeck.length) buildCardDeck();
-  }
+  function switchSection(tabName, subName = null, pushHash = true) {
+    if (!(tabName in TAB_SUBTABS)) tabName = "study";
+    const subs = TAB_SUBTABS[tabName];
+    const resolvedSub = subs.length
+      ? (subName && subs.includes(subName) ? subName : ui.subtab[tabName] || subs[0])
+      : null;
 
-  function switchTab(tabName, pushHash = true) {
-    if (tabName !== "lessons" && isShadowing) stopAudio();
+    if ((tabName !== "study" || resolvedSub !== "lessons") && isShadowing) {
+      stopAudio();
+    }
+
     ui.tab = tabName;
+    if (resolvedSub) ui.subtab[tabName] = resolvedSub;
+
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+
+    if (subs.length) {
+      document.querySelectorAll(`.subtab-btn[data-parent="${tabName}"]`).forEach((b) => {
+        b.classList.toggle("active", b.dataset.subtab === resolvedSub);
+      });
+      subs.forEach((s) => {
+        document.getElementById(`sub-${s}`)?.classList.toggle("hidden", s !== resolvedSub);
+      });
+    }
+
     if (pushHash) {
-      if (tabName === "lessons" && ui.activeLessonId) {
+      if (tabName === "study" && resolvedSub === "lessons" && ui.activeLessonId) {
         updateHash(`#${ui.activeLessonId}`);
-      } else if (tabName === "quiz" && ui.practiceMode === "cards") {
+      } else if (tabName === "practice" && resolvedSub === "cards") {
         updateHash("#flashcards");
+      } else if (tabName === "practice" && resolvedSub === "blank") {
+        updateHash("#quiz");
+      } else if (resolvedSub) {
+        updateHash(`#${resolvedSub}`);
       } else {
         updateHash(`#${tabName}`);
       }
     }
-    if (tabName === "reading") renderReadingTab();
-    if (tabName === "quiz") {
-      if (ui.practiceMode === "blank" && !ui.quizCurrent) loadNewQuizQuestion();
-      if (ui.practiceMode === "cards" && !ui.cardDeck.length) buildCardDeck();
+
+    // Trigger lazy renders for built-in & plugin subtabs
+    if (tabName === "study" && resolvedSub === "reading") renderReadingTab();
+    if (tabName === "study" && resolvedSub === "vocab") renderVocab();
+    if (tabName === "practice" && resolvedSub === "blank" && !ui.quizCurrent) loadNewQuizQuestion();
+    if (tabName === "practice" && resolvedSub === "cards" && !ui.cardDeck.length) buildCardDeck();
+    if (tabName === "progress" && resolvedSub === "test") renderTestTab();
+    if (tabName === "progress" && resolvedSub === "profile") renderProfileTab();
+    if (resolvedSub && typeof subtabHooks[resolvedSub] === "function") {
+      subtabHooks[resolvedSub]();
     }
-    if (tabName === "profile") renderProfileTab();
-    if (tabName === "test") renderTestTab();
   }
 
   function applyHashRoute() {
     const raw = (window.location.hash || "").replace(/^#/, "").trim();
     if (!raw) return;
-    if (raw === "flashcards") {
-      ui.practiceMode = "cards";
-      switchTab("quiz", false);
-      switchPracticeMode("cards");
+
+    // Allow activities.js to intercept shareable links (#challenge=... / #mistake=...)
+    for (const fn of hashHooks) {
+      if (fn(raw) === true) return;
+    }
+
+    const directMap = {
+      study: ["study", null],
+      lessons: ["study", "lessons"],
+      reading: ["study", "reading"],
+      vocab: ["study", "vocab"],
+      practice: ["practice", null],
+      quiz: ["practice", "blank"],
+      blank: ["practice", "blank"],
+      flashcards: ["practice", "cards"],
+      cards: ["practice", "cards"],
+      wordbuilder: ["practice", "wordbuilder"],
+      dictation: ["practice", "dictation"],
+      scramble: ["practice", "scramble"],
+      cases: ["practice", "cases"],
+      together: ["together", null],
+      daily5: ["together", "daily5"],
+      mistake: ["together", "mistake"],
+      journal: ["together", "journal"],
+      progress: ["progress", null],
+      test: ["progress", "test"],
+      profile: ["progress", "profile"],
+      builder: ["builder", null]
+    };
+
+    if (directMap[raw]) {
+      switchSection(directMap[raw][0], directMap[raw][1], false);
       return;
     }
-    if (["lessons", "vocab", "reading", "quiz", "test", "profile", "builder"].includes(raw)) {
-      switchTab(raw, false);
-      return;
-    }
+
     if (raw.startsWith("lessons/")) {
       const lid = raw.slice(8);
       if (DATA.lessons.some((l) => l.id === lid)) {
         ui.activeLessonId = lid;
-        switchTab("lessons", false);
+        switchSection("study", "lessons", false);
         renderLessons();
         return;
       }
     }
     if (DATA.lessons.some((l) => l.id === raw)) {
       ui.activeLessonId = raw;
-      switchTab("lessons", false);
+      switchSection("study", "lessons", false);
       renderLessons();
     }
   }
 
-  // ── 7. LESSONS TAB (Compact Filters, Cheat-Sheet, Shadowing, Copy) ─────────
+  // ── 7. WORD OF THE DAY & LESSONS TAB (Cheat-Sheet, Shadowing, Teacher Mode) ─
+  function getDailyWord() {
+    if (!DATA.vocab.length) return null;
+    const key = localDateStr();
+    let hash = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const idx = Math.abs(hash) % DATA.vocab.length;
+    return DATA.vocab[idx];
+  }
+
+  function renderWordOfTheDay() {
+    const bar = document.getElementById("wotd-bar");
+    if (!bar) return;
+    const w = getDailyWord();
+    if (!w) {
+      bar.classList.add("hidden");
+      return;
+    }
+    const wk = wordKey(w);
+    const flagged = Boolean(store.flaggedWords[wk]);
+    const varSummary = Array.isArray(w.variants) && w.variants.length
+      ? `<span class="badge">+${w.variants.length} ${w.variants.length === 1 ? "form" : "forms"}: ${esc(w.variants.slice(0, 3).map((x) => x.form).join(", "))}${w.variants.length > 3 ? "…" : ""}</span>`
+      : "";
+    bar.innerHTML = `
+      <div class="wotd-main">
+        <span class="wotd-tag">Word of the Day</span>
+        <span class="wotd-word">${esc(w.pl)}</span>
+        <span class="en-sub">— ${esc(w.en)}</span>
+        ${badgeHtml(w.source)}
+        ${varSummary}
+      </div>
+      <div class="wotd-actions">
+        <button type="button" class="audio-btn" data-speak-text="${esc(w.pl)}" title="Listen">🔊</button>
+        <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" data-flag-word="${esc(wk)}" title="Star for Review Queue">${flagged ? "★" : "☆"}</button>
+        <button type="button" class="btn btn-sm" data-wotd-open="${esc(w.pl)}">Open in Vocab</button>
+      </div>`;
+  }
+
   function renderCheatSheet() {
     const grid = document.getElementById("cheat-sheet-grid");
     if (!grid) return;
@@ -661,6 +794,30 @@
         ${gp.note ? `<div class="en-sub" style="margin-top:0.15rem;"><em>${esc(gp.note)}</em></div>` : ""}
       </div>
     `).join("");
+  }
+
+  function renderTeacherPromptsBox(keyId, titleText) {
+    const prompts = DATA.teacherPrompts[keyId] || [
+      { pl: "Opowiedz po polsku w dwóch zdaniach, czego dotyczy ta lekcja.", en: "Tell me in Polish in two sentences what this lesson is about." },
+      { pl: "Wybierz trzy słowa stąd i ułóż z nimi własne zdania.", en: "Pick three words from here and make your own sentences with them." }
+    ];
+    return `
+      <div class="teacher-prompts-box">
+        <h4>
+          <span>💬 Teacher Prompts — ${esc(titleText)}</span>
+          <span class="en-sub">Ask out loud while your partner answers from memory</span>
+        </h4>
+        <ul class="teacher-prompt-list">
+          ${prompts.map((pr, i) => `
+            <li class="teacher-prompt-item">
+              <div>
+                <div><strong>${i + 1}. ${esc(pr.pl)}</strong></div>
+                <div class="en-sub">${esc(pr.en)}</div>
+              </div>
+              <button type="button" class="audio-btn" data-speak-text="${esc(pr.pl)}" title="Listen to question">🔊</button>
+            </li>`).join("")}
+        </ul>
+      </div>`;
   }
 
   function getFilteredLessons() {
@@ -758,7 +915,6 @@
     const sidebar = document.getElementById("lesson-sidebar");
     const view = document.getElementById("lesson-view");
 
-    // Cross-lesson view when Pattern Filter or Review Queue is active
     if (ui.patternFilter || ui.lessonReviewOnly) {
       const matches = [];
       DATA.lessons.forEach((l) => {
@@ -824,6 +980,9 @@
       ? `<div class="notes-box"><strong>Notes</strong><ul>${active.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`
       : "";
     const isDone = Boolean(store.completedLessons[active.id]);
+    const teacherHtml = ui.lessonTeacherMode
+      ? renderTeacherPromptsBox(active.id, active.title)
+      : "";
 
     view.innerHTML = `
       <div class="lesson-header">
@@ -839,11 +998,13 @@
         </div>
         <div class="lesson-actions">
           <button type="button" class="btn btn-sm btn-primary" id="play-lesson-btn" title="Auto-play each Polish line with a 3-second shadowing pause">${isShadowing ? "■ Stop Lesson" : "▶ Play Lesson"}</button>
+          <button type="button" class="btn btn-sm ${ui.lessonTeacherMode ? "btn-gf-active" : ""}" id="toggle-teacher-prompts-btn" title="Show spoken follow-up questions in Polish for a study partner">💬 Teacher Prompts</button>
           <button type="button" class="btn btn-sm" id="copy-notebook-btn" title="Copy clean numbered lines for your Oxford notebook">Copy for Notebook</button>
           <button type="button" class="btn btn-sm" id="quiz-this-lesson-btn">Quiz This Lesson</button>
           <button type="button" class="btn btn-sm" id="toggle-active-done-btn">${isDone ? "✓ Completed" : "Mark Done"}</button>
         </div>
       </div>
+      ${teacherHtml}
       <ul class="sentence-list">
         ${displayPairs.map(({ s, idx }) => buildSentenceRow(active, s, idx, false)).join("")}
       </ul>
@@ -874,33 +1035,10 @@
       lines.push("", "Notes:");
       lesson.notes.forEach((n) => lines.push(`- ${n}`));
     }
-    const text = lines.join("\n");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast(`Copied ${lesson.sentences.length} lines for your notebook!`))
-        .catch(() => fallbackCopy(text));
-    } else {
-      fallbackCopy(text);
-    }
+    copyText(lines.join("\n"), `Copied ${lesson.sentences.length} lines for your notebook!`);
   }
 
-  function fallbackCopy(text) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast("Copied lesson text for your notebook!");
-    } catch {
-      showToast("Copy failed — select manually.");
-    }
-    document.body.removeChild(ta);
-  }
-
-  // ── 8. VOCAB TAB (Compact Dropdown Filters, Root Families, Audio) ──────────
+  // ── 8. VOCAB TAB (Root Families + Expandable Variants) ─────────────────────
   function getFilteredVocab() {
     const q = norm(ui.search);
     return DATA.vocab.filter((v) => {
@@ -967,7 +1105,6 @@
       activePill.classList.add("hidden");
     }
 
-    // Show verified matching sentences when clicking a root family
     const relatedCard = document.getElementById("vocab-related-sentences");
     if (ui.vocabRoot) {
       const hits = [];
@@ -993,7 +1130,7 @@
 
     const filtered = getFilteredVocab();
     document.getElementById("vocab-summary").textContent =
-      `Showing ${filtered.length} of ${DATA.vocab.length} words`;
+      `Showing ${filtered.length} of ${DATA.vocab.length} word families`;
 
     const tbody = document.getElementById("vocab-tbody");
     if (!filtered.length) {
@@ -1039,7 +1176,7 @@
     }).join("");
   }
 
-  // ── 9. B1 READING CORNER TAB ───────────────────────────────────────────────
+  // ── 9. B1 READING CORNER TAB (with Teacher Prompts) ────────────────────────
   function renderReadingTab() {
     const topics = ["All", ...new Set(DATA.passages.map((p) => p.topic))];
     const topicSel = document.getElementById("reading-topic-select");
@@ -1056,6 +1193,7 @@
 
     container.innerHTML = list.map((p) => {
       const showEn = Boolean(ui.readingShowEn[p.id]);
+      const showPrompts = Boolean(ui.readingTeacherMode[p.id]);
       const kwHtml = (p.keyWords || []).map((kw) =>
         `<span class="kw-pill"><strong>${esc(kw.pl)}</strong> — ${esc(kw.en)}</span>`
       ).join("");
@@ -1094,9 +1232,11 @@
             </div>
             <div class="btn-row">
               <button type="button" class="audio-btn" data-speak-text="${esc(p.text)}" title="Read paragraph aloud">🔊 Read Aloud</button>
+              <button type="button" class="btn btn-sm ${showPrompts ? "btn-gf-active" : ""}" data-read-prompts="${esc(p.id)}">💬 Teacher Prompts</button>
               <button type="button" class="btn btn-sm" data-read-en="${esc(p.id)}">${showEn ? "Hide English" : "Show English"}</button>
             </div>
           </div>
+          ${showPrompts ? renderTeacherPromptsBox(p.id, p.title) : ""}
           <p class="reading-text">${esc(p.text)}</p>
           ${showEn ? `<div class="reading-english">${esc(p.english)}</div>` : ""}
           <div class="helper-text" style="margin-bottom:0.25rem;"><strong>Key Vocabulary:</strong></div>
@@ -1149,7 +1289,6 @@
           .filter(({ word, pos }) => {
             const low = word.toLowerCase();
             if (word.length < 4 || QUIZ_STOPWORDS.has(low) || PROPER_NOUNS.has(low)) return false;
-            // Skip mid-sentence capitalized proper nouns
             if (pos > 0 && word[0] === word[0].toUpperCase() && word[0] !== word[0].toLowerCase()) return false;
             return true;
           })
@@ -1241,7 +1380,7 @@
         <form id="quiz-type-form" class="stacked-form" style="max-width:420px;margin-top:0.8rem;">
           <input type="text" id="quiz-type-input" placeholder="Type the missing Polish word..." autocomplete="off" ${ui.quizAnswered ? "disabled" : ""} />
           <div class="diacritic-bar">
-            ${diacritics.map((ch) => `<button type="button" class="diacritic-btn" data-insert-char="${ch}">${ch}</button>`).join("")}
+            ${diacritics.map((ch) => `<button type="button" class="diacritic-btn" data-insert-target="quiz-type-input" data-insert-char="${ch}">${ch}</button>`).join("")}
           </div>
           <div class="btn-row">
             <button type="submit" class="btn btn-primary" ${ui.quizAnswered ? "disabled" : ""}>Check Answer</button>
@@ -1293,16 +1432,7 @@
     renderQuizStage(ui.quizFeedback);
   }
 
-  // ── 11. SIMPLE FLIP FLASHCARDS (Got It / Again) ────────────────────────────
-  function shuffle(arr) {
-    const out = arr.slice();
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  }
-
+  // ── 11. SIMPLE FLIP FLASHCARDS (Got It / Again + Variants on Back) ─────────
   function buildCardDeck(customList = null) {
     if (customList) {
       ui.cardCustomList = customList;
@@ -1376,7 +1506,7 @@
       </div>`;
   }
 
-  // ── 12. RECALIBRATED A2 LEVEL TEST (loaded from reading.js) ────────────────
+  // ── 12. RECALIBRATED A2 LEVEL TEST ─────────────────────────────────────────
   function getBand(pct) {
     if (pct >= 88) return "Solid A2 / Ready for B1";
     if (pct >= 72) return "Solid A2";
@@ -1493,7 +1623,7 @@
       </div>`).join("");
   }
 
-  // ── 13. MOJA POLSKA PROFILE (No Form Wipe!) & KROK TRACKER ─────────────────
+  // ── 13. MOJA POLSKA PROFILE & KROK TRACKER ─────────────────────────────────
   function renderProfileListsOnly() {
     ["visitedCities", "wishlistCities", "favoritePlaces"].forEach((key) => {
       const items = DATA.profile[key] || [];
@@ -1628,13 +1758,15 @@
   function refreshAll() {
     rebuildData();
     renderHeader();
+    renderWordOfTheDay();
     renderCheatSheet();
     renderLessons();
     renderVocab();
     populateQuizScopes();
     renderBuilderSelects();
-    if (ui.tab === "reading") renderReadingTab();
-    if (ui.tab === "profile") renderProfileListsOnly();
+    if (ui.tab === "study" && ui.subtab.study === "reading") renderReadingTab();
+    if (ui.tab === "progress" && ui.subtab.progress === "profile") renderProfileListsOnly();
+    refreshHooks.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
     updateHeaderOffset();
   }
 
@@ -1666,7 +1798,6 @@
     renderVocab();
   });
 
-  // Compact dropdown filters on Lessons & Vocab
   document.getElementById("lesson-cat-select").addEventListener("change", (e) => {
     stopShadowing();
     ui.category = e.target.value;
@@ -1698,21 +1829,18 @@
       showToast("No words in the current filter.");
       return;
     }
-    switchTab("quiz", false);
-    switchPracticeMode("cards");
-    updateHash("#flashcards");
+    switchSection("practice", "cards", true);
     buildCardDeck(filtered);
     showToast(`Loaded ${filtered.length} filtered card(s).`);
   });
 
   document.querySelectorAll(".tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    tab.addEventListener("click", () => switchSection(tab.dataset.tab, null, true));
   });
 
-  document.querySelectorAll(".subtab-btn").forEach((btn) => {
+  document.querySelectorAll(".subtab-btn[data-parent]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      switchPracticeMode(btn.dataset.practice);
-      updateHash(btn.dataset.practice === "cards" ? "#flashcards" : "#quiz");
+      switchSection(btn.dataset.parent, btn.dataset.subtab, true);
     });
   });
 
@@ -1738,7 +1866,7 @@
     }
     if (e.key === " " && tag !== "button" && tag !== "a") {
       e.preventDefault();
-      if (ui.tab === "quiz" && ui.practiceMode === "cards" && ui.cardDeck.length) {
+      if (ui.tab === "practice" && ui.subtab.practice === "cards" && ui.cardDeck.length) {
         ui.cardFlipped = !ui.cardFlipped;
         renderCardStage();
       } else {
@@ -1746,7 +1874,7 @@
       }
       return;
     }
-    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && ui.tab === "lessons" && !ui.patternFilter && !ui.lessonReviewOnly) {
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && ui.tab === "study" && ui.subtab.study === "lessons" && !ui.patternFilter && !ui.lessonReviewOnly) {
       const list = getFilteredLessons();
       if (!list.length) return;
       e.preventDefault();
@@ -1780,6 +1908,43 @@
       return;
     }
 
+    // Generic diacritic insertion button (works across Quiz, Word-Builder, Dictation, Mistake, Journal)
+    const dia = t.closest("[data-insert-char]");
+    if (dia) {
+      const targetId = dia.dataset.insertTarget || "quiz-type-input";
+      const inp = document.getElementById(targetId);
+      if (inp && !inp.disabled) {
+        const start = inp.selectionStart ?? inp.value.length;
+        const end = inp.selectionEnd ?? inp.value.length;
+        inp.value = inp.value.slice(0, start) + dia.dataset.insertChar + inp.value.slice(end);
+        inp.focus();
+        inp.setSelectionRange(start + 1, start + 1);
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return;
+    }
+
+    // Word of the Day -> Open in Vocab Bank
+    const wotdOpen = t.closest("[data-wotd-open]");
+    if (wotdOpen) {
+      const pl = wotdOpen.dataset.wotdOpen;
+      const searchEl = document.getElementById("global-search");
+      searchEl.value = pl;
+      ui.search = pl;
+      ui.vocabSource = "all";
+      ui.vocabCat = "All";
+      ui.vocabRoot = null;
+      ui.vocabUnit = null;
+      ui.vocabReviewOnly = false;
+      const match = DATA.vocab.find((v) => v.pl === pl);
+      if (match && match.variants && match.variants.length) {
+        ui.expandedVariants[wordKey(match)] = true;
+      }
+      switchSection("study", "vocab", true);
+      renderVocab();
+      return;
+    }
+
     // Reveal individual blurred text in recall mode
     if ((t.matches("[data-en-reveal]") && ui.recall === "pl-en") ||
         (t.matches("[data-pl-reveal]") && ui.recall === "en-pl")) {
@@ -1791,7 +1956,8 @@
     const speakBtn = t.closest("[data-speak-text]");
     if (speakBtn) {
       stopShadowing();
-      speakTTS(speakBtn.dataset.speakText);
+      const rate = speakBtn.dataset.speakRate ? parseFloat(speakBtn.dataset.speakRate) : null;
+      speakTTS(speakBtn.dataset.speakText, null, rate);
       return;
     }
 
@@ -1804,7 +1970,7 @@
       saveStore();
       renderHeader();
       renderLessons();
-      if (ui.tab === "quiz" && ui.practiceMode === "blank" && ui.quizAnswered) renderQuizStage(ui.quizFeedback);
+      if (ui.tab === "practice" && ui.subtab.practice === "blank" && ui.quizAnswered) renderQuizStage(ui.quizFeedback);
       return;
     }
 
@@ -1825,12 +1991,13 @@
       if (!store.flaggedWords[key]) delete store.flaggedWords[key];
       saveStore();
       renderHeader();
+      renderWordOfTheDay();
       renderVocab();
-      if (ui.tab === "quiz" && ui.practiceMode === "cards") renderCardStage();
+      if (ui.tab === "practice" && ui.subtab.practice === "cards") renderCardStage();
       return;
     }
 
-    // Review queue chips & clear buttons
+    // Lesson filters & review chips
     if (t.id === "lesson-review-chip") {
       stopShadowing();
       ui.lessonReviewOnly = !ui.lessonReviewOnly;
@@ -1851,7 +2018,7 @@
       stopShadowing();
       ui.patternFilter = jumpPat.dataset.jumpPat;
       ui.lessonReviewOnly = false;
-      switchTab("lessons");
+      switchSection("study", "lessons", true);
       renderLessons();
       return;
     }
@@ -1870,6 +2037,11 @@
     if (t.id === "play-lesson-btn") {
       const active = DATA.lessons.find((l) => l.id === ui.activeLessonId);
       if (active) startLessonShadowing(active, getActiveLessonDisplayPairs(active));
+      return;
+    }
+    if (t.id === "toggle-teacher-prompts-btn") {
+      ui.lessonTeacherMode = !ui.lessonTeacherMode;
+      renderLessons();
       return;
     }
     if (t.id === "copy-notebook-btn") {
@@ -1893,15 +2065,13 @@
     }
     if (t.id === "quiz-this-lesson-btn") {
       document.getElementById("quiz-scope").value = ui.activeLessonId;
-      switchTab("quiz");
-      switchPracticeMode("blank");
+      switchSection("practice", "blank", true);
       loadNewQuizQuestion();
       return;
     }
     if (t.id === "quiz-review-btn") {
       document.getElementById("quiz-scope").value = "review";
-      switchTab("quiz");
-      switchPracticeMode("blank");
+      switchSection("practice", "blank", true);
       loadNewQuizQuestion();
       return;
     }
@@ -1943,6 +2113,13 @@
     }
 
     // Reading Corner toggles & answers
+    const readPromptsBtn = t.closest("[data-read-prompts]");
+    if (readPromptsBtn) {
+      const pid = readPromptsBtn.dataset.readPrompts;
+      ui.readingTeacherMode[pid] = !ui.readingTeacherMode[pid];
+      renderReadingTab();
+      return;
+    }
     const readEnBtn = t.closest("[data-read-en]");
     if (readEnBtn) {
       const pid = readEnBtn.dataset.readEn;
@@ -1961,22 +2138,10 @@
       return;
     }
 
-    // Quiz choices & diacritics
+    // Quiz choices
     const qc = t.closest("[data-quiz-choice]");
     if (qc) {
       gradeQuizAnswer(qc.dataset.quizChoice);
-      return;
-    }
-    const dia = t.closest("[data-insert-char]");
-    if (dia) {
-      const inp = document.getElementById("quiz-type-input");
-      if (inp && !inp.disabled) {
-        const start = inp.selectionStart ?? inp.value.length;
-        const end = inp.selectionEnd ?? inp.value.length;
-        inp.value = inp.value.slice(0, start) + dia.dataset.insertChar + inp.value.slice(end);
-        inp.focus();
-        inp.setSelectionRange(start + 1, start + 1);
-      }
       return;
     }
     if (t.id === "quiz-next-inline") {
@@ -1984,7 +2149,7 @@
       return;
     }
 
-    // Flashcard interactions (ignore audio/flag button clicks inside card)
+    // Flashcard interactions
     if (t.closest("#flashcard-box") && !t.closest(".audio-btn") && !t.closest(".flag-btn")) {
       ui.cardFlipped = !ui.cardFlipped;
       renderCardStage();
@@ -2020,7 +2185,7 @@
       return;
     }
 
-    // Profile list add/remove (ONLY updates chip lists — preserves unsaved form fields!)
+    // Profile list add/remove
     const addListBtn = t.closest("[data-add-list]");
     if (addListBtn) {
       const key = addListBtn.dataset.addList;
@@ -2075,7 +2240,7 @@
       ui.vocabRoot = null;
       ui.vocabUnit = null;
       ui.vocabReviewOnly = false;
-      switchTab("vocab");
+      switchSection("study", "vocab", true);
       renderVocab();
     }
   });
@@ -2206,7 +2371,6 @@
     document.getElementById("batch-preview").textContent = `${parsed.length} sentence pair(s) detected`;
   });
 
-  // Builder: Create Lesson
   document.getElementById("add-lesson-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const title = document.getElementById("new-l-title").value.trim();
@@ -2235,7 +2399,6 @@
     showToast(`Created Lesson ${nextNum}!`);
   });
 
-  // Builder: Add Word
   document.getElementById("add-word-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const pl = document.getElementById("new-w-pl").value.trim();
@@ -2267,7 +2430,6 @@
     showToast(`Added "${pl}"`);
   });
 
-  // Builder: Add Sentence
   document.getElementById("add-sentence-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const lessonId = document.getElementById("new-s-lesson").value;
@@ -2298,7 +2460,7 @@
     showToast("Sentence added!");
   });
 
-  // Sync: Export / Import JSON Patch (deduped against base data!)
+  // Sync: Export / Import JSON Patch
   document.getElementById("export-patch-btn").addEventListener("click", () => {
     const patch = {
       type: "polish-hub-patch",
@@ -2363,7 +2525,6 @@
     reader.readAsText(file);
   });
 
-  // Permanent Split Exports
   document.getElementById("export-lessons-btn").addEventListener("click", () => {
     const cleanLessons = DATA.lessons.map((l) => ({
       ...l,
@@ -2395,7 +2556,33 @@
     showToast("Cleared browser additions.");
   });
 
-  // ── 16. INIT ───────────────────────────────────────────────────────────────
+  // ── 16. PUBLIC API FOR activities.js ───────────────────────────────────────
+  window.PolishHubAPI = {
+    getData: () => DATA,
+    getStore: () => store,
+    saveStore,
+    logStudyAction,
+    speakTTS,
+    stopAudio,
+    showToast,
+    copyText,
+    esc,
+    norm,
+    wordKey,
+    sentKey,
+    badgeHtml,
+    localDateStr,
+    shuffle,
+    cleanPolishForTTS,
+    switchSection,
+    updateHash,
+    applyHashRoute,
+    onSubtab: (subName, fn) => { subtabHooks[subName] = fn; },
+    onHash: (fn) => { hashHooks.push(fn); },
+    onRefresh: (fn) => { refreshHooks.push(fn); }
+  };
+
+  // ── 17. INIT ───────────────────────────────────────────────────────────────
   applyTheme();
   document.getElementById("speed-select").value = store.audioPrefs.speed || "1";
   if ("speechSynthesis" in window) {
@@ -2403,6 +2590,7 @@
     window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
   }
   renderHeader();
+  renderWordOfTheDay();
   renderCheatSheet();
   renderLessons();
   renderVocab();
