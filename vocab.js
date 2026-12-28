@@ -219,13 +219,33 @@ window.POLISH_HUB_VOCAB = [
     "pl": "kto",
     "en": "who",
     "category": "Numbers & Connectors",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "ktoś",
+        "note": "someone"
+      },
+      {
+        "form": "nikt",
+        "note": "nobody"
+      }
+    ]
   },
   {
     "pl": "co",
     "en": "what",
     "category": "Numbers & Connectors",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "coś",
+        "note": "something"
+      },
+      {
+        "form": "nic",
+        "note": "nothing"
+      }
+    ]
   },
   {
     "pl": "zachód",
@@ -240,29 +260,22 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "północ",
-    "en": "north",
-    "category": "Directions & Transport",
-    "source": "notebook"
-  },
-  {
     "pl": "południe",
     "en": "south",
     "category": "Directions & Transport",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "popołudnie",
+        "note": "afternoon (noun)"
+      }
+    ]
   },
   {
     "pl": "główny",
     "en": "main",
     "category": "Directions & Transport",
     "source": "notebook"
-  },
-  {
-    "pl": "centralny",
-    "en": "central",
-    "category": "Directions & Transport",
-    "source": "notebook",
-    "rootFamily": "centr-"
   },
   {
     "pl": "stacja",
@@ -315,12 +328,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "samolot",
     "en": "airplane",
-    "category": "Directions & Transport",
-    "source": "notebook"
-  },
-  {
-    "pl": "tutaj",
-    "en": "here",
     "category": "Directions & Transport",
     "source": "notebook"
   },
@@ -395,21 +402,30 @@ window.POLISH_HUB_VOCAB = [
     "en": "boy / boyfriend",
     "category": "People & Family",
     "source": "notebook",
-    "rootFamily": "chłop-"
+    "rootFamily": "chłop-",
+    "variants": [
+      {
+        "form": "chłopiec",
+        "note": "boy"
+      }
+    ]
   },
   {
     "pl": "rodzina",
     "en": "family",
     "category": "People & Family",
     "source": "notebook",
-    "rootFamily": "rodz-"
-  },
-  {
-    "pl": "rodzice",
-    "en": "parents",
-    "category": "People & Family",
-    "source": "notebook",
-    "rootFamily": "rodz-"
+    "rootFamily": "rodz-",
+    "variants": [
+      {
+        "form": "rodzice",
+        "note": "parents (noun)"
+      },
+      {
+        "form": "rodzeństwo",
+        "note": "siblings (noun)"
+      }
+    ]
   },
   {
     "pl": "mama",
@@ -436,17 +452,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "znajomy",
-    "en": "acquaintance",
-    "category": "People & Family",
-    "source": "notebook",
-    "rootFamily": "znaj-/zna-"
-  },
-  {
     "pl": "kolega",
     "en": "colleague / buddy",
     "category": "People & Family",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "koleżanka",
+        "note": "friend / colleague (fem.)"
+      }
+    ]
   },
   {
     "pl": "brat",
@@ -479,31 +494,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "rozmowa",
-    "en": "conversation",
-    "category": "Communication & Ideas",
-    "source": "notebook",
-    "rootFamily": "mów-/mow-"
-  },
-  {
-    "pl": "pytanie",
-    "en": "question",
-    "category": "Communication & Ideas",
-    "source": "notebook",
-    "rootFamily": "pyt-"
-  },
-  {
-    "pl": "odpowiedź",
-    "en": "answer",
-    "category": "Communication & Ideas",
-    "source": "notebook",
-    "rootFamily": "wiedz-/powied-"
-  },
-  {
     "pl": "słowo",
     "en": "word",
     "category": "Communication & Ideas",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "słownik",
+        "note": "dictionary (noun)"
+      }
+    ]
   },
   {
     "pl": "język",
@@ -516,7 +516,17 @@ window.POLISH_HUB_VOCAB = [
     "en": "truth",
     "category": "Communication & Ideas",
     "source": "notebook",
-    "rootFamily": "prawd-"
+    "rootFamily": "prawd-",
+    "variants": [
+      {
+        "form": "prawdziwy",
+        "note": "real / true (adj.)"
+      },
+      {
+        "form": "naprawdę",
+        "note": "really / truly (adv.)"
+      }
+    ]
   },
   {
     "pl": "opinia",
@@ -540,14 +550,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "litera",
     "en": "letter (alphabet)",
     "category": "Communication & Ideas",
-    "source": "notebook"
-  },
-  {
-    "pl": "uczucie",
-    "en": "feeling",
-    "category": "Feelings & Life",
     "source": "notebook",
-    "rootFamily": "czu-"
+    "variants": [
+      {
+        "form": "literatura",
+        "note": "literature (noun)"
+      }
+    ]
   },
   {
     "pl": "emocja",
@@ -559,7 +568,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "spokój",
     "en": "calm / peace",
     "category": "Feelings & Life",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "spokojny",
+        "note": "calm / peaceful (adj.)"
+      }
+    ]
   },
   {
     "pl": "radość",
@@ -572,7 +587,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "tiredness",
     "category": "Feelings & Life",
     "source": "notebook",
-    "rootFamily": "zmęcz-"
+    "rootFamily": "zmęcz-",
+    "variants": [
+      {
+        "form": "zmęczony",
+        "note": "tired (adj.)"
+      }
+    ]
   },
   {
     "pl": "stres",
@@ -605,13 +626,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "mieszkanie",
-    "en": "apartment",
-    "category": "Home, Places & Time",
-    "source": "notebook",
-    "rootFamily": "mieszk-"
-  },
-  {
     "pl": "pokój",
     "en": "room",
     "category": "Home, Places & Time",
@@ -634,34 +648,61 @@ window.POLISH_HUB_VOCAB = [
     "en": "work",
     "category": "Home, Places & Time",
     "source": "notebook",
-    "rootFamily": "prac-"
+    "rootFamily": "prac-",
+    "variants": [
+      {
+        "form": "pracować",
+        "note": "to work (verb)"
+      },
+      {
+        "form": "pracujący",
+        "note": "working (participle)"
+      },
+      {
+        "form": "pracowity",
+        "note": "hard-working (adj.)"
+      }
+    ]
   },
   {
     "pl": "studia",
     "en": "studies",
     "category": "Home, Places & Time",
     "source": "notebook",
-    "rootFamily": "studi-"
+    "rootFamily": "studi-",
+    "variants": [
+      {
+        "form": "studiować",
+        "note": "to study at university (verb)"
+      },
+      {
+        "form": "student",
+        "note": "student (masc.)"
+      },
+      {
+        "form": "studentka",
+        "note": "fem. of student"
+      }
+    ]
   },
   {
     "pl": "czas",
     "en": "time",
     "category": "Home, Places & Time",
     "source": "notebook",
-    "rootFamily": "czas-"
+    "rootFamily": "czas-",
+    "variants": [
+      {
+        "form": "czasami",
+        "note": "sometimes (adv.)"
+      }
+    ]
   },
   {
     "pl": "zegar",
     "en": "clock",
     "category": "Home, Places & Time",
     "source": "notebook"
-  },
-  {
-    "pl": "jedzenie",
-    "en": "food",
-    "category": "Food & Traditions",
-    "source": "notebook",
-    "rootFamily": "jedz-/jeść-"
   },
   {
     "pl": "kolacja",
@@ -691,7 +732,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "smak",
     "en": "taste",
     "category": "Food & Traditions",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "smakować",
+        "note": "to taste good (verb)"
+      }
+    ]
   },
   {
     "pl": "tradycja",
@@ -749,13 +796,57 @@ window.POLISH_HUB_VOCAB = [
     "pl": "iść",
     "en": "to go (on foot)",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "chodzić",
+        "note": "to walk / go regularly"
+      },
+      {
+        "form": "wchodzić",
+        "note": "to enter / go in (impf.)"
+      },
+      {
+        "form": "wejść",
+        "note": "perf. of wchodzić"
+      },
+      {
+        "form": "wyjść",
+        "note": "to go out / leave (perf.)"
+      },
+      {
+        "form": "wychodzić",
+        "note": "impf. of wyjść"
+      }
+    ]
   },
   {
     "pl": "jechać",
     "en": "to go (by vehicle)",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "jeździć",
+        "note": "to drive / ride regularly"
+      },
+      {
+        "form": "przyjeżdżać",
+        "note": "to arrive by vehicle (impf.)"
+      },
+      {
+        "form": "przyjechać",
+        "note": "perf. of przyjeżdżać"
+      },
+      {
+        "form": "wyjeżdżać",
+        "note": "to depart by vehicle (impf.)"
+      },
+      {
+        "form": "wyjechać",
+        "note": "perf. of wyjeżdżać"
+      }
+    ]
   },
   {
     "pl": "chcieć",
@@ -767,14 +858,30 @@ window.POLISH_HUB_VOCAB = [
     "pl": "lubić",
     "en": "to like",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "ulubiony",
+        "note": "favorite (adj.)"
+      }
+    ]
   },
   {
     "pl": "móc",
     "en": "can / to be able to",
     "category": "Verbs & Adjectives",
     "source": "notebook",
-    "rootFamily": "moż-"
+    "rootFamily": "moż-",
+    "variants": [
+      {
+        "form": "możliwy",
+        "note": "possible (adj.)"
+      },
+      {
+        "form": "możliwość",
+        "note": "opportunity / possibility (noun)"
+      }
+    ]
   },
   {
     "pl": "musieć",
@@ -805,7 +912,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to feel",
     "category": "Verbs & Adjectives",
     "source": "notebook",
-    "rootFamily": "czu-"
+    "rootFamily": "czu-",
+    "variants": [
+      {
+        "form": "uczucie",
+        "note": "feeling (noun)"
+      }
+    ]
   },
   {
     "pl": "rozumieć",
@@ -879,7 +992,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "ważny",
     "en": "important",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "poważny",
+        "note": "serious (adj.)"
+      }
+    ]
   },
   {
     "pl": "łatwy",
@@ -892,13 +1011,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "difficult",
     "category": "Verbs & Adjectives",
     "source": "notebook"
-  },
-  {
-    "pl": "możliwy",
-    "en": "possible",
-    "category": "Verbs & Adjectives",
-    "source": "notebook",
-    "rootFamily": "moż-"
   },
   {
     "pl": "inny",
@@ -935,20 +1047,29 @@ window.POLISH_HUB_VOCAB = [
     "en": "thank you",
     "category": "Pronouns & Greetings",
     "source": "notebook",
-    "rootFamily": "dzięk-"
-  },
-  {
-    "pl": "dzięki",
-    "en": "thanks",
-    "category": "Pronouns & Greetings",
-    "source": "notebook",
-    "rootFamily": "dzięk-"
+    "rootFamily": "dzięk-",
+    "variants": [
+      {
+        "form": "dzięki",
+        "note": "thanks (informal)"
+      }
+    ]
   },
   {
     "pl": "proszę",
     "en": "please / here you go",
     "category": "Pronouns & Greetings",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "prosić",
+        "note": "to ask for / request (inf.)"
+      },
+      {
+        "form": "poprosić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "cześć",
@@ -986,20 +1107,49 @@ window.POLISH_HUB_VOCAB = [
     "en": "day",
     "category": "Time, Days & Months",
     "source": "notebook",
-    "rootFamily": "dzień-/dzien-"
+    "rootFamily": "dzień-/dzien-",
+    "variants": [
+      {
+        "form": "dzisiaj",
+        "note": "today (adv.)"
+      },
+      {
+        "form": "codziennie",
+        "note": "every day (adv.)"
+      },
+      {
+        "form": "codzienny",
+        "note": "everyday / daily (adj.)"
+      },
+      {
+        "form": "tydzień",
+        "note": "week (noun)"
+      },
+      {
+        "form": "dziennikarz",
+        "note": "journalist (masc.)"
+      },
+      {
+        "form": "dziennikarka",
+        "note": "fem. of dziennikarz"
+      }
+    ]
   },
   {
     "pl": "noc",
     "en": "night",
     "category": "Time, Days & Months",
-    "source": "notebook"
-  },
-  {
-    "pl": "dzisiaj",
-    "en": "today",
-    "category": "Time, Days & Months",
     "source": "notebook",
-    "rootFamily": "dzień-/dzien-"
+    "variants": [
+      {
+        "form": "północ",
+        "note": "north / midnight (noun)"
+      },
+      {
+        "form": "dobranoc",
+        "note": "good night"
+      }
+    ]
   },
   {
     "pl": "jutro",
@@ -1016,12 +1166,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "rok",
     "en": "year",
-    "category": "Time, Days & Months",
-    "source": "notebook"
-  },
-  {
-    "pl": "popołudnie",
-    "en": "afternoon",
     "category": "Time, Days & Months",
     "source": "notebook"
   },
@@ -1221,20 +1365,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lesson10"
   },
   {
-    "pl": "odróżniać",
-    "en": "to distinguish",
-    "root": "różny / różnica",
-    "rootFamily": "różn-",
-    "category": "Argumentation & Analysis",
-    "source": "lesson10",
-    "variants": [
-      {
-        "form": "odróżnić",
-        "note": "perf."
-      }
-    ]
-  },
-  {
     "pl": "skutek",
     "en": "effect / outcome",
     "category": "Argumentation & Analysis",
@@ -1256,7 +1386,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "podstawa",
     "en": "basis / foundation",
     "category": "Argumentation & Analysis",
-    "source": "lesson10"
+    "source": "lesson10",
+    "variants": [
+      {
+        "form": "podstawowy",
+        "note": "basic / fundamental (adj.)"
+      }
+    ]
   },
   {
     "pl": "przewyższać",
@@ -1272,31 +1408,17 @@ window.POLISH_HUB_VOCAB = [
     "source": "lesson10"
   },
   {
-    "pl": "rzeczywisty",
-    "en": "real / actual",
-    "category": "Argumentation & Analysis",
-    "source": "lesson10"
-  },
-  {
-    "pl": "chłopiec",
-    "en": "boy",
-    "category": "People & Family",
-    "source": "lingvist",
-    "rootFamily": "chłop-"
-  },
-  {
-    "pl": "dzieciak",
-    "en": "kid",
-    "category": "People & Family",
-    "source": "lingvist",
-    "rootFamily": "dziec-"
-  },
-  {
     "pl": "dziecko",
     "en": "child (pl. dzieci)",
     "category": "People & Family",
     "source": "lingvist",
-    "rootFamily": "dziec-"
+    "rootFamily": "dziec-",
+    "variants": [
+      {
+        "form": "dzieciak",
+        "note": "kid (colloq.)"
+      }
+    ]
   },
   {
     "pl": "osoba",
@@ -1341,19 +1463,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "student",
-    "en": "student",
-    "category": "People & Family",
-    "source": "lingvist",
-    "rootFamily": "studi-",
-    "variants": [
-      {
-        "form": "studentka",
-        "note": "fem."
-      }
-    ]
-  },
-  {
     "pl": "bank",
     "en": "bank",
     "category": "Home, Places & Time",
@@ -1376,7 +1485,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "center",
     "category": "Home, Places & Time",
     "source": "lingvist",
-    "rootFamily": "centr-"
+    "rootFamily": "centr-",
+    "variants": [
+      {
+        "form": "centralny",
+        "note": "central (adj.)"
+      }
+    ]
   },
   {
     "pl": "morze",
@@ -1442,7 +1557,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "telefon",
     "en": "phone",
     "category": "Home, Places & Time",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "numer telefonu",
+        "note": "telephone number"
+      }
+    ]
   },
   {
     "pl": "mail",
@@ -1472,7 +1593,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "muzyka",
     "en": "music",
     "category": "Home, Places & Time",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "muzyk",
+        "note": "musician (noun)"
+      }
+    ]
   },
   {
     "pl": "historia",
@@ -1529,13 +1656,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "życie",
-    "en": "life",
-    "category": "Feelings & Life",
-    "source": "lingvist",
-    "rootFamily": "ży-"
-  },
-  {
     "pl": "firma",
     "en": "company",
     "category": "Economics, Politics & Law",
@@ -1551,7 +1671,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "rzecz",
     "en": "thing",
     "category": "Communication & Ideas",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "rzeczywisty",
+        "note": "real / actual (adj.)"
+      }
+    ]
   },
   {
     "pl": "ogień",
@@ -1568,12 +1694,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "to",
     "en": "it / this",
-    "category": "Pronouns & Greetings",
-    "source": "lingvist"
-  },
-  {
-    "pl": "oni",
-    "en": "they",
     "category": "Pronouns & Greetings",
     "source": "lingvist"
   },
@@ -1602,44 +1722,35 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "tydzień",
-    "en": "week",
-    "category": "Time, Days & Months",
-    "source": "lingvist",
-    "rootFamily": "dzień-/dzien-"
-  },
-  {
     "pl": "późno",
     "en": "late",
     "category": "Time, Days & Months",
     "source": "lingvist",
-    "rootFamily": "późn-"
+    "rootFamily": "późn-",
+    "variants": [
+      {
+        "form": "później",
+        "note": "later (adv.)"
+      },
+      {
+        "form": "spóźniać się",
+        "note": "to be late (verb)"
+      },
+      {
+        "form": "spóźnić się",
+        "note": "perf. of spóźniać się"
+      },
+      {
+        "form": "spóźnienie",
+        "note": "lateness / delay (noun)"
+      }
+    ]
   },
   {
     "pl": "biegać",
     "en": "to run",
     "category": "Verbs & Adjectives",
     "source": "lingvist"
-  },
-  {
-    "pl": "poznać",
-    "en": "to meet / get to know",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "znaj-/zna-",
-    "variants": [
-      {
-        "form": "poznawać",
-        "note": "impf."
-      }
-    ]
-  },
-  {
-    "pl": "powiedzieć",
-    "en": "to say / tell",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "wiedz-/powied-"
   },
   {
     "pl": "patrzeć",
@@ -1666,35 +1777,19 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "studiować",
-    "en": "to study (university)",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "studi-"
-  },
-  {
-    "pl": "zapytać",
-    "en": "to ask (perf.)",
+    "pl": "pytać",
+    "en": "to ask",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
     "rootFamily": "pyt-",
     "variants": [
       {
-        "form": "pytać",
-        "note": "impf."
-      }
-    ]
-  },
-  {
-    "pl": "pracować",
-    "en": "to work",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "prac-",
-    "variants": [
+        "form": "zapytać",
+        "note": "perf."
+      },
       {
-        "form": "pracujący",
-        "note": "working (participle)"
+        "form": "pytanie",
+        "note": "question (noun)"
       }
     ]
   },
@@ -1703,14 +1798,30 @@ window.POLISH_HUB_VOCAB = [
     "en": "to know (a fact)",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
-    "rootFamily": "wiedz-/powied-"
+    "rootFamily": "wiedz-/powied-",
+    "variants": [
+      {
+        "form": "powiedzieć",
+        "note": "to say / tell (perf.)"
+      },
+      {
+        "form": "wiadomość",
+        "note": "message / news (noun)"
+      }
+    ]
   },
   {
     "pl": "mieszkać",
     "en": "to live (reside)",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
-    "rootFamily": "mieszk-"
+    "rootFamily": "mieszk-",
+    "variants": [
+      {
+        "form": "mieszkanie",
+        "note": "apartment (noun)"
+      }
+    ]
   },
   {
     "pl": "kochać",
@@ -1725,12 +1836,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "otwarty",
-    "en": "open",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist"
-  },
-  {
     "pl": "niebieski",
     "en": "blue",
     "category": "Verbs & Adjectives",
@@ -1739,12 +1844,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "zielony",
     "en": "green",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist"
-  },
-  {
-    "pl": "interesujący",
-    "en": "interesting",
     "category": "Verbs & Adjectives",
     "source": "lingvist"
   },
@@ -1794,17 +1893,21 @@ window.POLISH_HUB_VOCAB = [
     "pl": "gotowy",
     "en": "ready",
     "category": "Verbs & Adjectives",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "przygotowywać",
+        "note": "to prepare (verb)"
+      },
+      {
+        "form": "przygotować",
+        "note": "perf. of przygotowywać"
+      }
+    ]
   },
   {
     "pl": "szybki",
     "en": "fast",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist"
-  },
-  {
-    "pl": "zimny",
-    "en": "cold",
     "category": "Verbs & Adjectives",
     "source": "lingvist"
   },
@@ -1854,6 +1957,18 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "znają",
         "note": "they know"
+      },
+      {
+        "form": "poznać",
+        "note": "to meet / get to know (perf.)"
+      },
+      {
+        "form": "poznawać",
+        "note": "impf. of poznać"
+      },
+      {
+        "form": "znajomy",
+        "note": "acquaintance (noun/adj.)"
       }
     ]
   },
@@ -1915,6 +2030,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "zjeść",
         "note": "perf."
+      },
+      {
+        "form": "jedzenie",
+        "note": "food (noun)"
       }
     ]
   },
@@ -1993,6 +2112,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "pomóc",
         "note": "perf."
+      },
+      {
+        "form": "pomoc",
+        "note": "help (noun)"
       }
     ]
   },
@@ -2006,6 +2129,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "odpowiedzieć",
         "note": "perf."
+      },
+      {
+        "form": "odpowiedź",
+        "note": "answer (noun)"
       }
     ]
   },
@@ -2038,23 +2165,17 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "uczyć się",
-    "en": "to learn",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "nauczyć się",
-        "note": "perf."
-      }
-    ]
-  },
-  {
     "pl": "żyć",
     "en": "to live (be alive)",
     "category": "Verbs & Adjectives",
     "source": "inferred",
-    "rootFamily": "ży-"
+    "rootFamily": "ży-",
+    "variants": [
+      {
+        "form": "życie",
+        "note": "life (noun)"
+      }
+    ]
   },
   {
     "pl": "spotkać się",
@@ -2065,6 +2186,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "spotykać się",
         "note": "impf."
+      },
+      {
+        "form": "spotkanie",
+        "note": "meeting / gathering (noun)"
       }
     ]
   },
@@ -2073,18 +2198,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "to wait",
     "category": "Verbs & Adjectives",
     "source": "inferred"
-  },
-  {
-    "pl": "wyjść",
-    "en": "to go out / leave",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "wychodzić",
-        "note": "impf."
-      }
-    ]
   },
   {
     "pl": "wrócić",
@@ -2107,14 +2220,12 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "zgodzić się",
         "note": "perf."
+      },
+      {
+        "form": "zgodny",
+        "note": "consistent / compliant (adj.)"
       }
     ]
-  },
-  {
-    "pl": "sądzić",
-    "en": "to believe / judge",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
   },
   {
     "pl": "uważać",
@@ -2156,7 +2267,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "wolny",
     "en": "slow / free",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wolność",
+        "note": "freedom (noun)"
+      }
+    ]
   },
   {
     "pl": "ciepły",
@@ -2183,24 +2300,10 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "prawdziwy",
-    "en": "real / true",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "rootFamily": "prawd-"
-  },
-  {
     "pl": "pewny",
     "en": "sure / certain",
     "category": "Verbs & Adjectives",
     "source": "inferred"
-  },
-  {
-    "pl": "zmęczony",
-    "en": "tired",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "rootFamily": "zmęcz-"
   },
   {
     "pl": "wczoraj",
@@ -2213,13 +2316,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "now",
     "category": "Time, Days & Months",
     "source": "inferred"
-  },
-  {
-    "pl": "później",
-    "en": "later",
-    "category": "Time, Days & Months",
-    "source": "inferred",
-    "rootFamily": "późn-"
   },
   {
     "pl": "wcześnie",
@@ -2244,13 +2340,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "often",
     "category": "Time, Days & Months",
     "source": "inferred"
-  },
-  {
-    "pl": "czasami",
-    "en": "sometimes",
-    "category": "Time, Days & Months",
-    "source": "inferred",
-    "rootFamily": "czas-"
   },
   {
     "pl": "już",
@@ -2358,47 +2447,41 @@ window.POLISH_HUB_VOCAB = [
     "pl": "wszystko",
     "en": "everything",
     "category": "Numbers & Connectors",
-    "source": "inferred"
-  },
-  {
-    "pl": "nic",
-    "en": "nothing",
-    "category": "Numbers & Connectors",
-    "source": "inferred"
-  },
-  {
-    "pl": "coś",
-    "en": "something",
-    "category": "Numbers & Connectors",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wszyscy",
+        "note": "everyone (masc. personal pl.)"
+      }
+    ]
   },
   {
     "pl": "on",
     "en": "he",
     "category": "Pronouns & Greetings",
-    "source": "inferred"
-  },
-  {
-    "pl": "ona",
-    "en": "she",
-    "category": "Pronouns & Greetings",
-    "source": "inferred"
-  },
-  {
-    "pl": "ono",
-    "en": "it",
-    "category": "Pronouns & Greetings",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "ona",
+        "note": "she"
+      },
+      {
+        "form": "ono",
+        "note": "it"
+      },
+      {
+        "form": "oni",
+        "note": "they (masc. personal)"
+      },
+      {
+        "form": "one",
+        "note": "they (non-masc.)"
+      }
+    ]
   },
   {
     "pl": "wy",
     "en": "you (pl.)",
-    "category": "Pronouns & Greetings",
-    "source": "inferred"
-  },
-  {
-    "pl": "one",
-    "en": "they (non-masc.)",
     "category": "Pronouns & Greetings",
     "source": "inferred"
   },
@@ -2502,7 +2585,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "kuchnia",
     "en": "kitchen",
     "category": "Home, Places & Time",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "kucharz",
+        "note": "cook / chef (noun)"
+      }
+    ]
   },
   {
     "pl": "herbata",
@@ -2550,13 +2639,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "polityka",
     "en": "politics",
     "category": "Economics, Politics & Law",
-    "source": "inferred"
-  },
-  {
-    "pl": "polityk",
-    "en": "politician",
-    "category": "Economics, Politics & Law",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "polityk",
+        "note": "politician (noun)"
+      }
+    ]
   },
   {
     "pl": "partia",
@@ -2581,13 +2670,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "growth / development",
     "category": "Economics, Politics & Law",
     "source": "inferred"
-  },
-  {
-    "pl": "możliwość",
-    "en": "opportunity",
-    "category": "Economics, Politics & Law",
-    "source": "inferred",
-    "rootFamily": "moż-"
   },
   {
     "pl": "granica",
@@ -2616,23 +2698,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "dobranoc",
-    "en": "good night",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "imię",
     "en": "first name",
     "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "liczebniki",
-    "en": "numerals / numbers",
-    "category": "Numbers & Connectors",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2675,13 +2743,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "numer telefonu",
-    "en": "telephone number",
-    "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "otworzyć",
     "en": "open",
     "category": "Verbs & Adjectives",
@@ -2691,6 +2752,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "otwierać",
         "note": "impf."
+      },
+      {
+        "form": "otwarty",
+        "note": "open (adj.)"
       }
     ]
   },
@@ -2727,7 +2792,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "here",
     "category": "Directions & Transport",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
+    "krokUnit": "Krok 1 • Unit 1",
+    "variants": [
+      {
+        "form": "tutaj",
+        "note": "here (full form)"
+      }
+    ]
   },
   {
     "pl": "zamknąć",
@@ -2739,6 +2810,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "zamykać",
         "note": "impf."
+      },
+      {
+        "form": "zamknięty",
+        "note": "closed (adj.)"
       }
     ]
   },
@@ -2768,14 +2843,29 @@ window.POLISH_HUB_VOCAB = [
     "en": "game",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "grać",
-    "en": "play",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
+    "krokUnit": "Krok 1 • Unit 2",
+    "variants": [
+      {
+        "form": "grać",
+        "note": "to play (verb)"
+      },
+      {
+        "form": "wygrywać",
+        "note": "to win (verb)"
+      },
+      {
+        "form": "wygrać",
+        "note": "perf. of wygrywać"
+      },
+      {
+        "form": "przegrywać",
+        "note": "to lose a game (verb)"
+      },
+      {
+        "form": "przegrać",
+        "note": "perf. of przegrywać"
+      }
+    ]
   },
   {
     "pl": "jedenaście",
@@ -2803,14 +2893,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "sir / Mr.",
     "category": "Pronouns & Greetings",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "pani",
-    "en": "ma'am / Mrs. / Ms. / woman",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
+    "krokUnit": "Krok 1 • Unit 2",
+    "variants": [
+      {
+        "form": "pani",
+        "note": "ma'am / Mrs. / Ms. (fem.)"
+      }
+    ]
   },
   {
     "pl": "piętnaście",
@@ -2914,19 +3003,18 @@ window.POLISH_HUB_VOCAB = [
     "en": "photo",
     "category": "Colors & Objects",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
+    "krokUnit": "Krok 1 • Unit 3",
+    "variants": [
+      {
+        "form": "fotograf",
+        "note": "photographer (noun)"
+      }
+    ]
   },
   {
     "pl": "gumka",
     "en": "eraser / rubber",
     "category": "Colors & Objects",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "koleżanka",
-    "en": "friend / colleague (woman)",
-    "category": "People & Family",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 3"
   },
@@ -2996,13 +3084,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "segregator",
     "en": "binder",
-    "category": "Colors & Objects",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "słownik",
-    "en": "dictionary",
     "category": "Colors & Objects",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 3"
@@ -3182,14 +3263,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "pracowity",
-    "en": "hard-working",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4",
-    "rootFamily": "prac-"
-  },
-  {
     "pl": "przystojny",
     "en": "handsome",
     "category": "Verbs & Adjectives",
@@ -3229,14 +3302,42 @@ window.POLISH_HUB_VOCAB = [
     "en": "dance",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
+    "krokUnit": "Krok 1 • Unit 4",
+    "variants": [
+      {
+        "form": "tancerz",
+        "note": "dancer (noun)"
+      }
+    ]
   },
   {
     "pl": "uczyć",
     "en": "teach",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
+    "krokUnit": "Krok 1 • Unit 4",
+    "variants": [
+      {
+        "form": "uczyć się",
+        "note": "to learn (reflexive)"
+      },
+      {
+        "form": "nauczyć się",
+        "note": "perf. of uczyć się"
+      },
+      {
+        "form": "nauczyciel",
+        "note": "teacher (masc.)"
+      },
+      {
+        "form": "nauczycielka",
+        "note": "fem. of nauczyciel"
+      },
+      {
+        "form": "uczelnia",
+        "note": "university / college (noun)"
+      }
+    ]
   },
   {
     "pl": "utalentowany",
@@ -3256,20 +3357,6 @@ window.POLISH_HUB_VOCAB = [
     "pl": "włoski",
     "en": "Italian",
     "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "wysportowany",
-    "en": "athletic",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "zdrowy",
-    "en": "healthy",
-    "category": "Verbs & Adjectives",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 4"
   },
@@ -3321,20 +3408,6 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "dziennikarz",
-    "en": "journalist",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5",
-    "rootFamily": "dzień-/dzien-",
-    "variants": [
-      {
-        "form": "dziennikarka",
-        "note": "fem."
-      }
-    ]
-  },
-  {
     "pl": "dziewięćdziesiąt",
     "en": "ninety",
     "category": "Numbers & Connectors",
@@ -3344,13 +3417,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "emeryt",
     "en": "pensioner",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "fotograf",
-    "en": "photographer",
     "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
@@ -3367,7 +3433,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "be interested in",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "interesujący",
+        "note": "interesting (adj.)"
+      }
+    ]
   },
   {
     "pl": "inżynier",
@@ -3397,13 +3469,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 5"
   },
   {
-    "pl": "kucharz",
-    "en": "cook / chef",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
     "pl": "lekarz",
     "en": "doctor",
     "category": "Professions & Hobbies",
@@ -3417,38 +3482,11 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "literatura",
-    "en": "literature",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
     "pl": "malarstwo",
     "en": "painting",
     "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "muzyk",
-    "en": "musician",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "nauczyciel",
-    "en": "teacher",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5",
-    "variants": [
-      {
-        "form": "nauczycielka",
-        "note": "fem."
-      }
-    ]
   },
   {
     "pl": "osiemdziesiąt",
@@ -3504,7 +3542,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "sport",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "wysportowany",
+        "note": "athletic (adj.)"
+      }
+    ]
   },
   {
     "pl": "sześćdziesiąt",
@@ -3514,23 +3558,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 5"
   },
   {
-    "pl": "tancerz",
-    "en": "dancer",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
     "pl": "trzydzieści",
     "en": "thirty",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "urzędnik",
-    "en": "clerk",
-    "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
   },
@@ -3647,6 +3677,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "porozmawiać",
         "note": "perf."
+      },
+      {
+        "form": "rozmowa",
+        "note": "conversation (noun)"
       }
     ]
   },
@@ -3658,18 +3692,6 @@ window.POLISH_HUB_VOCAB = [
     "variants": [
       {
         "form": "spróbować",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "przygotowywać",
-    "en": "to prepare",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "przygotować",
         "note": "perf."
       }
     ]
@@ -3687,30 +3709,6 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "przyjeżdżać",
-    "en": "to arrive (by vehicle)",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "przyjechać",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "siadać",
-    "en": "to sit down",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "usiąść",
-        "note": "perf."
-      }
-    ]
-  },
-  {
     "pl": "woleć",
     "en": "to prefer",
     "category": "Verbs & Adjectives",
@@ -3719,12 +3717,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "tęsknić",
     "en": "to miss (someone)",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
-    "pl": "planować",
-    "en": "to plan",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
@@ -3762,7 +3754,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "zależeć",
     "en": "to depend / care",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "niezależny",
+        "note": "independent (adj.)"
+      }
+    ]
   },
   {
     "pl": "wyglądać",
@@ -3773,12 +3771,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "brzmieć",
     "en": "to sound",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
-    "pl": "smakować",
-    "en": "to taste (good)",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
@@ -3810,7 +3802,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "prawo",
     "en": "law / right",
     "category": "Economics, Politics & Law",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "prawny",
+        "note": "legal (adj.)"
+      }
+    ]
   },
   {
     "pl": "rząd",
@@ -3849,12 +3847,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "wolność",
-    "en": "freedom",
-    "category": "Economics, Politics & Law",
-    "source": "inferred"
-  },
-  {
     "pl": "rynek",
     "en": "market / main square",
     "category": "Economics, Politics & Law",
@@ -3882,7 +3874,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "plan",
     "en": "plan",
     "category": "Communication & Ideas",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "planować",
+        "note": "to plan (verb)"
+      }
+    ]
   },
   {
     "pl": "cel",
@@ -3891,29 +3889,10 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "pomoc",
-    "en": "help",
-    "category": "Communication & Ideas",
-    "source": "inferred"
-  },
-  {
-    "pl": "spotkanie",
-    "en": "meeting / gathering",
-    "category": "Communication & Ideas",
-    "source": "inferred"
-  },
-  {
     "pl": "nadzieja",
     "en": "hope",
     "category": "Feelings & Life",
     "source": "inferred"
-  },
-  {
-    "pl": "rodzeństwo",
-    "en": "siblings",
-    "category": "People & Family",
-    "source": "inferred",
-    "rootFamily": "rodz-"
   },
   {
     "pl": "gość",
@@ -3952,12 +3931,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "ulubiony",
-    "en": "favorite",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
     "pl": "samotny",
     "en": "lonely",
     "category": "Verbs & Adjectives",
@@ -3972,31 +3945,37 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "bezpiecznie",
         "note": "safely (adv.)"
+      },
+      {
+        "form": "niebezpieczny",
+        "note": "dangerous (adj.)"
       }
     ]
-  },
-  {
-    "pl": "niebezpieczny",
-    "en": "dangerous",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
   },
   {
     "pl": "różny",
     "en": "different / various",
     "category": "Verbs & Adjectives",
     "source": "inferred",
-    "rootFamily": "różn-"
+    "rootFamily": "różn-",
+    "variants": [
+      {
+        "form": "różnica",
+        "note": "difference (noun)"
+      },
+      {
+        "form": "odróżniać",
+        "note": "to distinguish (verb)"
+      },
+      {
+        "form": "odróżnić",
+        "note": "perf. of odróżniać"
+      }
+    ]
   },
   {
     "pl": "wspólny",
     "en": "shared / common",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
-    "pl": "poważny",
-    "en": "serious",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
@@ -4061,47 +4040,20 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "spóźniać się",
-    "en": "to be late",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "rootFamily": "późn-",
-    "variants": [
-      {
-        "form": "spóźnić się",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "wchodzić",
-    "en": "to enter / go in",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "wejść",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "wyjeżdżać",
-    "en": "to leave / depart (by vehicle)",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "wyjechać",
-        "note": "perf."
-      }
-    ]
-  },
-  {
     "pl": "siedzieć",
     "en": "to sit",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "siadać",
+        "note": "to sit down (impf.)"
+      },
+      {
+        "form": "usiąść",
+        "note": "perf. of siadać"
+      }
+    ]
   },
   {
     "pl": "stać",
@@ -4176,42 +4128,6 @@ window.POLISH_HUB_VOCAB = [
     ]
   },
   {
-    "pl": "wygrywać",
-    "en": "to win",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "wygrać",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "przegrywać",
-    "en": "to lose (a game)",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "variants": [
-      {
-        "form": "przegrać",
-        "note": "perf."
-      }
-    ]
-  },
-  {
-    "pl": "chodzić",
-    "en": "to walk / go regularly",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
-    "pl": "jeździć",
-    "en": "to drive / ride regularly",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
     "pl": "latać",
     "en": "to fly",
     "category": "Verbs & Adjectives",
@@ -4238,12 +4154,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "śmiać się",
     "en": "to laugh",
-    "category": "Verbs & Adjectives",
-    "source": "inferred"
-  },
-  {
-    "pl": "zamknięty",
-    "en": "closed",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
@@ -4389,30 +4299,18 @@ window.POLISH_HUB_VOCAB = [
     "pl": "ostatni",
     "en": "last",
     "category": "Numbers & Connectors",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "ostatnio",
+        "note": "lately (adv.)"
+      }
+    ]
   },
   {
     "pl": "każdy",
     "en": "every / each",
     "category": "Numbers & Connectors",
-    "source": "inferred"
-  },
-  {
-    "pl": "wszyscy",
-    "en": "everyone",
-    "category": "Pronouns & Greetings",
-    "source": "inferred"
-  },
-  {
-    "pl": "nikt",
-    "en": "nobody",
-    "category": "Pronouns & Greetings",
-    "source": "inferred"
-  },
-  {
-    "pl": "ktoś",
-    "en": "someone",
-    "category": "Pronouns & Greetings",
     "source": "inferred"
   },
   {
@@ -4452,12 +4350,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "również",
-    "en": "also / as well",
-    "category": "Numbers & Connectors",
-    "source": "inferred"
-  },
-  {
     "pl": "chyba",
     "en": "probably / I suppose",
     "category": "Numbers & Connectors",
@@ -4468,13 +4360,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "precisely / just now",
     "category": "Numbers & Connectors",
     "source": "inferred"
-  },
-  {
-    "pl": "naprawdę",
-    "en": "really / truly",
-    "category": "Numbers & Connectors",
-    "source": "inferred",
-    "rootFamily": "prawd-"
   },
   {
     "pl": "zbyt",
@@ -4561,21 +4446,8 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "codziennie",
-    "en": "every day",
-    "category": "Time, Days & Months",
-    "source": "inferred",
-    "rootFamily": "dzień-/dzien-"
-  },
-  {
     "pl": "niedawno",
     "en": "recently",
-    "category": "Time, Days & Months",
-    "source": "inferred"
-  },
-  {
-    "pl": "ostatnio",
-    "en": "lately",
     "category": "Time, Days & Months",
     "source": "inferred"
   },
@@ -4631,7 +4503,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "zima",
     "en": "winter",
     "category": "Time, Days & Months",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zimny",
+        "note": "cold (adj.)"
+      }
+    ]
   },
   {
     "pl": "słońce",
@@ -4715,13 +4593,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "urząd",
     "en": "government office",
     "category": "Economics, Politics & Law",
-    "source": "inferred"
-  },
-  {
-    "pl": "uczelnia",
-    "en": "university / college",
-    "category": "Home, Places & Time",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "urzędnik",
+        "note": "clerk / official (noun)"
+      }
+    ]
   },
   {
     "pl": "biblioteka",
@@ -4774,19 +4652,6 @@ window.POLISH_HUB_VOCAB = [
   {
     "pl": "przykład",
     "en": "example",
-    "category": "Communication & Ideas",
-    "source": "inferred"
-  },
-  {
-    "pl": "różnica",
-    "en": "difference",
-    "category": "Communication & Ideas",
-    "source": "inferred",
-    "rootFamily": "różn-"
-  },
-  {
-    "pl": "wiadomość",
-    "en": "message / news",
     "category": "Communication & Ideas",
     "source": "inferred"
   },
@@ -4944,7 +4809,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "zdrowie",
     "en": "health",
     "category": "Body & Appearance",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zdrowy",
+        "note": "healthy (adj.)"
+      }
+    ]
   },
   {
     "pl": "ból",
@@ -4957,5 +4828,231 @@ window.POLISH_HUB_VOCAB = [
     "en": "medicine",
     "category": "Body & Appearance",
     "source": "inferred"
+  },
+  {
+    "pl": "liczyć",
+    "en": "to count / rely on",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "liczebniki",
+        "note": "numerals / numbers (noun)"
+      }
+    ]
+  },
+  {
+    "pl": "naturalny",
+    "en": "natural",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "naturalnie",
+        "note": "naturally (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "dyskusja",
+    "en": "discussion",
+    "category": "Communication & Ideas",
+    "source": "notebook"
+  },
+  {
+    "pl": "ciągle",
+    "en": "constantly / continuously",
+    "category": "Time, Days & Months",
+    "source": "notebook"
+  },
+  {
+    "pl": "miejsce",
+    "en": "place",
+    "category": "Home, Places & Time",
+    "source": "notebook"
+  },
+  {
+    "pl": "podobać się",
+    "en": "to appeal to / be liked",
+    "category": "Verbs & Adjectives",
+    "source": "notebook"
+  },
+  {
+    "pl": "kultura",
+    "en": "culture",
+    "category": "Communication & Ideas",
+    "source": "notebook"
+  },
+  {
+    "pl": "podejmować",
+    "en": "to take / make (a decision)",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "podjąć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "pozdrowić",
+    "en": "to send regards / greet",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "pozdrawiać",
+        "note": "impf."
+      }
+    ]
+  },
+  {
+    "pl": "cały",
+    "en": "whole / entire",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "kłaść",
+    "en": "to put / lay down",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "położyć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "szklanka",
+    "en": "drinking glass",
+    "category": "Colors & Objects",
+    "source": "notebook"
+  },
+  {
+    "pl": "o",
+    "en": "about / for / at",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "za",
+    "en": "for / behind / too",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "równy",
+    "en": "equal",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "również",
+        "note": "also / as well (adv.)"
+      },
+      {
+        "form": "zarówno",
+        "note": "both — zarówno ... jak i"
+      }
+    ]
+  },
+  {
+    "pl": "wobec",
+    "en": "towards / before (in the eyes of)",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "sąd",
+    "en": "court (of law)",
+    "category": "Economics, Politics & Law",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "sądzić",
+        "note": "to believe / judge (verb)"
+      }
+    ]
+  },
+  {
+    "pl": "powinien",
+    "en": "should / ought to",
+    "category": "Verbs & Adjectives",
+    "source": "notebook"
+  },
+  {
+    "pl": "ustawa",
+    "en": "statute / act / bill",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "konstytucja",
+    "en": "constitution",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "ingerować",
+    "en": "to interfere / intervene",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "sprawa",
+    "en": "matter / affair / case",
+    "category": "Communication & Ideas",
+    "source": "notebook"
+  },
+  {
+    "pl": "system",
+    "en": "system",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "własność",
+    "en": "property / ownership",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "prywatny",
+    "en": "private",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "obowiązek",
+    "en": "duty / obligation",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "uczciwość",
+    "en": "honesty / fairness",
+    "category": "Feelings & Life",
+    "source": "notebook"
+  },
+  {
+    "pl": "zasada",
+    "en": "rule / principle",
+    "category": "Economics, Politics & Law",
+    "source": "notebook"
+  },
+  {
+    "pl": "budować",
+    "en": "to build",
+    "category": "Verbs & Adjectives",
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "zbudować",
+        "note": "perf."
+      }
+    ]
   }
 ];
