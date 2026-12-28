@@ -46,6 +46,30 @@ window.POLISH_HUB_LESSONS = [
       {
         "pl": "Dużo śpię.",
         "en": "I sleep a lot."
+      },
+      {
+        "pl": "Uczę się polskiego codziennie, bo chcę mówić naturalnie.",
+        "en": "I study Polish every day because I want to speak naturally."
+      },
+      {
+        "pl": "W wolnym czasie lubię czytać o historii i polityce.",
+        "en": "In my free time I like reading about history and politics."
+      },
+      {
+        "pl": "Interesuję się prawem i wolnym rynkiem.",
+        "en": "I'm interested in law and the free market."
+      },
+      {
+        "pl": "Zazwyczaj jestem spokojny, ale lubię dobre dyskusje.",
+        "en": "I'm usually calm, but I enjoy good discussions."
+      },
+      {
+        "pl": "Lubię długie spacery i dobrą kawę.",
+        "en": "I like long walks and good coffee."
+      },
+      {
+        "pl": "Ciągle poznaję nowe miejsca w Polsce.",
+        "en": "I'm constantly discovering new places in Poland."
       }
     ],
     "notes": [
@@ -111,6 +135,18 @@ window.POLISH_HUB_LESSONS = [
       {
         "pl": "Chcę być kimś, kogo się pamięta.",
         "en": "I want to be someone memorable."
+      },
+      {
+        "pl": "Podoba mi się polska kultura i codzienne życie tutaj.",
+        "en": "I like Polish culture and everyday life here."
+      },
+      {
+        "pl": "Chcę dobrze mówić po polsku, żeby lepiej rozumieć ludzi.",
+        "en": "I want to speak Polish well so I can understand people better."
+      },
+      {
+        "pl": "Czuję, że podjąłem dobrą decyzję.",
+        "en": "I feel that I made a good decision."
       }
     ],
     "notes": []
@@ -473,8 +509,8 @@ window.POLISH_HUB_LESSONS = [
         "en": "It's nice to be with you again."
       },
       {
-        "pl": "To dla mnie ważne.",
-        "en": "This is important to me."
+        "pl": "Zawsze mogę na ciebie liczyć.",
+        "en": "I can always count on you."
       },
       {
         "pl": "Lubię nasze wspólne chwile.",
@@ -590,8 +626,16 @@ window.POLISH_HUB_LESSONS = [
         "en": "It was a very pleasant gathering."
       },
       {
-        "pl": "Mam nadzieję, że jeszcze się zobaczymy.",
-        "en": "I hope we see each other again."
+        "pl": "Do zobaczenia następnym razem.",
+        "en": "See you next time."
+      },
+      {
+        "pl": "Czy mogę w czymś pomóc w kuchni?",
+        "en": "Can I help with anything in the kitchen?"
+      },
+      {
+        "pl": "Proszę pozdrowić całą rodzinę.",
+        "en": "Please give my regards to the whole family."
       }
     ],
     "notes": [
@@ -653,8 +697,8 @@ window.POLISH_HUB_LESSONS = [
         ]
       },
       {
-        "pl": "Co robimy dzisiaj?",
-        "en": "What are we doing today?"
+        "pl": "O której dzisiaj wracasz do domu?",
+        "en": "What time are you coming home today?"
       },
       {
         "pl": "Jakie masz plany na jutro?",
@@ -741,6 +785,22 @@ window.POLISH_HUB_LESSONS = [
       {
         "pl": "Gdzie mogę usiąść?",
         "en": "Where can I sit?"
+      },
+      {
+        "pl": "Czy mogę otworzyć okno?",
+        "en": "Can I open the window?"
+      },
+      {
+        "pl": "Przepraszam za spóźnienie.",
+        "en": "Sorry for being late."
+      },
+      {
+        "pl": "Gdzie mogę położyć kurtkę?",
+        "en": "Where can I put my jacket?"
+      },
+      {
+        "pl": "Czy mogę prosić o szklankę wody?",
+        "en": "May I ask for a glass of water?"
       }
     ],
     "notes": []
@@ -860,6 +920,45 @@ window.POLISH_HUB_LESSONS = [
       {
         "pl": "To wymaga kontroli.",
         "en": "This requires oversight."
+      },
+      {
+        "pl": "Wszyscy obywatele są równi wobec prawa.",
+        "en": "All citizens are equal before the law."
+      },
+      {
+        "pl": "Sądy powinny być niezależne od polityków.",
+        "en": "Courts should be independent from politicians."
+      },
+      {
+        "pl": "Wolność słowa jest podstawowym prawem.",
+        "en": "Freedom of speech is a fundamental right."
+      },
+      {
+        "pl": "Każda ustawa musi być zgodna z konstytucją.",
+        "en": "Every statute must comply with the constitution."
+      },
+      {
+        "pl": "Państwo nie powinno ingerować w każdą sprawę.",
+        "en": "The state shouldn't interfere in every matter."
+      },
+      {
+        "pl": "Dobry system prawny chroni własność prywatną.",
+        "en": "A good legal system protects private property."
+      },
+      {
+        "pl": "Obywatele mają zarówno prawa, jak i obowiązki.",
+        "en": "Citizens have both rights and duties."
+      },
+      {
+        "pl": "Zaufanie do państwa zależy od uczciwości władzy.",
+        "en": "Trust in the state depends on the honesty of those in power.",
+        "patterns": [
+          "zależeć od / na"
+        ]
+      },
+      {
+        "pl": "Bez jasnych zasad trudno budować silne społeczeństwo.",
+        "en": "Without clear rules, it's hard to build a strong society."
       }
     ],
     "notes": []
