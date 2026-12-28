@@ -102,7 +102,13 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "albo / lub",
+    "pl": "albo",
+    "en": "or",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "lub",
     "en": "or",
     "category": "Numbers & Connectors",
     "source": "notebook"
@@ -126,8 +132,14 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "dlaczego / czemu",
+    "pl": "dlaczego",
     "en": "why",
+    "category": "Numbers & Connectors",
+    "source": "notebook"
+  },
+  {
+    "pl": "czemu",
+    "en": "why (colloq.)",
     "category": "Numbers & Connectors",
     "source": "notebook"
   },
@@ -174,13 +186,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "był",
-    "en": "was (masc.)",
-    "category": "Numbers & Connectors",
-    "source": "notebook",
-    "rootFamily": "być-"
-  },
-  {
     "pl": "temu",
     "en": "ago",
     "category": "Numbers & Connectors",
@@ -202,7 +207,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "ten",
     "en": "this (masc.)",
     "category": "Numbers & Connectors",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "ta",
+        "note": "this (fem.)"
+      }
+    ]
   },
   {
     "pl": "kto",
@@ -401,8 +412,14 @@ window.POLISH_HUB_VOCAB = [
     "rootFamily": "rodz-"
   },
   {
-    "pl": "mama / tata",
-    "en": "mother / father",
+    "pl": "mama",
+    "en": "mother / mom",
+    "category": "People & Family",
+    "source": "notebook"
+  },
+  {
+    "pl": "tata",
+    "en": "father / dad",
     "category": "People & Family",
     "source": "notebook"
   },
@@ -693,7 +710,21 @@ window.POLISH_HUB_VOCAB = [
     "en": "to be",
     "category": "Verbs & Adjectives",
     "source": "notebook",
-    "rootFamily": "być-"
+    "rootFamily": "być-",
+    "variants": [
+      {
+        "form": "był",
+        "note": "was (past masc.)"
+      },
+      {
+        "form": "jestem",
+        "note": "I am"
+      },
+      {
+        "form": "jest",
+        "note": "he/she/it is"
+      }
+    ]
   },
   {
     "pl": "mieć",
@@ -706,7 +737,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to do / make",
     "category": "Verbs & Adjectives",
     "source": "notebook",
-    "rootFamily": "rob-"
+    "rootFamily": "rob-",
+    "variants": [
+      {
+        "form": "zrobić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "iść",
@@ -778,7 +815,7 @@ window.POLISH_HUB_VOCAB = [
     "rootFamily": "mów-/mow-"
   },
   {
-    "pl": "pojawić (się)",
+    "pl": "pojawić się",
     "en": "to appear",
     "category": "Verbs & Adjectives",
     "source": "notebook"
@@ -788,7 +825,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to listen",
     "category": "Verbs & Adjectives",
     "source": "notebook",
-    "rootFamily": "słuch-"
+    "rootFamily": "słuch-",
+    "variants": [
+      {
+        "form": "posłuchać",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "słyszeć",
@@ -800,13 +843,25 @@ window.POLISH_HUB_VOCAB = [
     "pl": "dobry",
     "en": "good",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "dobrze",
+        "note": "well (adv.)"
+      }
+    ]
   },
   {
     "pl": "zły",
     "en": "bad",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "źle",
+        "note": "badly (adv.)"
+      }
+    ]
   },
   {
     "pl": "ważny",
@@ -840,12 +895,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "cię",
-    "en": "you (acc.)",
-    "category": "Pronouns & Greetings",
-    "source": "notebook"
-  },
-  {
     "pl": "się",
     "en": "myself / reflexive",
     "category": "Pronouns & Greetings",
@@ -855,7 +904,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "ty",
     "en": "you (sg.)",
     "category": "Pronouns & Greetings",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "cię",
+        "note": "you (Acc.)"
+      }
+    ]
   },
   {
     "pl": "ja",
@@ -884,12 +939,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "notebook"
   },
   {
-    "pl": "do widzenia",
-    "en": "goodbye",
-    "category": "Pronouns & Greetings",
-    "source": "notebook"
-  },
-  {
     "pl": "cześć",
     "en": "hello / bye (informal)",
     "category": "Pronouns & Greetings",
@@ -912,7 +961,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "evening",
     "category": "Time, Days & Months",
     "source": "notebook",
-    "rootFamily": "wieczór-"
+    "rootFamily": "wieczór-",
+    "variants": [
+      {
+        "form": "wieczorem",
+        "note": "in the evening (Inst.)"
+      }
+    ]
   },
   {
     "pl": "dzień",
@@ -933,13 +988,6 @@ window.POLISH_HUB_VOCAB = [
     "category": "Time, Days & Months",
     "source": "notebook",
     "rootFamily": "dzień-/dzien-"
-  },
-  {
-    "pl": "wieczorem",
-    "en": "in the evening / tonight",
-    "category": "Time, Days & Months",
-    "source": "notebook",
-    "rootFamily": "wieczór-"
   },
   {
     "pl": "jutro",
@@ -1136,10 +1184,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "lesson10"
   },
   {
-    "pl": "określić / określać",
+    "pl": "określać",
     "en": "to define / specify",
     "category": "Argumentation & Analysis",
-    "source": "lesson10"
+    "source": "lesson10",
+    "variants": [
+      {
+        "form": "określić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "założenie",
@@ -1155,12 +1209,18 @@ window.POLISH_HUB_VOCAB = [
     "source": "lesson10"
   },
   {
-    "pl": "odróżnić / odróżniać",
+    "pl": "odróżniać",
     "en": "to distinguish",
     "root": "różny / różnica",
     "rootFamily": "różn-",
     "category": "Argumentation & Analysis",
-    "source": "lesson10"
+    "source": "lesson10",
+    "variants": [
+      {
+        "form": "odróżnić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "skutek",
@@ -1169,10 +1229,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "lesson10"
   },
   {
-    "pl": "pomijać / pominąć",
+    "pl": "pomijać",
     "en": "to overlook / omit",
     "category": "Argumentation & Analysis",
-    "source": "lesson10"
+    "source": "lesson10",
+    "variants": [
+      {
+        "form": "pominąć",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "podstawa",
@@ -1267,7 +1333,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "student",
     "category": "People & Family",
     "source": "lingvist",
-    "rootFamily": "studi-"
+    "rootFamily": "studi-",
+    "variants": [
+      {
+        "form": "studentka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "bank",
@@ -1415,10 +1487,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "oko / oczy",
-    "en": "eye / eyes",
+    "pl": "oko",
+    "en": "eye",
     "category": "Body & Appearance",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "oczy",
+        "note": "eyes (pl.)"
+      }
+    ]
   },
   {
     "pl": "woda",
@@ -1512,12 +1590,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "w porządku",
-    "en": "okay / fine / in order",
-    "category": "Pronouns & Greetings",
-    "source": "lingvist"
-  },
-  {
     "pl": "tydzień",
     "en": "week",
     "category": "Time, Days & Months",
@@ -1570,13 +1642,6 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "posłuchać",
-    "en": "to listen (perf.)",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "słuch-"
-  },
-  {
     "pl": "studiować",
     "en": "to study (university)",
     "category": "Verbs & Adjectives",
@@ -1595,7 +1660,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to work",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
-    "rootFamily": "prac-"
+    "rootFamily": "prac-",
+    "variants": [
+      {
+        "form": "pracujący",
+        "note": "working (participle)"
+      }
+    ]
   },
   {
     "pl": "wiedzieć",
@@ -1652,13 +1723,6 @@ window.POLISH_HUB_VOCAB = [
     "en": "strong",
     "category": "Verbs & Adjectives",
     "source": "lingvist"
-  },
-  {
-    "pl": "pracujący",
-    "en": "working",
-    "category": "Verbs & Adjectives",
-    "source": "lingvist",
-    "rootFamily": "prac-"
   },
   {
     "pl": "specjalny",
@@ -1721,10 +1785,16 @@ window.POLISH_HUB_VOCAB = [
     "source": "lingvist"
   },
   {
-    "pl": "ciemny / ciemno",
+    "pl": "ciemny",
     "en": "dark",
     "category": "Verbs & Adjectives",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "ciemno",
+        "note": "dark (adv.)"
+      }
+    ]
   },
   {
     "pl": "długi",
@@ -1749,19 +1819,37 @@ window.POLISH_HUB_VOCAB = [
     "en": "to know (a person/place)",
     "category": "Verbs & Adjectives",
     "source": "inferred",
-    "rootFamily": "znaj-/zna-"
+    "rootFamily": "znaj-/zna-",
+    "variants": [
+      {
+        "form": "znają",
+        "note": "they know"
+      }
+    ]
   },
   {
-    "pl": "kupić / kupować",
+    "pl": "kupować",
     "en": "to buy",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "kupić",
+        "note": "perf."
+      }
+    ]
   },
   {
-    "pl": "płacić / zapłacić",
+    "pl": "płacić",
     "en": "to pay",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zapłacić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "kosztować",
@@ -1807,41 +1895,77 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "wstać / wstawać",
+    "pl": "wstawać",
     "en": "to get up",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wstać",
+        "note": "perf."
+      }
+    ]
   },
   {
-    "pl": "dać / dawać",
+    "pl": "dawać",
     "en": "to give",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "dać",
+        "note": "perf."
+      }
+    ]
   },
   {
-    "pl": "brać / wziąć",
+    "pl": "brać",
     "en": "to take",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wziąć",
+        "note": "perf."
+      }
+    ]
   },
   {
-    "pl": "pomóc / pomagać",
+    "pl": "pomagać",
     "en": "to help",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "pomóc",
+        "note": "perf."
+      }
+    ]
   },
   {
-    "pl": "odpowiedzieć / odpowiadać",
+    "pl": "odpowiadać",
     "en": "to answer",
     "category": "Verbs & Adjectives",
     "source": "inferred",
-    "rootFamily": "wiedz-/powied-"
+    "rootFamily": "wiedz-/powied-",
+    "variants": [
+      {
+        "form": "odpowiedzieć",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "czytać",
     "en": "to read",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "czytam",
+        "note": "I read"
+      }
+    ]
   },
   {
     "pl": "pisać",
@@ -1887,33 +2011,44 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "zrobić",
-    "en": "to do / make (perf.)",
-    "category": "Verbs & Adjectives",
-    "source": "inferred",
-    "rootFamily": "rob-"
-  },
-  {
     "pl": "zgadzać się",
     "en": "to agree",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
   {
-    "pl": "sądzić / uważać",
-    "en": "to believe / hold a view",
+    "pl": "sądzić",
+    "en": "to believe / judge",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
   {
-    "pl": "drogi / tani",
-    "en": "expensive / cheap",
+    "pl": "uważać",
+    "en": "to consider / hold a view",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
   {
-    "pl": "wysoki / niski",
-    "en": "high / low",
+    "pl": "drogi",
+    "en": "expensive",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "tani",
+    "en": "cheap",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "wysoki",
+    "en": "high / tall",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "niski",
+    "en": "low / short",
     "category": "Verbs & Adjectives",
     "source": "inferred"
   },
@@ -1999,21 +2134,39 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "zawsze / nigdy",
-    "en": "always / never",
+    "pl": "zawsze",
+    "en": "always",
     "category": "Time, Days & Months",
     "source": "inferred"
   },
   {
-    "pl": "często / czasami",
-    "en": "often / sometimes",
+    "pl": "nigdy",
+    "en": "never",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "często",
+    "en": "often",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "czasami",
+    "en": "sometimes",
     "category": "Time, Days & Months",
     "source": "inferred",
     "rootFamily": "czas-"
   },
   {
-    "pl": "już / jeszcze",
-    "en": "already / still (yet)",
+    "pl": "już",
+    "en": "already",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "jeszcze",
+    "en": "still / yet",
     "category": "Time, Days & Months",
     "source": "inferred"
   },
@@ -2030,8 +2183,20 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "gdzie / skąd / dokąd",
-    "en": "where / from where / where to",
+    "pl": "gdzie",
+    "en": "where",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "skąd",
+    "en": "from where",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "dokąd",
+    "en": "where to",
     "category": "Numbers & Connectors",
     "source": "inferred"
   },
@@ -2042,8 +2207,14 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "jaki / który",
-    "en": "what kind of / which",
+    "pl": "jaki",
+    "en": "what kind of",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "który",
+    "en": "which",
     "category": "Numbers & Connectors",
     "source": "inferred"
   },
@@ -2066,44 +2237,98 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "bardzo / trochę",
-    "en": "very / a little",
+    "pl": "bardzo",
+    "en": "very",
     "category": "Numbers & Connectors",
     "source": "inferred"
   },
   {
-    "pl": "więcej / mniej",
-    "en": "more / less",
+    "pl": "trochę",
+    "en": "a little",
     "category": "Numbers & Connectors",
     "source": "inferred"
   },
   {
-    "pl": "wszystko / nic / coś",
-    "en": "everything / nothing / something",
+    "pl": "więcej",
+    "en": "more",
     "category": "Numbers & Connectors",
     "source": "inferred"
   },
   {
-    "pl": "on / ona / ono",
-    "en": "he / she / it",
+    "pl": "mniej",
+    "en": "less",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "wszystko",
+    "en": "everything",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "nic",
+    "en": "nothing",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "coś",
+    "en": "something",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "on",
+    "en": "he",
     "category": "Pronouns & Greetings",
     "source": "inferred"
   },
   {
-    "pl": "wy / one",
-    "en": "you (pl.) / they (non-masc.)",
+    "pl": "ona",
+    "en": "she",
     "category": "Pronouns & Greetings",
     "source": "inferred"
   },
   {
-    "pl": "twój / wasz",
-    "en": "your (sg.) / your (pl.)",
+    "pl": "ono",
+    "en": "it",
     "category": "Pronouns & Greetings",
     "source": "inferred"
   },
   {
-    "pl": "jej / ich",
-    "en": "her / their",
+    "pl": "wy",
+    "en": "you (pl.)",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "one",
+    "en": "they (non-masc.)",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "twój",
+    "en": "your (sg.)",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "wasz",
+    "en": "your (pl.)",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "jej",
+    "en": "her",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "ich",
+    "en": "their",
     "category": "Pronouns & Greetings",
     "source": "inferred"
   },
@@ -2126,38 +2351,92 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "karta / gotówka",
-    "en": "card / cash",
+    "pl": "karta",
+    "en": "card",
     "category": "Home, Places & Time",
     "source": "inferred"
   },
   {
-    "pl": "cena / paragon",
-    "en": "price / receipt",
+    "pl": "gotówka",
+    "en": "cash",
     "category": "Home, Places & Time",
     "source": "inferred"
   },
   {
-    "pl": "park / kino / restauracja / kawiarnia",
-    "en": "park / cinema / restaurant / café",
+    "pl": "cena",
+    "en": "price",
     "category": "Home, Places & Time",
     "source": "inferred"
   },
   {
-    "pl": "łazienka / kuchnia",
-    "en": "bathroom / kitchen",
+    "pl": "paragon",
+    "en": "receipt",
     "category": "Home, Places & Time",
     "source": "inferred"
   },
   {
-    "pl": "herbata / chleb / piwo",
-    "en": "tea / bread / beer",
+    "pl": "park",
+    "en": "park",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "kino",
+    "en": "cinema",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "restauracja",
+    "en": "restaurant",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "kawiarnia",
+    "en": "café",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "łazienka",
+    "en": "bathroom",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "kuchnia",
+    "en": "kitchen",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "herbata",
+    "en": "tea",
     "category": "Food & Traditions",
     "source": "inferred"
   },
   {
-    "pl": "film / pogoda",
-    "en": "movie / weather",
+    "pl": "chleb",
+    "en": "bread",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "piwo",
+    "en": "beer",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "film",
+    "en": "movie",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "pogoda",
+    "en": "weather",
     "category": "Home, Places & Time",
     "source": "inferred"
   },
@@ -2174,8 +2453,20 @@ window.POLISH_HUB_VOCAB = [
     "source": "inferred"
   },
   {
-    "pl": "polityka / polityk / partia",
-    "en": "politics / politician / party",
+    "pl": "polityka",
+    "en": "politics",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "polityk",
+    "en": "politician",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "partia",
+    "en": "party",
     "category": "Economics, Politics & Law",
     "source": "inferred"
   },
@@ -2224,44 +2515,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "bardzo mi miło",
-    "en": "very nice to meet you",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Co to znaczy?",
-    "en": "What does it mean?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "cukier",
     "en": "sugar",
     "category": "Food & Traditions",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Czy tu można palić?",
-    "en": "Is smoking allowed here?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "do jutra",
-    "en": "See you tomorrow!",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "do zobaczenia",
-    "en": "see you later",
-    "category": "Pronouns & Greetings",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2273,58 +2529,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "dobry wieczór",
-    "en": "Good evening!",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "dzień dobry",
-    "en": "Good morning!",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Gdzie jest toaleta?",
-    "en": "Where is the toilet?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Gdzie jest...?",
-    "en": "Where is...?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "imię",
     "en": "first name",
     "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Jak masz na imię?",
-    "en": "What is your name?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Jak się pan nazywa?",
-    "en": "What is your name, sir?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "jestem",
-    "en": "I am",
-    "category": "Verbs & Adjectives",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2336,65 +2543,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "mam na imię",
-    "en": "My name is...",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "mam pytanie",
-    "en": "I have a question.",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "miło mi",
-    "en": "Nice to meet you.",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "mnie również",
-    "en": "me too",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "na lewo",
-    "en": "to the left",
-    "category": "Directions & Transport",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "na prawo",
-    "en": "to the right",
-    "category": "Directions & Transport",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "na razie",
-    "en": "for now",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "narodowość",
     "en": "nationality",
     "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "nauczycielka",
-    "en": "teacher (woman)",
-    "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2410,47 +2561,22 @@ window.POLISH_HUB_VOCAB = [
     "en": "to be called",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "nazywam się",
-    "en": "my name is",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
+    "krokUnit": "Krok 1 • Unit 1",
+    "variants": [
+      {
+        "form": "nazywam się",
+        "note": "my name is"
+      },
+      {
+        "form": "nazywacie się",
+        "note": "you (pl.) are called"
+      }
+    ]
   },
   {
     "pl": "nie",
     "en": "no",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Nie ma problemu!",
-    "en": "no problem",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "nie pamiętam",
-    "en": "I don't remember.",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "nie rozumiem",
-    "en": "I don't understand",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "nie wiem",
-    "en": "I don't know.",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2476,44 +2602,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "proszę napisać",
-    "en": "write, please",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "proszę powtórzyć",
-    "en": "Repeat, please",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "proszę przeczytać",
-    "en": "read, please",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "proszę przeliterować",
-    "en": "spell it, please",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
     "pl": "przepraszam",
     "en": "excuse me",
     "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "Przepraszam, gdzie jest toaleta?",
-    "en": "Excuse me, where is the toilet?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
   },
@@ -2523,14 +2614,6 @@ window.POLISH_HUB_VOCAB = [
     "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 1"
-  },
-  {
-    "pl": "studentka",
-    "en": "student (she)",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1",
-    "rootFamily": "studi-"
   },
   {
     "pl": "tak",
@@ -2554,113 +2637,8 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 1"
   },
   {
-    "pl": "A u ciebie?",
-    "en": "And how are you?",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Bardzo dobrze!",
-    "en": "Very well!",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "co słychać?",
-    "en": "How are you?",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Co u ciebie?",
-    "en": "What's new with you?",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
     "pl": "czternaście",
     "en": "fourteen",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "czytam",
-    "en": "I read",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dobrze",
-    "en": "well",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia cztery",
-    "en": "twenty-four",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia dwa",
-    "en": "twenty-two",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia dziewięć",
-    "en": "twenty-nine",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia jeden",
-    "en": "twenty-one",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia osiem",
-    "en": "twenty-eight",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia pięć",
-    "en": "twenty-five",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia siedem",
-    "en": "twenty-seven",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia sześć",
-    "en": "twenty-six",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "dwadzieścia trzy",
-    "en": "twenty-three",
     "category": "Numbers & Connectors",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 2"
@@ -2676,20 +2654,6 @@ window.POLISH_HUB_VOCAB = [
     "pl": "dziewiętnaście",
     "en": "nineteen",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Fatalnie.",
-    "en": "Terrible / Awful.",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Gdzie pan mieszka?",
-    "en": "Where do you live, sir?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 2"
   },
@@ -2711,90 +2675,6 @@ window.POLISH_HUB_VOCAB = [
     "pl": "jedenaście",
     "en": "eleven",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "jest",
-    "en": "He is",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "jestem z Niemiec",
-    "en": "I'm from Germany",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Jestem z…",
-    "en": "I am from...",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "jesteś z Anglii",
-    "en": "You are from England",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "jesteście z Hiszpanii",
-    "en": "you are from Spain",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "jesteśmy z Francji",
-    "en": "we are from France",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Mieszkam w…",
-    "en": "I live in...",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "mieszkamy w Krakowie",
-    "en": "we live in Cracow",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "moja dziewczyna",
-    "en": "my girlfriend",
-    "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "mój chłopak",
-    "en": "my boyfriend",
-    "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "nazywacie się",
-    "en": "you are called",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "nic nowego",
-    "en": "nothing new",
-    "category": "Pronouns & Greetings",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 2"
   },
@@ -2834,44 +2714,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 2"
   },
   {
-    "pl": "Po staremu.",
-    "en": "Same as usual.",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "są z Polski",
-    "en": "they are from Poland",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
     "pl": "siedemnaście",
     "en": "seventeen",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "skąd jesteś?",
-    "en": "Where are you from?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "Skąd pan jest?",
-    "en": "Where are you from?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "skąd pani jest?",
-    "en": "Where are you from?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 2"
   },
@@ -2887,14 +2732,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "sing",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "śpiewasz",
-    "en": "you sing",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
+    "krokUnit": "Krok 1 • Unit 2",
+    "variants": [
+      {
+        "form": "śpiewasz",
+        "note": "you sing"
+      }
+    ]
   },
   {
     "pl": "świetnie",
@@ -2904,51 +2748,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 2"
   },
   {
-    "pl": "tak sobie",
-    "en": "so-so",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
     "pl": "trzynaście",
     "en": "thirteen",
     "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "w domu",
-    "en": "at home",
-    "category": "Directions & Transport",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "w szkole",
-    "en": "at school",
-    "category": "Directions & Transport",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "wszystko w porządku",
-    "en": "everything is fine",
-    "category": "Pronouns & Greetings",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "znają",
-    "en": "they know",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 2"
-  },
-  {
-    "pl": "źle",
-    "en": "badly",
-    "category": "Verbs & Adjectives",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 2"
   },
@@ -2988,13 +2790,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 3"
   },
   {
-    "pl": "Czy to jest tablica?",
-    "en": "Is this a blackboard?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
     "pl": "długopis",
     "en": "pen",
     "category": "Colors & Objects",
@@ -3019,13 +2814,6 @@ window.POLISH_HUB_VOCAB = [
     "pl": "gumka",
     "en": "eraser / rubber",
     "category": "Colors & Objects",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "jaki, jaka, jakie",
-    "en": "what kind of (m. / f. / n.)",
-    "category": "Numbers & Connectors",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 3"
   },
@@ -3121,37 +2909,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 3"
   },
   {
-    "pl": "ta",
-    "en": "this",
-    "category": "Numbers & Connectors",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "ta książka",
-    "en": "this book",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
     "pl": "tablica",
     "en": "blackboard",
     "category": "Colors & Objects",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "ten słownik",
-    "en": "this dictionary",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 3"
-  },
-  {
-    "pl": "to okno",
-    "en": "this window",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 3"
   },
@@ -3261,20 +3021,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "Jestem pewna, że ona jest ambitna.",
-    "en": "I am sure she is ambitious.",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "Jestem pewny, że…",
-    "en": "I am sure that... (masc.)",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
     "pl": "kończyć",
     "en": "end",
     "category": "Verbs & Adjectives",
@@ -3296,13 +3042,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "mieć rację",
-    "en": "be right",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
     "pl": "młody",
     "en": "young",
     "category": "Verbs & Adjectives",
@@ -3310,51 +3049,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "mówię po polsku",
-    "en": "I speak Polish",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "Myślę, że on jest sympatyczny.",
-    "en": "I think he is nice / likeable.",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "Myślę, że…",
-    "en": "I think that...",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "Nie wiem, czy…",
-    "en": "I don't know whether...",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
     "pl": "niemiecki",
     "en": "German",
     "category": "People & Family",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "ona uczy niemieckiego",
-    "en": "she teaches German",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "oni mówią po angielsku",
-    "en": "they speak English",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 4"
   },
@@ -3416,30 +3113,9 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "średniego wzrostu",
-    "en": "medium height",
-    "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
     "pl": "tańczyć",
     "en": "dance",
     "category": "Verbs & Adjectives",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "uczę się francuskiego",
-    "en": "I am learning French",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
-    "pl": "uczycie się francuskiego",
-    "en": "you learn French",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 4"
   },
@@ -3486,13 +3162,6 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 4"
   },
   {
-    "pl": "znam hiszpański",
-    "en": "I know Spanish",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
-  },
-  {
     "pl": "aktor",
     "en": "actor",
     "category": "Professions & Hobbies",
@@ -3504,33 +3173,18 @@ window.POLISH_HUB_VOCAB = [
     "en": "artist",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "artystka",
-    "en": "artist (woman)",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "artystka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "biznesmen",
     "en": "businessman",
     "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Co lubisz robić?",
-    "en": "What do you like to do?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Co pani lubi robić?",
-    "en": "What do you like doing?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
   },
@@ -3542,33 +3196,17 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 5"
   },
   {
-    "pl": "Czym się interesujesz?",
-    "en": "What are you interested in?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
     "pl": "dentysta",
     "en": "dentist",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "dentystka",
-    "en": "dentist (woman)",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "dziennikarka",
-    "en": "journalist (woman)",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5",
-    "rootFamily": "dzień-/dzien-"
+    "variants": [
+      {
+        "form": "dentystka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "dziennikarz",
@@ -3576,7 +3214,13 @@ window.POLISH_HUB_VOCAB = [
     "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5",
-    "rootFamily": "dzień-/dzien-"
+    "rootFamily": "dzień-/dzien-",
+    "variants": [
+      {
+        "form": "dziennikarka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "dziewięćdziesiąt",
@@ -3596,20 +3240,6 @@ window.POLISH_HUB_VOCAB = [
     "pl": "fotograf",
     "en": "photographer",
     "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Ile masz lat?",
-    "en": "How old are you?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Ile pan ma lat?",
-    "en": "How old are you?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
   },
@@ -3639,33 +3269,18 @@ window.POLISH_HUB_VOCAB = [
     "en": "waiter",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "kelnerka",
-    "en": "waitress",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "kelnerka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "kierowca",
     "en": "driver",
     "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Kim jesteś z zawodu?",
-    "en": "What's your profession?",
-    "category": "Phrases & Classroom",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
-    "pl": "Kim pani jest z zawodu?",
-    "en": "What's your profession?",
-    "category": "Phrases & Classroom",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
   },
@@ -3677,18 +3292,17 @@ window.POLISH_HUB_VOCAB = [
     "krokUnit": "Krok 1 • Unit 5"
   },
   {
-    "pl": "lekarka",
-    "en": "doctor (woman)",
-    "category": "Professions & Hobbies",
-    "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
-  },
-  {
     "pl": "lekarz",
     "en": "doctor",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "lekarka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "literatura",
@@ -3713,10 +3327,16 @@ window.POLISH_HUB_VOCAB = [
   },
   {
     "pl": "nauczyciel",
-    "en": "teacher (man)",
+    "en": "teacher",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "nauczycielka",
+        "note": "fem."
+      }
+    ]
   },
   {
     "pl": "osiemdziesiąt",

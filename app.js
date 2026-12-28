@@ -272,6 +272,7 @@
     vocabRoot: null,
     vocabUnit: null,
     vocabReviewOnly: false,
+    expandedVariants: {},
     readingTopic: "All",
     readingAnswers: {},
     readingShowEn: {},
@@ -918,7 +919,8 @@
         norm(v.category).includes(q) ||
         norm(v.root).includes(q) ||
         norm(v.rootFamily).includes(q) ||
-        norm(v.krokUnit).includes(q)
+        norm(v.krokUnit).includes(q) ||
+        (Array.isArray(v.variants) && v.variants.some((vr) => norm(vr.form).includes(q) || norm(vr.note).includes(q)))
       );
     });
   }
@@ -1009,9 +1011,20 @@
       if (v.root) rootParts.push(`<span class="en-sub">${esc(v.root)}</span>`);
       if (v.krokUnit) rootParts.push(`<button type="button" class="root-chip" data-unit-filter="${esc(v.krokUnit)}">${esc(v.krokUnit)}</button>`);
 
+      const hasVars = Array.isArray(v.variants) && v.variants.length > 0;
+      const isExp = Boolean(ui.expandedVariants[wk]);
+      const varToggle = hasVars
+        ? `<button type="button" class="variant-toggle ${isExp ? "open" : ""}" data-toggle-var="${esc(wk)}" title="Show word variations">+${v.variants.length} ${v.variants.length === 1 ? "form" : "forms"}</button>`
+        : "";
+      const varListHtml = hasVars && isExp
+        ? `<div class="variant-list">${v.variants.map((vr) =>
+            `<span class="variant-item"><strong>${esc(vr.form)}</strong>${vr.note ? ` <span class="en-sub">(${esc(vr.note)})</span>` : ""} <button type="button" class="audio-btn" data-speak-text="${esc(vr.form)}" title="Listen">🔊</button></span>`
+          ).join("")}</div>`
+        : "";
+
       return `
         <tr>
-          <td class="v-pl" data-pl-reveal>${esc(v.pl)}</td>
+          <td><span class="v-pl" data-pl-reveal>${esc(v.pl)}</span>${varToggle}${varListHtml}</td>
           <td class="v-en" data-en-reveal>${esc(v.en)}</td>
           <td>${esc(v.category)}</td>
           <td>${rootParts.join(" ") || "—"}</td>
@@ -1349,7 +1362,7 @@
           </div>
           <div class="flashcard-main">${esc(frontText)}</div>
           ${ui.cardFlipped
-            ? `<div class="flashcard-back">${esc(backText)}${card.root ? `<div class="en-sub" style="margin-top:0.25rem;">root: ${esc(card.root)}</div>` : ""}</div>`
+            ? `<div class="flashcard-back">${esc(backText)}${card.root ? `<div class="en-sub" style="margin-top:0.25rem;">root: ${esc(card.root)}</div>` : ""}${Array.isArray(card.variants) && card.variants.length ? `<div class="card-variants">${card.variants.map((vr) => `<span class="variant-item"><strong>${esc(vr.form)}</strong>${vr.note ? ` <span class="en-sub">(${esc(vr.note)})</span>` : ""}</span>`).join("")}</div>` : ""}</div>`
             : `<div class="flashcard-hint">Click card (or press Space) to flip</div>`}
         </div>
         ${ui.cardFlipped
@@ -1792,6 +1805,15 @@
       renderHeader();
       renderLessons();
       if (ui.tab === "quiz" && ui.practiceMode === "blank" && ui.quizAnswered) renderQuizStage(ui.quizFeedback);
+      return;
+    }
+
+    // Toggle vocab variants drawer
+    const varBtn = t.closest("[data-toggle-var]");
+    if (varBtn) {
+      const k = varBtn.dataset.toggleVar;
+      ui.expandedVariants[k] = !ui.expandedVariants[k];
+      renderVocab();
       return;
     }
 
