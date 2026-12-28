@@ -2215,5 +2215,1598 @@ window.POLISH_HUB_VOCAB = [
     "en": "oversight / control",
     "category": "Economics, Politics & Law",
     "source": "inferred"
+  },
+  {
+    "pl": "adres",
+    "en": "address",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "bardzo mi miło",
+    "en": "very nice to meet you",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Co to znaczy?",
+    "en": "What does it mean?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "cukier",
+    "en": "sugar",
+    "category": "Food & Traditions",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Czy tu można palić?",
+    "en": "Is smoking allowed here?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "do jutra",
+    "en": "See you tomorrow!",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "do zobaczenia",
+    "en": "see you later",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "dobranoc",
+    "en": "good night",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "dobry wieczór",
+    "en": "Good evening!",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "dzień dobry",
+    "en": "Good morning!",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Gdzie jest toaleta?",
+    "en": "Where is the toilet?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Gdzie jest...?",
+    "en": "Where is...?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "imię",
+    "en": "first name",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Jak masz na imię?",
+    "en": "What is your name?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Jak się pan nazywa?",
+    "en": "What is your name, sir?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "jestem",
+    "en": "I am",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "liczebniki",
+    "en": "numerals / numbers",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "mam na imię",
+    "en": "My name is...",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "mam pytanie",
+    "en": "I have a question.",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "miło mi",
+    "en": "Nice to meet you.",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "mnie również",
+    "en": "me too",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "na lewo",
+    "en": "to the left",
+    "category": "Directions & Transport",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "na prawo",
+    "en": "to the right",
+    "category": "Directions & Transport",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "na razie",
+    "en": "for now",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "narodowość",
+    "en": "nationality",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nauczycielka",
+    "en": "teacher (woman)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nazwisko",
+    "en": "surname",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nazywać się",
+    "en": "to be called",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nazywam się",
+    "en": "my name is",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nie",
+    "en": "no",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Nie ma problemu!",
+    "en": "no problem",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nie pamiętam",
+    "en": "I don't remember.",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nie rozumiem",
+    "en": "I don't understand",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "nie wiem",
+    "en": "I don't know.",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "numer telefonu",
+    "en": "telephone number",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "otworzyć",
+    "en": "open",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "pa",
+    "en": "Bye!",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "proszę napisać",
+    "en": "write, please",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "proszę powtórzyć",
+    "en": "Repeat, please",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "proszę przeczytać",
+    "en": "read, please",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "proszę przeliterować",
+    "en": "spell it, please",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "przepraszam",
+    "en": "excuse me",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "Przepraszam, gdzie jest toaleta?",
+    "en": "Excuse me, where is the toilet?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "sekretarka",
+    "en": "secretary",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "studentka",
+    "en": "student (she)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1",
+    "rootFamily": "studi-"
+  },
+  {
+    "pl": "tak",
+    "en": "yes",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "tu",
+    "en": "here",
+    "category": "Directions & Transport",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "zamknąć",
+    "en": "close",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 1"
+  },
+  {
+    "pl": "A u ciebie?",
+    "en": "And how are you?",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Bardzo dobrze!",
+    "en": "Very well!",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "co słychać?",
+    "en": "How are you?",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Co u ciebie?",
+    "en": "What's new with you?",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "czternaście",
+    "en": "fourteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "czytam",
+    "en": "I read",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dobrze",
+    "en": "well",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia cztery",
+    "en": "twenty-four",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia dwa",
+    "en": "twenty-two",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia dziewięć",
+    "en": "twenty-nine",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia jeden",
+    "en": "twenty-one",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia osiem",
+    "en": "twenty-eight",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia pięć",
+    "en": "twenty-five",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia siedem",
+    "en": "twenty-seven",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia sześć",
+    "en": "twenty-six",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwadzieścia trzy",
+    "en": "twenty-three",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dwanaście",
+    "en": "twelve",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "dziewiętnaście",
+    "en": "nineteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Fatalnie.",
+    "en": "Terrible / Awful.",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Gdzie pan mieszka?",
+    "en": "Where do you live, sir?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "gra",
+    "en": "game",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "grać",
+    "en": "play",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jedenaście",
+    "en": "eleven",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jest",
+    "en": "He is",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jestem z Niemiec",
+    "en": "I'm from Germany",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Jestem z…",
+    "en": "I am from...",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jesteś z Anglii",
+    "en": "You are from England",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jesteście z Hiszpanii",
+    "en": "you are from Spain",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "jesteśmy z Francji",
+    "en": "we are from France",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Mieszkam w…",
+    "en": "I live in...",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "mieszkamy w Krakowie",
+    "en": "we live in Cracow",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "moja dziewczyna",
+    "en": "my girlfriend",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "mój chłopak",
+    "en": "my boyfriend",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "nazywacie się",
+    "en": "you are called",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "nic nowego",
+    "en": "nothing new",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "oglądać",
+    "en": "watch",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "osiemnaście",
+    "en": "eighteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "pan",
+    "en": "sir / Mr.",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "pani",
+    "en": "ma'am / Mrs. / Ms. / woman",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "piętnaście",
+    "en": "fifteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Po staremu.",
+    "en": "Same as usual.",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "są z Polski",
+    "en": "they are from Poland",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "siedemnaście",
+    "en": "seventeen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "skąd jesteś?",
+    "en": "Where are you from?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "Skąd pan jest?",
+    "en": "Where are you from?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "skąd pani jest?",
+    "en": "Where are you from?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "szesnaście",
+    "en": "sixteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "śpiewać",
+    "en": "sing",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "śpiewasz",
+    "en": "you sing",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "świetnie",
+    "en": "great",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "tak sobie",
+    "en": "so-so",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "trzynaście",
+    "en": "thirteen",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "w domu",
+    "en": "at home",
+    "category": "Directions & Transport",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "w szkole",
+    "en": "at school",
+    "category": "Directions & Transport",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "wszystko w porządku",
+    "en": "everything is fine",
+    "category": "Pronouns & Greetings",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "znają",
+    "en": "they know",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "źle",
+    "en": "badly",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "żeby",
+    "en": "in order to / so that",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 2"
+  },
+  {
+    "pl": "biały",
+    "en": "white",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "brązowy",
+    "en": "brown",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "czarny",
+    "en": "black",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "czerwony",
+    "en": "red",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "Czy to jest tablica?",
+    "en": "Is this a blackboard?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "długopis",
+    "en": "pen",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "fioletowy",
+    "en": "purple",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "fotografia",
+    "en": "photo",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "gumka",
+    "en": "eraser / rubber",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "jaki, jaka, jakie",
+    "en": "what kind of (m. / f. / n.)",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "koleżanka",
+    "en": "friend / colleague (woman)",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "komórka",
+    "en": "mobile phone",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "krzesło",
+    "en": "chair",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "kubek",
+    "en": "mug",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "mapa",
+    "en": "map",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "ołówek",
+    "en": "pencil",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "paszport",
+    "en": "passport",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "płyta",
+    "en": "CD / disc / record",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "pomarańczowy",
+    "en": "orange",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "różowy",
+    "en": "pink",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "segregator",
+    "en": "binder",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "słownik",
+    "en": "dictionary",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "szary",
+    "en": "grey",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "ta",
+    "en": "this",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "ta książka",
+    "en": "this book",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "tablica",
+    "en": "blackboard",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "ten słownik",
+    "en": "this dictionary",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "to okno",
+    "en": "this window",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "torba",
+    "en": "bag",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "zeszyt",
+    "en": "notebook",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "żółty",
+    "en": "yellow",
+    "category": "Colors & Objects",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 3"
+  },
+  {
+    "pl": "ambitny",
+    "en": "ambitious",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "angielski",
+    "en": "English",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "brudny",
+    "en": "dirty",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "brzydki",
+    "en": "ugly",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "chory",
+    "en": "ill",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "cieszyć się",
+    "en": "enjoy",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "dzwonić",
+    "en": "call",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "energiczny",
+    "en": "energetic",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "francuski",
+    "en": "French",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "gruby",
+    "en": "fat",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "hiszpański",
+    "en": "Spanish",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "inteligentny",
+    "en": "intelligent",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "Jestem pewna, że ona jest ambitna.",
+    "en": "I am sure she is ambitious.",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "Jestem pewny, że…",
+    "en": "I am sure that... (masc.)",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "kończyć",
+    "en": "end",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "kreatywny",
+    "en": "creative",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "leniwy",
+    "en": "lazy",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "mieć rację",
+    "en": "be right",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "młody",
+    "en": "young",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "mówię po polsku",
+    "en": "I speak Polish",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "Myślę, że on jest sympatyczny.",
+    "en": "I think he is nice / likeable.",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "Myślę, że…",
+    "en": "I think that...",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "Nie wiem, czy…",
+    "en": "I don't know whether...",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "niemiecki",
+    "en": "German",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "ona uczy niemieckiego",
+    "en": "she teaches German",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "oni mówią po angielsku",
+    "en": "they speak English",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "palić",
+    "en": "smoke",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "polski",
+    "en": "Polish",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "pracowity",
+    "en": "hard-working",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4",
+    "rootFamily": "prac-"
+  },
+  {
+    "pl": "przystojny",
+    "en": "handsome",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "smutny",
+    "en": "sad",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "spontaniczny",
+    "en": "spontaneous",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "sympatyczny",
+    "en": "likeable",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "szczupły",
+    "en": "slim",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "średniego wzrostu",
+    "en": "medium height",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "tańczyć",
+    "en": "dance",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "uczę się francuskiego",
+    "en": "I am learning French",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "uczycie się francuskiego",
+    "en": "you learn French",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "uczyć",
+    "en": "teach",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "utalentowany",
+    "en": "talented",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "wesoły",
+    "en": "cheerful",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "włoski",
+    "en": "Italian",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "wysportowany",
+    "en": "athletic",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "zdrowy",
+    "en": "healthy",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "znam hiszpański",
+    "en": "I know Spanish",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 4"
+  },
+  {
+    "pl": "aktor",
+    "en": "actor",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "artysta",
+    "en": "artist",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "artystka",
+    "en": "artist (woman)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "biznesmen",
+    "en": "businessman",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Co lubisz robić?",
+    "en": "What do you like to do?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Co pani lubi robić?",
+    "en": "What do you like doing?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "czterdzieści",
+    "en": "forty",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Czym się interesujesz?",
+    "en": "What are you interested in?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "dentysta",
+    "en": "dentist",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "dentystka",
+    "en": "dentist (woman)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "dziennikarka",
+    "en": "journalist (woman)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5",
+    "rootFamily": "dzień-/dzien-"
+  },
+  {
+    "pl": "dziennikarz",
+    "en": "journalist",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5",
+    "rootFamily": "dzień-/dzien-"
+  },
+  {
+    "pl": "dziewięćdziesiąt",
+    "en": "ninety",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "emeryt",
+    "en": "pensioner",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "fotograf",
+    "en": "photographer",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Ile masz lat?",
+    "en": "How old are you?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Ile pan ma lat?",
+    "en": "How old are you?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "informatyk",
+    "en": "IT specialist",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "interesować się",
+    "en": "be interested in",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "inżynier",
+    "en": "engineer",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "kelner",
+    "en": "waiter",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "kelnerka",
+    "en": "waitress",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "kierowca",
+    "en": "driver",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Kim jesteś z zawodu?",
+    "en": "What's your profession?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "Kim pani jest z zawodu?",
+    "en": "What's your profession?",
+    "category": "Phrases & Classroom",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "kucharz",
+    "en": "cook / chef",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "lekarka",
+    "en": "doctor (woman)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "lekarz",
+    "en": "doctor",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "literatura",
+    "en": "literature",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "malarstwo",
+    "en": "painting",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "muzyk",
+    "en": "musician",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "nauczyciel",
+    "en": "teacher (man)",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "osiemdziesiąt",
+    "en": "eighty",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "pięćdziesiąt",
+    "en": "fifty",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "piłka nożna",
+    "en": "football",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "policjant",
+    "en": "policeman",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "prawie",
+    "en": "almost",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "rolnik",
+    "en": "farmer",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "siedemdziesiąt",
+    "en": "seventy",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "sport",
+    "en": "sport",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "sześćdziesiąt",
+    "en": "sixty",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "tancerz",
+    "en": "dancer",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "trzydzieści",
+    "en": "thirty",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "urzędnik",
+    "en": "clerk",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "zawód",
+    "en": "profession",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 5"
   }
 ];
