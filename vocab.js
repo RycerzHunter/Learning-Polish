@@ -792,7 +792,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "myśleć",
     "en": "to think",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "pomyśleć",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "czuć",
@@ -805,7 +811,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "rozumieć",
     "en": "to understand",
     "category": "Verbs & Adjectives",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "zrozumieć",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "mówić",
@@ -1614,7 +1626,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to meet / get to know",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
-    "rootFamily": "znaj-/zna-"
+    "rootFamily": "znaj-/zna-",
+    "variants": [
+      {
+        "form": "poznawać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "powiedzieć",
@@ -1639,7 +1657,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "zmienić",
     "en": "to change",
     "category": "Verbs & Adjectives",
-    "source": "lingvist"
+    "source": "lingvist",
+    "variants": [
+      {
+        "form": "zmieniać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "studiować",
@@ -1653,7 +1677,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "to ask (perf.)",
     "category": "Verbs & Adjectives",
     "source": "lingvist",
-    "rootFamily": "pyt-"
+    "rootFamily": "pyt-",
+    "variants": [
+      {
+        "form": "pytać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "pracować",
@@ -1867,26 +1897,50 @@ window.POLISH_HUB_VOCAB = [
     "pl": "znaleźć",
     "en": "to find",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "znajdować",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "jeść",
     "en": "to eat",
     "category": "Verbs & Adjectives",
     "source": "inferred",
-    "rootFamily": "jedz-/jeść-"
+    "rootFamily": "jedz-/jeść-",
+    "variants": [
+      {
+        "form": "zjeść",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "pić",
     "en": "to drink",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wypić",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "gotować",
     "en": "to cook",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "ugotować",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "spać",
@@ -1964,6 +2018,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "czytam",
         "note": "I read"
+      },
+      {
+        "form": "przeczytać",
+        "note": "perf."
       }
     ]
   },
@@ -1971,13 +2029,25 @@ window.POLISH_HUB_VOCAB = [
     "pl": "pisać",
     "en": "to write",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "napisać",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "uczyć się",
     "en": "to learn",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "nauczyć się",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "żyć",
@@ -1990,7 +2060,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "spotkać się",
     "en": "to meet up",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "spotykać się",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "czekać",
@@ -2002,19 +2078,37 @@ window.POLISH_HUB_VOCAB = [
     "pl": "wyjść",
     "en": "to go out / leave",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wychodzić",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "wrócić",
     "en": "to return",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wracać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "zgadzać się",
     "en": "to agree",
     "category": "Verbs & Adjectives",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zgodzić się",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "sądzić",
@@ -2592,7 +2686,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "open",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
+    "krokUnit": "Krok 1 • Unit 1",
+    "variants": [
+      {
+        "form": "otwierać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "pa",
@@ -2634,7 +2734,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "close",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 1"
+    "krokUnit": "Krok 1 • Unit 1",
+    "variants": [
+      {
+        "form": "zamykać",
+        "note": "impf."
+      }
+    ]
   },
   {
     "pl": "czternaście",
@@ -3025,7 +3131,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "end",
     "category": "Verbs & Adjectives",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 4"
+    "krokUnit": "Krok 1 • Unit 4",
+    "variants": [
+      {
+        "form": "skończyć",
+        "note": "perf."
+      }
+    ]
   },
   {
     "pl": "kreatywny",
@@ -3428,5 +3540,1422 @@ window.POLISH_HUB_VOCAB = [
     "category": "Professions & Hobbies",
     "source": "krok1",
     "krokUnit": "Krok 1 • Unit 5"
+  },
+  {
+    "pl": "pamiętać",
+    "en": "to remember",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zapamiętać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "zapominać",
+    "en": "to forget",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zapomnieć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "zaczynać",
+    "en": "to start / begin",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zacząć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "zostawać",
+    "en": "to stay / remain",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zostać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "dostawać",
+    "en": "to get / receive",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "dostać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "spędzać",
+    "en": "to spend (time)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "spędzić",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "odpoczywać",
+    "en": "to rest / relax",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "odpocząć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "powtarzać",
+    "en": "to repeat",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "powtórzyć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "rozmawiać",
+    "en": "to talk / converse",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "rootFamily": "mów-/mow-",
+    "variants": [
+      {
+        "form": "porozmawiać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "próbować",
+    "en": "to try",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "spróbować",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "przygotowywać",
+    "en": "to prepare",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "przygotować",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "sprzątać",
+    "en": "to clean / tidy",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "posprzątać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "przyjeżdżać",
+    "en": "to arrive (by vehicle)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "przyjechać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "siadać",
+    "en": "to sit down",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "usiąść",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "woleć",
+    "en": "to prefer",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "tęsknić",
+    "en": "to miss (someone)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "planować",
+    "en": "to plan",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "wydawać",
+    "en": "to spend (money) / seem",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wydać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "rosnąć",
+    "en": "to grow / rise",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "chronić",
+    "en": "to protect",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "wymagać",
+    "en": "to require",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "zależeć",
+    "en": "to depend / care",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "wyglądać",
+    "en": "to look / appear",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "brzmieć",
+    "en": "to sound",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "smakować",
+    "en": "to taste (good)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "pokazywać",
+    "en": "to show",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "pokazać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wyjaśniać",
+    "en": "to explain",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wyjaśnić",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "prawo",
+    "en": "law / right",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "rząd",
+    "en": "government",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "gospodarka",
+    "en": "economy",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "podatek",
+    "en": "tax",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "władza",
+    "en": "power / authority",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "obywatel",
+    "en": "citizen",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "wartość",
+    "en": "value",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "wolność",
+    "en": "freedom",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "rynek",
+    "en": "market / main square",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "kwestia",
+    "en": "issue / matter",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "powód",
+    "en": "reason",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "pomysł",
+    "en": "idea",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "plan",
+    "en": "plan",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "cel",
+    "en": "goal / aim",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "pomoc",
+    "en": "help",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "spotkanie",
+    "en": "meeting / gathering",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "nadzieja",
+    "en": "hope",
+    "category": "Feelings & Life",
+    "source": "inferred"
+  },
+  {
+    "pl": "rodzeństwo",
+    "en": "siblings",
+    "category": "People & Family",
+    "source": "inferred",
+    "rootFamily": "rodz-"
+  },
+  {
+    "pl": "gość",
+    "en": "guest",
+    "category": "People & Family",
+    "source": "inferred"
+  },
+  {
+    "pl": "spacer",
+    "en": "walk / stroll",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "zakupy",
+    "en": "shopping / groceries",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "promocja",
+    "en": "sale / promotion",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "rozmiar",
+    "en": "size",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "powietrze",
+    "en": "air",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "ulubiony",
+    "en": "favorite",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "samotny",
+    "en": "lonely",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "bezpieczny",
+    "en": "safe",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "bezpiecznie",
+        "note": "safely (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "niebezpieczny",
+    "en": "dangerous",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "różny",
+    "en": "different / various",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "rootFamily": "różn-"
+  },
+  {
+    "pl": "wspólny",
+    "en": "shared / common",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "poważny",
+    "en": "serious",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "jasny",
+    "en": "bright / clear",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "jasno",
+        "note": "clearly (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "sprzedawać",
+    "en": "to sell",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "sprzedać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wybierać",
+    "en": "to choose / select",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wybrać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "zamawiać",
+    "en": "to order",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zamówić",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wysyłać",
+    "en": "to send",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wysłać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "spóźniać się",
+    "en": "to be late",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "rootFamily": "późn-",
+    "variants": [
+      {
+        "form": "spóźnić się",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wchodzić",
+    "en": "to enter / go in",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wejść",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wyjeżdżać",
+    "en": "to leave / depart (by vehicle)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wyjechać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "siedzieć",
+    "en": "to sit",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "stać",
+    "en": "to stand",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "leżeć",
+    "en": "to lie (down)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "nosić",
+    "en": "to wear / carry",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "pożyczać",
+    "en": "to borrow / lend",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "pożyczyć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "działać",
+    "en": "to work / function",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "używać",
+    "en": "to use",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "użyć",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "sprawdzać",
+    "en": "to check",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "sprawdzić",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "tracić",
+    "en": "to lose",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "stracić",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "wygrywać",
+    "en": "to win",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wygrać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "przegrywać",
+    "en": "to lose (a game)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "przegrać",
+        "note": "perf."
+      }
+    ]
+  },
+  {
+    "pl": "chodzić",
+    "en": "to walk / go regularly",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "jeździć",
+    "en": "to drive / ride regularly",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "latać",
+    "en": "to fly",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "lecieć",
+        "note": "one-way"
+      }
+    ]
+  },
+  {
+    "pl": "pływać",
+    "en": "to swim",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "płakać",
+    "en": "to cry",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "śmiać się",
+    "en": "to laugh",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "zamknięty",
+    "en": "closed",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "głośny",
+    "en": "loud",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "głośno",
+        "note": "loudly (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "cichy",
+    "en": "quiet",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "cicho",
+        "note": "quietly (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "lekki",
+    "en": "light (weight)",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "lekko",
+        "note": "lightly (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "ciężki",
+    "en": "heavy / hard",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "ciężko",
+        "note": "hard (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "słaby",
+    "en": "weak",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "słabo",
+        "note": "weakly / poorly (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "pełny",
+    "en": "full",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "pusty",
+    "en": "empty",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "wygodny",
+    "en": "comfortable",
+    "category": "Verbs & Adjectives",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "wygodnie",
+        "note": "comfortably (adv.)"
+      }
+    ]
+  },
+  {
+    "pl": "podobny",
+    "en": "similar",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "głodny",
+    "en": "hungry",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "spragniony",
+    "en": "thirsty",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "bogaty",
+    "en": "rich",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "biedny",
+    "en": "poor",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "mądry",
+    "en": "wise / smart",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "głupi",
+    "en": "stupid / silly",
+    "category": "Verbs & Adjectives",
+    "source": "inferred"
+  },
+  {
+    "pl": "drugi",
+    "en": "second / other",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "trzeci",
+    "en": "third",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "ostatni",
+    "en": "last",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "każdy",
+    "en": "every / each",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "wszyscy",
+    "en": "everyone",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "nikt",
+    "en": "nobody",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "ktoś",
+    "en": "someone",
+    "category": "Pronouns & Greetings",
+    "source": "inferred"
+  },
+  {
+    "pl": "jeśli",
+    "en": "if",
+    "category": "Numbers & Connectors",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "jeżeli",
+        "note": "if (formal)"
+      }
+    ]
+  },
+  {
+    "pl": "chociaż",
+    "en": "although / even though",
+    "category": "Numbers & Connectors",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "choć",
+        "note": "short form"
+      }
+    ]
+  },
+  {
+    "pl": "dlatego",
+    "en": "therefore / that's why",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "jednak",
+    "en": "however",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "również",
+    "en": "also / as well",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "chyba",
+    "en": "probably / I suppose",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "właśnie",
+    "en": "precisely / just now",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "naprawdę",
+    "en": "really / truly",
+    "category": "Numbers & Connectors",
+    "source": "inferred",
+    "rootFamily": "prawd-"
+  },
+  {
+    "pl": "zbyt",
+    "en": "too (excessively)",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "dość",
+    "en": "quite / enough",
+    "category": "Numbers & Connectors",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "dosyć",
+        "note": "variant"
+      }
+    ]
+  },
+  {
+    "pl": "przed",
+    "en": "before / in front of",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "pod",
+    "en": "under",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "nad",
+    "en": "above / over",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "przez",
+    "en": "through / because of",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "od",
+    "en": "from / since",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "u",
+    "en": "at (someone's place)",
+    "category": "Numbers & Connectors",
+    "source": "inferred"
+  },
+  {
+    "pl": "obok",
+    "en": "next to",
+    "category": "Directions & Transport",
+    "source": "inferred"
+  },
+  {
+    "pl": "między",
+    "en": "between",
+    "category": "Directions & Transport",
+    "source": "inferred"
+  },
+  {
+    "pl": "zwykle",
+    "en": "usually",
+    "category": "Time, Days & Months",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "zazwyczaj",
+        "note": "usually"
+      }
+    ]
+  },
+  {
+    "pl": "rzadko",
+    "en": "rarely",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "codziennie",
+    "en": "every day",
+    "category": "Time, Days & Months",
+    "source": "inferred",
+    "rootFamily": "dzień-/dzien-"
+  },
+  {
+    "pl": "niedawno",
+    "en": "recently",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "ostatnio",
+    "en": "lately",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "wkrótce",
+    "en": "soon",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "natychmiast",
+    "en": "immediately",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "raz",
+    "en": "once / one time",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "znowu",
+    "en": "again",
+    "category": "Time, Days & Months",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "znów",
+        "note": "short form"
+      }
+    ]
+  },
+  {
+    "pl": "wiosna",
+    "en": "spring",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "lato",
+    "en": "summer",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "jesień",
+    "en": "autumn / fall",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "zima",
+    "en": "winter",
+    "category": "Time, Days & Months",
+    "source": "inferred"
+  },
+  {
+    "pl": "słońce",
+    "en": "sun",
+    "category": "Home, Places & Time",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "słoneczny",
+        "note": "sunny (adj.)"
+      }
+    ]
+  },
+  {
+    "pl": "deszcz",
+    "en": "rain",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "śnieg",
+    "en": "snow",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "wiatr",
+    "en": "wind",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "chmura",
+    "en": "cloud",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "bilet",
+    "en": "ticket",
+    "category": "Directions & Transport",
+    "source": "inferred"
+  },
+  {
+    "pl": "lotnisko",
+    "en": "airport",
+    "category": "Directions & Transport",
+    "source": "inferred"
+  },
+  {
+    "pl": "dworzec",
+    "en": "train/bus terminal",
+    "category": "Directions & Transport",
+    "source": "inferred"
+  },
+  {
+    "pl": "hotel",
+    "en": "hotel",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "szpital",
+    "en": "hospital",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "apteka",
+    "en": "pharmacy",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "poczta",
+    "en": "post office",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "urząd",
+    "en": "government office",
+    "category": "Economics, Politics & Law",
+    "source": "inferred"
+  },
+  {
+    "pl": "uczelnia",
+    "en": "university / college",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "biblioteka",
+    "en": "library",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "sąsiad",
+    "en": "neighbor",
+    "category": "People & Family",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "sąsiadka",
+        "note": "fem."
+      }
+    ]
+  },
+  {
+    "pl": "dziadek",
+    "en": "grandfather",
+    "category": "People & Family",
+    "source": "inferred"
+  },
+  {
+    "pl": "babcia",
+    "en": "grandmother",
+    "category": "People & Family",
+    "source": "inferred"
+  },
+  {
+    "pl": "zaufanie",
+    "en": "trust",
+    "category": "Feelings & Life",
+    "source": "inferred"
+  },
+  {
+    "pl": "szacunek",
+    "en": "respect",
+    "category": "Feelings & Life",
+    "source": "inferred"
+  },
+  {
+    "pl": "szansa",
+    "en": "chance",
+    "category": "Feelings & Life",
+    "source": "inferred"
+  },
+  {
+    "pl": "przykład",
+    "en": "example",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "różnica",
+    "en": "difference",
+    "category": "Communication & Ideas",
+    "source": "inferred",
+    "rootFamily": "różn-"
+  },
+  {
+    "pl": "wiadomość",
+    "en": "message / news",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "list",
+    "en": "letter (mail)",
+    "category": "Communication & Ideas",
+    "source": "inferred"
+  },
+  {
+    "pl": "klucz",
+    "en": "key",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "drzwi",
+    "en": "door",
+    "category": "Home, Places & Time",
+    "source": "inferred"
+  },
+  {
+    "pl": "komputer",
+    "en": "computer",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "internet",
+    "en": "internet",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "zdjęcie",
+    "en": "photo / picture",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "ubranie",
+    "en": "clothes",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "buty",
+    "en": "shoes",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "kurtka",
+    "en": "jacket",
+    "category": "Colors & Objects",
+    "source": "inferred"
+  },
+  {
+    "pl": "mleko",
+    "en": "milk",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "ser",
+    "en": "cheese",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "masło",
+    "en": "butter",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "jajko",
+    "en": "egg",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "mięso",
+    "en": "meat",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "ryba",
+    "en": "fish",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "owoc",
+    "en": "fruit",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "warzywo",
+    "en": "vegetable",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "zupa",
+    "en": "soup",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "ciasto",
+    "en": "cake / dough",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "sól",
+    "en": "salt",
+    "category": "Food & Traditions",
+    "source": "inferred"
+  },
+  {
+    "pl": "głowa",
+    "en": "head",
+    "category": "Body & Appearance",
+    "source": "inferred"
+  },
+  {
+    "pl": "ręka",
+    "en": "hand / arm",
+    "category": "Body & Appearance",
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "ręce",
+        "note": "hands (pl.)"
+      }
+    ]
+  },
+  {
+    "pl": "noga",
+    "en": "leg / foot",
+    "category": "Body & Appearance",
+    "source": "inferred"
+  },
+  {
+    "pl": "plecy",
+    "en": "back",
+    "category": "Body & Appearance",
+    "source": "inferred"
+  },
+  {
+    "pl": "zdrowie",
+    "en": "health",
+    "category": "Body & Appearance",
+    "source": "inferred"
+  },
+  {
+    "pl": "ból",
+    "en": "pain / ache",
+    "category": "Body & Appearance",
+    "source": "inferred"
+  },
+  {
+    "pl": "lek",
+    "en": "medicine",
+    "category": "Body & Appearance",
+    "source": "inferred"
   }
 ];
