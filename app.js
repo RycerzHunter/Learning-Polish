@@ -62,7 +62,7 @@
   const TAB_SUBTABS = {
     study: ["lessons", "reading", "vocab"],
     practice: ["blank", "cards", "wordbuilder", "dictation", "scramble", "cases"],
-    together: ["daily5", "mistake", "journal"],
+    together: ["fromher", "daily5", "mistake", "journal"],
     progress: ["test", "profile"],
     builder: []
   };
@@ -84,6 +84,12 @@
       addedLessons: [],
       addedWords: [],
       addedSentences: [],
+      addedFromHerLessons: [],
+      addedFromHerWords: [],
+      addedFromHerSentences: [],
+      savedChallenges: [],
+      savedMistakes: [],
+      deletedFromHerIds: {},
       completedLessons: {},
       flaggedSentences: {},
       flaggedWords: {},
@@ -93,7 +99,7 @@
       quizStats: { right: 0, total: 0, streak: 0 },
       journalEntries: [],
       dailyLog: { date: localDateStr(), count: 0, lastCompletedDate: "", streak: 0 },
-      dirtyFlags: { lessons: false, vocab: false, profile: false },
+      dirtyFlags: { lessons: false, vocab: false, profile: false, fromher: false },
       audioPrefs: { speed: "1", voiceURI: "" },
       dark: false
     };
@@ -155,6 +161,12 @@
     raw.addedLessons = Array.isArray(raw.addedLessons) ? raw.addedLessons : [];
     raw.addedWords = Array.isArray(raw.addedWords) ? raw.addedWords : [];
     raw.addedSentences = Array.isArray(raw.addedSentences) ? raw.addedSentences : [];
+    raw.addedFromHerLessons = Array.isArray(raw.addedFromHerLessons) ? raw.addedFromHerLessons : [];
+    raw.addedFromHerWords = Array.isArray(raw.addedFromHerWords) ? raw.addedFromHerWords : [];
+    raw.addedFromHerSentences = Array.isArray(raw.addedFromHerSentences) ? raw.addedFromHerSentences : [];
+    raw.savedChallenges = Array.isArray(raw.savedChallenges) ? raw.savedChallenges : [];
+    raw.savedMistakes = Array.isArray(raw.savedMistakes) ? raw.savedMistakes : [];
+    raw.deletedFromHerIds = raw.deletedFromHerIds && typeof raw.deletedFromHerIds === "object" ? raw.deletedFromHerIds : {};
     raw.completedLessons = raw.completedLessons && typeof raw.completedLessons === "object" ? raw.completedLessons : {};
     raw.flaggedSentences = raw.flaggedSentences && typeof raw.flaggedSentences === "object" ? raw.flaggedSentences : {};
     raw.flaggedWords = raw.flaggedWords && typeof raw.flaggedWords === "object" ? raw.flaggedWords : {};
@@ -218,8 +230,14 @@
 
     const lessons = clone(window.POLISH_HUB_LESSONS);
     const seenLessonIds = new Set(lessons.map((l) => l.id));
+    const legacyGfLessons = [];
     store.addedLessons.forEach((nl) => {
-      if (nl && nl.id && !seenLessonIds.has(nl.id)) {
+      if (!nl || !nl.id) return;
+      if (nl.source === "gf") {
+        legacyGfLessons.push(nl);
+        return;
+      }
+      if (!seenLessonIds.has(nl.id)) {
         lessons.push(clone(nl));
         seenLessonIds.add(nl.id);
       }
@@ -227,6 +245,7 @@
 
     store.addedSentences.forEach((s) => {
       if (!s || !s.lessonId || !s.pl || !s.en) return;
+      if (s.source === "gf") return;
       const target = lessons.find((l) => l.id === s.lessonId);
       if (!target) return;
       const dup = target.sentences.some((ex) => norm(ex.pl) === norm(s.pl) && norm(ex.en) === norm(s.en));
@@ -244,13 +263,75 @@
 
     const vocab = clone(window.POLISH_HUB_VOCAB);
     const seenWordKeys = new Set(vocab.map((w) => wordKey(w)));
+    const legacyGfWords = [];
     store.addedWords.forEach((w) => {
       if (!w || !w.pl || !w.en) return;
+      if (w.source === "gf") {
+        legacyGfWords.push(w);
+        return;
+      }
       const k = wordKey(w);
       if (!seenWordKeys.has(k)) {
         vocab.push(clone(w));
         seenWordKeys.add(k);
       }
+    });
+
+    // Separate From Her space (loaded from fromher.js + local additions)
+    const fhBase = clone(window.POLISH_HUB_FROM_HER || { lessons: [], words: [], challenges: [], mistakes: [] });
+    const fhLessons = Array.isArray(fhBase.lessons) ? fhBase.lessons : [];
+    const seenFhLessonIds = new Set(fhLessons.map((l) => l.id));
+    const seenFhTitles = new Set(fhLessons.map((l) => norm(l.title)));
+    [...store.addedFromHerLessons, ...legacyGfLessons].forEach((nl) => {
+      if (!nl || !nl.id) return;
+      if (!seenFhLessonIds.has(nl.id) && !seenFhTitles.has(norm(nl.title))) {
+        fhLessons.push(clone({ ...nl, source: "gf" }));
+        seenFhLessonIds.add(nl.id);
+        seenFhTitles.add(norm(nl.title));
+      }
+    });
+    store.addedFromHerSentences.forEach((s) => {
+      if (!s || !s.lessonId || !s.pl || !s.en) return;
+      const target = fhLessons.find((l) => l.id === s.lessonId);
+      if (!target) return;
+      const dup = target.sentences.some((ex) => norm(ex.pl) === norm(s.pl) && norm(ex.en) === norm(s.en));
+      if (!dup) {
+        target.sentences.push({
+          pl: s.pl,
+          en: s.en,
+          patterns: s.patterns || undefined,
+          note: s.note || undefined
+        });
+      }
+    });
+    fhLessons.forEach((l, i) => { l.number = i + 1; });
+
+    const fhWords = Array.isArray(fhBase.words) ? fhBase.words : [];
+    const seenFhWords = new Set(fhWords.map((w) => wordKey(w)));
+    [...store.addedFromHerWords, ...legacyGfWords].forEach((w) => {
+      if (!w || !w.pl || !w.en) return;
+      const k = wordKey(w);
+      if (!seenFhWords.has(k)) {
+        fhWords.push(clone({ ...w, source: "gf" }));
+        seenFhWords.add(k);
+      }
+    });
+
+    const delIds = store.deletedFromHerIds || {};
+    const fhChallenges = [];
+    const seenChalIds = new Set();
+    [...(Array.isArray(fhBase.challenges) ? fhBase.challenges : []), ...store.savedChallenges].forEach((ch) => {
+      if (!ch || !ch.id || delIds[ch.id] || seenChalIds.has(ch.id)) return;
+      fhChallenges.push(clone(ch));
+      seenChalIds.add(ch.id);
+    });
+
+    const fhMistakes = [];
+    const seenMistIds = new Set();
+    [...(Array.isArray(fhBase.mistakes) ? fhBase.mistakes : []), ...store.savedMistakes].forEach((ms) => {
+      if (!ms || !ms.id || delIds[ms.id] || seenMistIds.has(ms.id)) return;
+      fhMistakes.push(clone(ms));
+      seenMistIds.add(ms.id);
     });
 
     const reading = clone(window.POLISH_HUB_READING);
@@ -262,6 +343,12 @@
       workbooks: profileBase.workbooks,
       lessons,
       vocab,
+      fromHer: {
+        lessons: fhLessons,
+        words: fhWords,
+        challenges: fhChallenges,
+        mistakes: fhMistakes
+      },
       passages: Array.isArray(reading.passages) ? reading.passages : [],
       grammarPatterns: Array.isArray(reading.grammarPatterns) ? reading.grammarPatterns : [],
       a2Test: Array.isArray(reading.a2Test) ? reading.a2Test : [],
@@ -278,7 +365,7 @@
     subtab: {
       study: "lessons",
       practice: "blank",
-      together: "daily5",
+      together: "fromher",
       progress: "test"
     },
     category: "All",
@@ -387,7 +474,7 @@
 
   function updateDirtyIndicators() {
     const df = store.dirtyFlags || {};
-    const anyDirty = Boolean(df.lessons || df.vocab || df.profile);
+    const anyDirty = Boolean(df.lessons || df.vocab || df.profile || df.fromher);
     document.getElementById("unsaved-tab-dot")?.classList.toggle("hidden", !anyDirty);
     document.querySelectorAll("[data-dot]").forEach((el) => {
       const k = el.dataset.dot;
@@ -707,6 +794,7 @@
       scramble: ["practice", "scramble"],
       cases: ["practice", "cases"],
       together: ["together", null],
+      fromher: ["together", "fromher"],
       daily5: ["together", "daily5"],
       mistake: ["together", "mistake"],
       journal: ["together", "journal"],
@@ -1683,17 +1771,28 @@
   }
 
   // ── 14. BUILDER, CONTRIBUTION MODE, PATCH & SPLIT EXPORT ───────────────────
-  function renderBuilderSelects() {
+  function renderBuilderSelects(preferredLessonId = null) {
     const lCat = document.getElementById("new-l-cat");
+    const prevCat = lCat.value;
     const cats = [...new Set([...DATA.categories, ...DATA.lessons.map((l) => l.category)])];
     lCat.innerHTML = cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    if (prevCat && cats.includes(prevCat)) lCat.value = prevCat;
 
     const sLesson = document.getElementById("new-s-lesson");
-    sLesson.innerHTML = DATA.lessons.map((l) =>
-      `<option value="${esc(l.id)}">Lesson ${esc(l.number)} — ${esc(l.title)}</option>`
-    ).join("");
+    const keepId = preferredLessonId || sLesson.value;
+    const lessonPool = ui.gfMode ? DATA.fromHer.lessons : DATA.lessons;
+    if (lessonPool.length) {
+      sLesson.innerHTML = lessonPool.map((l) =>
+        `<option value="${esc(l.id)}">${ui.gfMode ? "💌 " : ""}Lesson ${esc(l.number)} — ${esc(l.title)}</option>`
+      ).join("");
+      if (keepId && lessonPool.some((l) => l.id === keepId)) {
+        sLesson.value = keepId;
+      }
+    } else {
+      sLesson.innerHTML = `<option value="">Create a From Her lesson first →</option>`;
+    }
 
-    const vCats = [...new Set(DATA.vocab.map((v) => v.category))];
+    const vCats = [...new Set([...DATA.vocab.map((v) => v.category), ...DATA.fromHer.words.map((v) => v.category)])];
     document.getElementById("vocab-cat-list").innerHTML = vCats.map((c) => `<option value="${esc(c)}"></option>`).join("");
 
     const banner = document.getElementById("contribution-banner");
@@ -1702,6 +1801,10 @@
       document.getElementById("new-l-source").value = "gf";
       document.getElementById("new-w-source").value = "gf";
       document.getElementById("new-s-source").value = "gf";
+    } else {
+      if (document.getElementById("new-l-source").value === "gf") document.getElementById("new-l-source").value = "notebook";
+      if (document.getElementById("new-w-source").value === "gf") document.getElementById("new-w-source").value = "notebook";
+      if (document.getElementById("new-s-source").value === "gf") document.getElementById("new-s-source").value = "notebook";
     }
   }
 
@@ -2376,13 +2479,31 @@
     const title = document.getElementById("new-l-title").value.trim();
     const englishTitle = document.getElementById("new-l-en").value.trim();
     const category = document.getElementById("new-l-cat").value;
-    const source = document.getElementById("new-l-source").value;
+    const source = ui.gfMode ? "gf" : document.getElementById("new-l-source").value;
     const krokUnit = document.getElementById("new-l-krok").value.trim();
     const note = document.getElementById("new-l-note").value.trim();
     const sentences = parseBatchSentences(document.getElementById("new-l-batch").value);
     if (!title || !englishTitle) return;
 
-    const maxNum = Math.floor(Math.max(10, ...DATA.lessons.map((l) => Number(l.number) || 0)));
+    const isFromHer = ui.gfMode || source === "gf";
+    if (isFromHer) {
+      const nextNum = DATA.fromHer.lessons.length + 1;
+      const id = `gf-${slugify(title).slice(0, 14)}-${Date.now().toString(36).slice(-4)}`;
+      const lessonObj = { id, number: nextNum, title, englishTitle, category, source: "gf", sentences, notes: note ? [note] : [] };
+      if (krokUnit) lessonObj.krokUnit = krokUnit;
+      store.addedFromHerLessons.push(lessonObj);
+      store.dirtyFlags.fromher = true;
+      saveStore();
+      e.target.reset();
+      document.getElementById("batch-preview").textContent = "0 sentences detected";
+      refreshAll();
+      renderBuilderSelects(id);
+      document.getElementById("sync-status").textContent = `Created From Her Lesson ${nextNum}: "${title}" (${sentences.length} items) — saved in Together → From Her.`;
+      showToast(`Saved "${title}" to Together → From Her!`);
+      return;
+    }
+
+    const maxNum = Math.floor(Math.max(20, ...DATA.lessons.map((l) => Number(l.number) || 0)));
     const nextNum = maxNum + 1;
     const id = `lesson-${nextNum}-${slugify(title).slice(0, 12)}`;
     const lessonObj = { id, number: nextNum, title, englishTitle, category, source, sentences, notes: note ? [note] : [] };
@@ -2395,6 +2516,7 @@
     document.getElementById("batch-preview").textContent = "0 sentences detected";
     ui.activeLessonId = id;
     refreshAll();
+    renderBuilderSelects(id);
     document.getElementById("sync-status").textContent = `Created Lesson ${nextNum}: "${title}" (${sentences.length} sentences).`;
     showToast(`Created Lesson ${nextNum}!`);
   });
@@ -2404,7 +2526,7 @@
     const pl = document.getElementById("new-w-pl").value.trim();
     const en = document.getElementById("new-w-en").value.trim();
     const category = document.getElementById("new-w-cat").value.trim();
-    const source = document.getElementById("new-w-source").value;
+    const source = ui.gfMode ? "gf" : document.getElementById("new-w-source").value;
     const root = document.getElementById("new-w-root").value.trim();
     const rootFamily = document.getElementById("new-w-rf").value.trim();
     const krokUnit = document.getElementById("new-w-krok").value.trim();
@@ -2414,6 +2536,23 @@
     if (root) word.root = root;
     if (rootFamily) word.rootFamily = rootFamily;
     if (krokUnit) word.krokUnit = krokUnit;
+
+    const isFromHer = ui.gfMode || source === "gf";
+    if (isFromHer) {
+      if (DATA.fromHer.words.some((v) => wordKey(v) === wordKey(word))) {
+        document.getElementById("sync-status").textContent = `"${pl}" is already in Together → From Her.`;
+        showToast(`"${pl}" already in From Her.`);
+        return;
+      }
+      store.addedFromHerWords.push(word);
+      store.dirtyFlags.fromher = true;
+      saveStore();
+      e.target.reset();
+      refreshAll();
+      document.getElementById("sync-status").textContent = `Added "${pl}" → "${en}" to Together → From Her.`;
+      showToast(`Added "${pl}" to From Her!`);
+      return;
+    }
 
     if (DATA.vocab.some((v) => wordKey(v) === wordKey(word))) {
       document.getElementById("sync-status").textContent = `"${pl}" is already in your Vocab Bank.`;
@@ -2435,10 +2574,39 @@
     const lessonId = document.getElementById("new-s-lesson").value;
     const pl = document.getElementById("new-s-pl").value.trim();
     const en = document.getElementById("new-s-en").value.trim();
-    const source = document.getElementById("new-s-source").value;
+    const source = ui.gfMode ? "gf" : document.getElementById("new-s-source").value;
     const pattern = document.getElementById("new-s-pattern").value.trim();
     const note = document.getElementById("new-s-note").value.trim();
-    if (!pl || !en) return;
+    if (!lessonId || !pl || !en) {
+      if (!lessonId) showToast("Create a lesson first before adding items.");
+      return;
+    }
+
+    const isFromHer = ui.gfMode || source === "gf" || DATA.fromHer.lessons.some((l) => l.id === lessonId);
+    if (isFromHer) {
+      const target = DATA.fromHer.lessons.find((l) => l.id === lessonId);
+      if (!target) {
+        showToast("Select one of Her Lessons first.");
+        return;
+      }
+      if (target.sentences.some((s) => norm(s.pl) === norm(pl) && norm(s.en) === norm(en))) {
+        document.getElementById("sync-status").textContent = "That item is already in this From Her lesson.";
+        showToast("Item already exists.");
+        return;
+      }
+      const sent = { lessonId, pl, en, source: "gf" };
+      if (pattern) sent.patterns = [pattern];
+      if (note) sent.note = note;
+      store.addedFromHerSentences.push(sent);
+      store.dirtyFlags.fromher = true;
+      saveStore();
+      e.target.reset();
+      refreshAll();
+      renderBuilderSelects(lessonId);
+      document.getElementById("sync-status").textContent = `Added "${pl}" to Together → From Her (${target.title}).`;
+      showToast(`Added to ${target.title}!`);
+      return;
+    }
 
     const target = DATA.lessons.find((l) => l.id === lessonId);
     if (target && target.sentences.some((s) => norm(s.pl) === norm(pl) && norm(s.en) === norm(en))) {
@@ -2456,24 +2624,31 @@
     saveStore();
     e.target.reset();
     refreshAll();
-    document.getElementById("sync-status").textContent = `Added sentence to ${lessonId}.`;
+    renderBuilderSelects(lessonId);
+    document.getElementById("sync-status").textContent = `Added sentence to ${target ? target.title : lessonId}.`;
     showToast("Sentence added!");
   });
 
-  // Sync: Export / Import JSON Patch
+  // Sync: Export / Import JSON Patch (includes From Her additions!)
   document.getElementById("export-patch-btn").addEventListener("click", () => {
     const patch = {
       type: "polish-hub-patch",
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       addedLessons: store.addedLessons,
       addedWords: store.addedWords,
-      addedSentences: store.addedSentences
+      addedSentences: store.addedSentences,
+      addedFromHerLessons: store.addedFromHerLessons,
+      addedFromHerWords: store.addedFromHerWords,
+      addedFromHerSentences: store.addedFromHerSentences,
+      savedChallenges: store.savedChallenges,
+      savedMistakes: store.savedMistakes
     };
     const dateStamp = localDateStr();
     downloadFile(`polish-hub-patch-${dateStamp}.json`, JSON.stringify(patch, null, 2), "application/json");
+    const fhCount = patch.addedFromHerLessons.length + patch.addedFromHerWords.length + patch.addedFromHerSentences.length + patch.savedChallenges.length + patch.savedMistakes.length;
     document.getElementById("sync-status").textContent =
-      `Exported patch: ${patch.addedLessons.length} lesson(s), ${patch.addedWords.length} word(s), ${patch.addedSentences.length} sentence(s).`;
+      `Exported patch: ${patch.addedLessons.length} lesson(s), ${patch.addedWords.length} word(s), ${patch.addedSentences.length} sentence(s), ${fhCount} From Her item(s).`;
   });
 
   document.getElementById("import-patch-input").addEventListener("change", (e) => {
@@ -2484,22 +2659,35 @@
       try {
         const patch = JSON.parse(String(reader.result));
         if (!patch || typeof patch !== "object") throw new Error("Invalid patch format");
-        let lAdded = 0, wAdded = 0, sAdded = 0;
+        let lAdded = 0, wAdded = 0, sAdded = 0, fhAdded = 0;
 
         (patch.addedLessons || []).forEach((nl) => {
-          if (nl && nl.id && !DATA.lessons.some((l) => l.id === nl.id) && !store.addedLessons.some((l) => l.id === nl.id)) {
+          if (!nl || !nl.id) return;
+          if (nl.source === "gf") {
+            if (!DATA.fromHer.lessons.some((l) => l.id === nl.id) && !store.addedFromHerLessons.some((l) => l.id === nl.id)) {
+              store.addedFromHerLessons.push(nl);
+              fhAdded++;
+            }
+          } else if (!DATA.lessons.some((l) => l.id === nl.id) && !store.addedLessons.some((l) => l.id === nl.id)) {
             store.addedLessons.push(nl);
             lAdded++;
           }
         });
         (patch.addedWords || []).forEach((nw) => {
-          if (nw && nw.pl && nw.en && !DATA.vocab.some((v) => wordKey(v) === wordKey(nw))) {
+          if (!nw || !nw.pl || !nw.en) return;
+          if (nw.source === "gf") {
+            if (!DATA.fromHer.words.some((v) => wordKey(v) === wordKey(nw))) {
+              store.addedFromHerWords.push(nw);
+              fhAdded++;
+            }
+          } else if (!DATA.vocab.some((v) => wordKey(v) === wordKey(nw))) {
             store.addedWords.push(nw);
             wAdded++;
           }
         });
         (patch.addedSentences || []).forEach((ns) => {
           if (!ns || !ns.lessonId || !ns.pl || !ns.en) return;
+          if (ns.source === "gf") return;
           const target = DATA.lessons.find((l) => l.id === ns.lessonId);
           const dupInBase = target && target.sentences.some((s) => norm(s.pl) === norm(ns.pl) && norm(s.en) === norm(ns.en));
           const dupInStore = store.addedSentences.some((s) => s.lessonId === ns.lessonId && norm(s.pl) === norm(ns.pl) && norm(s.en) === norm(ns.en));
@@ -2509,11 +2697,46 @@
           }
         });
 
+        // V4 From Her patch fields
+        (patch.addedFromHerLessons || []).forEach((nl) => {
+          if (nl && nl.id && !DATA.fromHer.lessons.some((l) => l.id === nl.id) && !store.addedFromHerLessons.some((l) => l.id === nl.id)) {
+            store.addedFromHerLessons.push(nl);
+            fhAdded++;
+          }
+        });
+        (patch.addedFromHerWords || []).forEach((nw) => {
+          if (nw && nw.pl && nw.en && !DATA.fromHer.words.some((v) => wordKey(v) === wordKey(nw))) {
+            store.addedFromHerWords.push(nw);
+            fhAdded++;
+          }
+        });
+        (patch.addedFromHerSentences || []).forEach((ns) => {
+          if (!ns || !ns.lessonId || !ns.pl || !ns.en) return;
+          const dupInStore = store.addedFromHerSentences.some((s) => s.lessonId === ns.lessonId && norm(s.pl) === norm(ns.pl) && norm(s.en) === norm(ns.en));
+          if (!dupInStore) {
+            store.addedFromHerSentences.push(ns);
+            fhAdded++;
+          }
+        });
+        (patch.savedChallenges || []).forEach((ch) => {
+          if (ch && ch.id && !DATA.fromHer.challenges.some((x) => x.id === ch.id)) {
+            store.savedChallenges.push(ch);
+            fhAdded++;
+          }
+        });
+        (patch.savedMistakes || []).forEach((ms) => {
+          if (ms && ms.id && !DATA.fromHer.mistakes.some((x) => x.id === ms.id)) {
+            store.savedMistakes.push(ms);
+            fhAdded++;
+          }
+        });
+
         if (lAdded || sAdded) store.dirtyFlags.lessons = true;
         if (wAdded) store.dirtyFlags.vocab = true;
+        if (fhAdded) store.dirtyFlags.fromher = true;
         saveStore();
         refreshAll();
-        const msg = `Merged patch: +${lAdded} lesson(s), +${wAdded} word(s), +${sAdded} sentence(s).`;
+        const msg = `Merged patch: +${lAdded} lesson(s), +${wAdded} word(s), +${sAdded} sentence(s), +${fhAdded} From Her item(s).`;
         document.getElementById("sync-status").textContent = msg;
         showToast(msg);
       } catch (err) {
@@ -2547,6 +2770,15 @@
 
   document.getElementById("export-profile-btn").addEventListener("click", downloadProfileJs);
 
+  document.getElementById("export-fromher-btn").addEventListener("click", () => {
+    exportJsModule("fromher.js", "POLISH_HUB_FROM_HER", DATA.fromHer);
+    store.dirtyFlags.fromher = false;
+    saveStore();
+    updateDirtyIndicators();
+    document.getElementById("sync-status").textContent = "Downloaded updated fromher.js.";
+    showToast("Downloaded fromher.js — upload to GitHub to save permanently.");
+  });
+
   document.getElementById("reset-local-btn").addEventListener("click", () => {
     if (!confirm("Clear locally saved words, lessons, sentences, profile edits, and flags in this browser? Download your updated JS files or patch first.")) return;
     localStorage.removeItem(STORAGE_KEY_V3);
@@ -2556,14 +2788,76 @@
     showToast("Cleared browser additions.");
   });
 
+  function saveFromHerChallenge(title, items) {
+    if (!items || !items.length) return false;
+    const id = `ch-${slugify(title).slice(0, 14)}-${Date.now().toString(36).slice(-4)}`;
+    store.savedChallenges.push({
+      id,
+      title: String(title || "Her Daily 5").trim(),
+      savedAt: localDateStr(),
+      items: items.map((it) => ({ pl: it.pl, en: it.en }))
+    });
+    store.dirtyFlags.fromher = true;
+    saveStore();
+    refreshAll();
+    showToast("Saved challenge to Together → From Her!");
+    return true;
+  }
+
+  function saveFromHerMistake(title, items) {
+    if (!items || !items.length) return false;
+    const id = `ms-${slugify(title).slice(0, 14)}-${Date.now().toString(36).slice(-4)}`;
+    store.savedMistakes.push({
+      id,
+      title: String(title || "Spot the Mistake").trim(),
+      savedAt: localDateStr(),
+      items: items.map((it) => ({
+        sentence: it.sentence,
+        wrongIndex: it.wrongIndex,
+        fix: it.fix,
+        en: it.en || "",
+        explain: it.explain || ""
+      }))
+    });
+    store.dirtyFlags.fromher = true;
+    saveStore();
+    refreshAll();
+    showToast("Saved mistake set to Together → From Her!");
+    return true;
+  }
+
+  function deleteFromHerSaved(id) {
+    if (!id) return;
+    store.deletedFromHerIds[id] = true;
+    store.savedChallenges = store.savedChallenges.filter((x) => x.id !== id);
+    store.savedMistakes = store.savedMistakes.filter((x) => x.id !== id);
+    store.dirtyFlags.fromher = true;
+    saveStore();
+    refreshAll();
+    showToast("Removed from From Her.");
+  }
+
+  function launchCards(customList, label = "Custom Set") {
+    if (!customList || !customList.length) {
+      showToast("No items to practice yet.");
+      return;
+    }
+    switchSection("practice", "cards", true);
+    buildCardDeck(customList);
+    showToast(`Loaded ${customList.length} card(s) from ${label}.`);
+  }
+
   // ── 16. PUBLIC API FOR activities.js ───────────────────────────────────────
   window.PolishHubAPI = {
     getData: () => DATA,
     getStore: () => store,
     saveStore,
+    refreshAll,
     logStudyAction,
     speakTTS,
     stopAudio,
+    startLessonShadowing,
+    isShadowing: () => isShadowing,
     showToast,
     copyText,
     esc,
@@ -2577,6 +2871,10 @@
     switchSection,
     updateHash,
     applyHashRoute,
+    launchCards,
+    saveFromHerChallenge,
+    saveFromHerMistake,
+    deleteFromHerSaved,
     onSubtab: (subName, fn) => { subtabHooks[subName] = fn; },
     onHash: (fn) => { hashHooks.push(fn); },
     onRefresh: (fn) => { refreshHooks.push(fn); }

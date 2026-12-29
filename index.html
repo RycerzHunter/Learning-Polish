@@ -254,12 +254,17 @@
     <!-- ══════════════════════════════════════════════════════════════════════ -->
     <section id="tab-together" class="tab-panel">
       <div class="subtab-row" role="tablist" aria-label="Together & writing activities">
-        <button type="button" class="subtab-btn active" data-parent="together" data-subtab="daily5">Her Daily 5</button>
+        <button type="button" class="subtab-btn active" data-parent="together" data-subtab="fromher">💌 From Her</button>
+        <button type="button" class="subtab-btn" data-parent="together" data-subtab="daily5">Her Daily 5</button>
         <button type="button" class="subtab-btn" data-parent="together" data-subtab="mistake">Spot the Mistake</button>
         <button type="button" class="subtab-btn" data-parent="together" data-subtab="journal">3-Sentence Journal</button>
       </div>
 
-      <div id="sub-daily5" class="sub-panel">
+      <div id="sub-fromher" class="sub-panel">
+        <div id="fromher-root"></div>
+      </div>
+
+      <div id="sub-daily5" class="sub-panel hidden">
         <div id="daily5-root"></div>
       </div>
 
@@ -386,7 +391,7 @@
         <div class="card-header-row">
           <div>
             <h3>Girlfriend / Teacher Contribution Mode</h3>
-            <p class="helper-text">When turned on, every word, sentence, or lesson you add is automatically tagged <strong>From Her</strong> (<code>source: "gf"</code>). Export a small JSON patch file to merge her additions safely.</p>
+            <p class="helper-text">When turned on, every lesson, sentence, or word you add goes <strong>exclusively into Together → From Her</strong> (never mixing into your 20 core lessons or main Vocab Bank). Export a patch or <code>fromher.js</code> to save.</p>
           </div>
           <label class="switch-label">
             <input type="checkbox" id="gf-mode-toggle" />
@@ -499,6 +504,7 @@
               <button type="button" id="export-lessons-btn" class="btn">Download lessons.js <span class="unsaved-dot hidden" data-dot="lessons">●</span></button>
               <button type="button" id="export-vocab-btn" class="btn">Download vocab.js <span class="unsaved-dot hidden" data-dot="vocab">●</span></button>
               <button type="button" id="export-profile-btn" class="btn">Download profile.js <span class="unsaved-dot hidden" data-dot="profile">●</span></button>
+              <button type="button" id="export-fromher-btn" class="btn">Download fromher.js <span class="unsaved-dot hidden" data-dot="fromher">●</span></button>
             </div>
           </div>
 
@@ -527,6 +533,7 @@
   <script src="lessons.js"></script>
   <script src="vocab.js"></script>
   <script src="reading.js"></script>
+  <script src="fromher.js"></script>
   <script src="app.js"></script>
   <script src="activities.js"></script>
 </body>

@@ -1275,3 +1275,45 @@ body.dark .toast { background: #f3efe9; color: #1c1917; }
     display: none !important;
   }
 }
+
+/* ── V6 Additions: Together -> From Her Space ── */
+.fh-hero {
+  border-left: 4px solid var(--gf);
+  background: var(--surface);
+}
+.fh-pills {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+.fh-pill {
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fh-pill:hover { border-color: var(--gf); color: var(--gf); }
+.fh-pill.active { background: var(--gf); border-color: var(--gf); color: #fff; }
+
+.saved-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+.saved-item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gf);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+}

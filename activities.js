@@ -641,6 +641,7 @@
             <p style="font-size:1.1rem;font-weight:700;margin:0.3rem 0;">Score: ${d5.playRight} / ${total} (${pct}%)</p>
             <div class="btn-row" style="margin-top:0.6rem;">
               <button type="button" class="btn btn-primary" id="d5-copy-result-btn">Copy Result to Send Her</button>
+              <button type="button" class="btn btn-sm" id="d5-save-active-btn">★ Save to From Her</button>
               <button type="button" class="btn btn-sm" id="d5-replay-btn">Play Again</button>
               <button type="button" class="btn btn-sm" id="d5-exit-play-btn">Back to Creator</button>
             </div>
@@ -698,6 +699,7 @@
                 <option value="type" ${d5.playMode === "type" ? "selected" : ""}>Type Polish</option>
                 <option value="flip" ${d5.playMode === "flip" ? "selected" : ""}>Flip &amp; Self-Check</option>
               </select>
+              <button type="button" class="btn btn-sm" id="d5-save-active-btn" title="Bookmark this challenge in Together → From Her">★ Save</button>
               <button type="button" class="btn btn-sm" id="d5-exit-play-btn">Exit</button>
             </div>
           </div>
@@ -749,6 +751,7 @@
           <div class="btn-row" style="margin-top:0.75rem;">
             <button type="button" class="btn btn-primary" id="d5-make-link-btn" ${!d5.draftItems.length ? "disabled" : ""}>Generate &amp; Copy Link</button>
             <button type="button" class="btn" id="d5-preview-btn" ${!d5.draftItems.length ? "disabled" : ""}>Play Now</button>
+            <button type="button" class="btn btn-sm" id="d5-save-draft-btn" ${!d5.draftItems.length ? "disabled" : ""}>★ Save to From Her</button>
             <button type="button" class="btn btn-sm" id="d5-clear-draft-btn" ${!d5.draftItems.length ? "disabled" : ""}>Clear</button>
           </div>
           ${d5.shareUrl ? `
@@ -886,6 +889,7 @@
             <div class="btn-row" style="margin-top:0.7rem;">
               <button type="button" class="btn btn-primary" id="sm-make-link-btn" ${!sm.draftItems.length ? "disabled" : ""}>Generate &amp; Copy Link</button>
               <button type="button" class="btn" id="sm-preview-btn" ${!sm.draftItems.length ? "disabled" : ""}>Play This Set</button>
+              <button type="button" class="btn btn-sm" id="sm-save-draft-btn" ${!sm.draftItems.length ? "disabled" : ""}>★ Save to From Her</button>
               <button type="button" class="btn btn-sm" id="sm-clear-draft-btn" ${!sm.draftItems.length ? "disabled" : ""}>Clear</button>
             </div>
             ${sm.shareUrl ? `
@@ -921,6 +925,7 @@
           <p style="font-size:1.1rem;font-weight:700;">Score: ${sm.right} / ${sm.items.length} (${pct}%)</p>
           <div class="btn-row" style="justify-content:center;">
             <button type="button" class="btn btn-primary" id="sm-copy-result-btn">Copy Result to Send Her</button>
+            ${sm.title !== "Built-in A2 Grammar Traps" ? `<button type="button" class="btn btn-sm" id="sm-save-active-btn">★ Save to From Her</button>` : ""}
             <button type="button" class="btn" id="sm-replay-btn">Play Again</button>
           </div>
         </div>`;
@@ -969,7 +974,10 @@
     root.innerHTML = topBar + `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <span class="badge badge-gf">${API.esc(sm.title)}</span>
+          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span class="badge badge-gf">${API.esc(sm.title)}</span>
+            ${sm.title !== "Built-in A2 Grammar Traps" ? `<button type="button" class="btn btn-sm" id="sm-save-active-btn" title="Bookmark this mistake set in Together → From Her">★ Save to From Her</button>` : ""}
+          </div>
           <span class="en-sub"><strong>Sentence ${sm.idx + 1} / ${sm.items.length}</strong> · Score: ${sm.right}/${sm.idx + (sm.checked ? 1 : 0)}</span>
         </div>
         ${item.en ? `<div class="en-sub" style="margin-top:0.45rem;">Meaning: ${API.esc(item.en)}</div>` : ""}
@@ -1120,6 +1128,176 @@
         <h3>Saved Journal Entries (${entries.length})</h3>
         ${historyHtml}
       </div>`;
+  }
+
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // 7b. TOGETHER -> FROM HER SPACE (Her Lessons · Her Words · Saved Links)
+  // ══════════════════════════════════════════════════════════════════════════
+  const fh = {
+    view: "lessons", // "lessons" | "words" | "saved"
+    activeLessonId: ""
+  };
+
+  function renderFromHer() {
+    const root = document.getElementById("fromher-root");
+    if (!root) return;
+    const data = API.getData().fromHer || { lessons: [], words: [], challenges: [], mistakes: [] };
+    const lessons = data.lessons || [];
+    const words = data.words || [];
+    const savedTotal = (data.challenges || []).length + (data.mistakes || []).length;
+
+    if (lessons.length && !lessons.some((l) => l.id === fh.activeLessonId)) {
+      fh.activeLessonId = lessons[0].id;
+    }
+
+    const headerHtml = `
+      <div class="card fh-hero">
+        <div class="card-header-row">
+          <div>
+            <h2 style="margin-bottom:0.2rem;">💌 From Her</h2>
+            <p class="helper-text" style="margin-bottom:0;">
+              Dedicated space for lessons, vocabulary, and saved challenges from your partner — completely separate from your 20 core lessons and main Vocab Bank.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm" id="fh-open-builder-btn">+ Add in Builder (From Her Mode)</button>
+        </div>
+      </div>
+      <div class="fh-pills">
+        <button type="button" class="fh-pill ${fh.view === "lessons" ? "active" : ""}" data-fh-view="lessons">Her Lessons (${lessons.length})</button>
+        <button type="button" class="fh-pill ${fh.view === "words" ? "active" : ""}" data-fh-view="words">Her Words (${words.length})</button>
+        <button type="button" class="fh-pill ${fh.view === "saved" ? "active" : ""}" data-fh-view="saved">Saved Challenges &amp; Traps (${savedTotal})</button>
+      </div>`;
+
+    let bodyHtml = "";
+
+    if (fh.view === "lessons") {
+      if (!lessons.length) {
+        bodyHtml = `<div class="card empty-state">No lessons from her yet. Toggle <strong>From Her Mode</strong> ON in Builder &amp; Sync to create one!</div>`;
+      } else {
+        const active = lessons.find((l) => l.id === fh.activeLessonId) || lessons[0];
+        const sidebarHtml = lessons.map((l) => `
+          <div class="lesson-nav-row ${l.id === active.id ? "active" : ""}">
+            <button type="button" class="lesson-nav-btn" data-fh-lesson="${API.esc(l.id)}">
+              <span class="ln-num">Lesson ${API.esc(l.number)} · ${l.sentences.length} items</span>
+              <span class="ln-title">${API.esc(l.title)}</span>
+              <span class="ln-en">${API.esc(l.englishTitle || "")}</span>
+            </button>
+          </div>`).join("");
+
+        const rowsHtml = active.sentences.length
+          ? `<ul class="sentence-list">${active.sentences.map((s, idx) => `
+              <li class="sentence-item" data-sent-row="${API.esc(active.id)}::${idx}">
+                <span class="s-num">${idx + 1}.</span>
+                <div class="s-body">
+                  <div class="s-pl" data-pl-reveal>${API.esc(s.pl)}</div>
+                  <div class="s-en" data-en-reveal>${API.esc(s.en)}</div>
+                  ${s.note ? `<div class="s-origin">Note: ${API.esc(s.note)}</div>` : ""}
+                </div>
+                <div class="s-controls">
+                  <button type="button" class="audio-btn" data-speak-text="${API.esc(s.pl)}" title="Listen">🔊</button>
+                </div>
+              </li>`).join("")}</ul>`
+          : `<div class="empty-state">No items in this lesson yet.</div>`;
+
+        bodyHtml = `
+          <div class="lessons-layout">
+            <aside class="lesson-sidebar">${sidebarHtml}</aside>
+            <article class="lesson-view">
+              <div class="lesson-header">
+                <div>
+                  <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+                    <span class="badge badge-gf">From Her</span>
+                    ${active.krokUnit ? `<span class="badge badge-krok1">${API.esc(active.krokUnit)}</span>` : ""}
+                    <span class="badge">${active.sentences.length} items</span>
+                  </div>
+                  <h2>${API.esc(active.title)}</h2>
+                  <div class="en-sub">${API.esc(active.englishTitle || "")}</div>
+                </div>
+                <div class="lesson-actions">
+                  <button type="button" class="btn btn-sm btn-primary" id="fh-play-lesson-btn">${API.isShadowing() ? "■ Stop" : "▶ Play Lesson"}</button>
+                  <button type="button" class="btn btn-sm" id="fh-cards-lesson-btn">Flip Cards (This Lesson)</button>
+                  <button type="button" class="btn btn-sm" id="fh-copy-lesson-btn">Copy</button>
+                </div>
+              </div>
+              ${rowsHtml}
+            </article>
+          </div>`;
+      }
+    } else if (fh.view === "words") {
+      if (!words.length) {
+        bodyHtml = `<div class="card empty-state">No standalone words added in From Her Mode yet. Any words she adds with <strong>From Her Mode</strong> ON will appear right here.</div>`;
+      } else {
+        bodyHtml = `
+          <div class="vocab-summary-row">
+            <div class="vocab-summary">${words.length} word(s) from her</div>
+            <button type="button" class="btn btn-sm btn-primary" id="fh-cards-words-btn">Flip Cards (Her Words)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th>Polish</th>
+                  <th>English</th>
+                  <th>Category</th>
+                  <th>Unit / Root</th>
+                  <th class="col-actions">Audio</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${words.map((w) => `
+                  <tr>
+                    <td class="v-pl" data-pl-reveal>${API.esc(w.pl)}</td>
+                    <td class="v-en" data-en-reveal>${API.esc(w.en)}</td>
+                    <td>${API.esc(w.category || "—")}</td>
+                    <td>${API.esc(w.krokUnit || w.root || "—")}</td>
+                    <td><button type="button" class="audio-btn" data-speak-text="${API.esc(w.pl)}">🔊</button></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+    } else {
+      const chCards = (data.challenges || []).map((ch) => `
+        <div class="saved-item-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="badge badge-gf">Her Daily 5</span>
+              <span class="en-sub">${API.esc(ch.savedAt || "")}</span>
+            </div>
+            <h3 style="margin:0.4rem 0 0.2rem;">${API.esc(ch.title)}</h3>
+            <div class="en-sub">${(ch.items || []).length} item(s): ${API.esc((ch.items || []).slice(0, 3).map((x) => x.pl).join(", "))}${(ch.items || []).length > 3 ? "…" : ""}</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" data-fh-play-ch="${API.esc(ch.id)}">▶ Play</button>
+            <button type="button" class="btn btn-sm" data-fh-copy-ch="${API.esc(ch.id)}">Copy Link</button>
+            <button type="button" class="btn btn-sm" data-fh-del-saved="${API.esc(ch.id)}" title="Remove">×</button>
+          </div>
+        </div>`).join("");
+
+      const msCards = (data.mistakes || []).map((ms) => `
+        <div class="saved-item-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="badge badge-lesson10">Spot the Mistake</span>
+              <span class="en-sub">${API.esc(ms.savedAt || "")}</span>
+            </div>
+            <h3 style="margin:0.4rem 0 0.2rem;">${API.esc(ms.title)}</h3>
+            <div class="en-sub">${(ms.items || []).length} trap sentence(s)</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" data-fh-play-ms="${API.esc(ms.id)}">▶ Play</button>
+            <button type="button" class="btn btn-sm" data-fh-copy-ms="${API.esc(ms.id)}">Copy Link</button>
+            <button type="button" class="btn btn-sm" data-fh-del-saved="${API.esc(ms.id)}" title="Remove">×</button>
+          </div>
+        </div>`).join("");
+
+      bodyHtml = savedTotal
+        ? `<div class="saved-card-grid">${chCards}${msCards}</div>`
+        : `<div class="card empty-state">No saved challenges or mistake sets yet. When she sends you a <strong>Her Daily 5</strong> or <strong>Spot the Mistake</strong> link, click <strong>★ Save to From Her</strong> to keep it here permanently!</div>`;
+    }
+
+    root.innerHTML = headerHtml + bodyHtml;
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -1501,6 +1679,122 @@
     if (t.id === "sm-copy-url-btn" && sm.shareUrl) { API.copyText(sm.shareUrl, "Link copied!"); return; }
     if (t.id === "sm-preview-btn" && sm.draftItems.length) { loadCustomMistakes(sm.draftTitle, sm.draftItems); return; }
 
+    // ── Save to From Her buttons (Daily 5 & Spot the Mistake) ──
+    if (t.id === "d5-save-active-btn" && d5.active) {
+      API.saveFromHerChallenge(d5.active.title, d5.active.items);
+      return;
+    }
+    if (t.id === "d5-save-draft-btn" && d5.draftItems.length) {
+      API.saveFromHerChallenge(d5.draftTitle, d5.draftItems);
+      return;
+    }
+    if (t.id === "sm-save-active-btn" && sm.items.length) {
+      API.saveFromHerMistake(sm.title, sm.items);
+      return;
+    }
+    if (t.id === "sm-save-draft-btn" && sm.draftItems.length) {
+      API.saveFromHerMistake(sm.draftTitle, sm.draftItems);
+      return;
+    }
+
+    // ── Together -> From Her Space clicks ──
+    if (t.id === "fh-open-builder-btn") {
+      const toggle = document.getElementById("gf-mode-toggle");
+      if (toggle && !toggle.checked) {
+        toggle.checked = true;
+        toggle.dispatchEvent(new Event("change"));
+      }
+      API.switchSection("builder", null, true);
+      return;
+    }
+    const fhViewBtn = t.closest("[data-fh-view]");
+    if (fhViewBtn) {
+      fh.view = fhViewBtn.dataset.fhView;
+      renderFromHer();
+      return;
+    }
+    const fhLessonBtn = t.closest("[data-fh-lesson]");
+    if (fhLessonBtn) {
+      API.stopAudio();
+      fh.activeLessonId = fhLessonBtn.dataset.fhLesson;
+      renderFromHer();
+      return;
+    }
+    if (t.id === "fh-play-lesson-btn") {
+      const lessons = API.getData().fromHer?.lessons || [];
+      const active = lessons.find((l) => l.id === fh.activeLessonId);
+      if (active) {
+        API.startLessonShadowing(active, active.sentences.map((s, idx) => ({ s, idx })));
+        t.textContent = API.isShadowing() ? "■ Stop" : "▶ Play Lesson";
+      }
+      return;
+    }
+    if (t.id === "fh-cards-lesson-btn") {
+      const lessons = API.getData().fromHer?.lessons || [];
+      const active = lessons.find((l) => l.id === fh.activeLessonId);
+      if (active && active.sentences.length) {
+        const deck = active.sentences.map((s) => ({ pl: s.pl, en: s.en, category: active.title, source: "gf" }));
+        API.launchCards(deck, active.title);
+      }
+      return;
+    }
+    if (t.id === "fh-copy-lesson-btn") {
+      const lessons = API.getData().fromHer?.lessons || [];
+      const active = lessons.find((l) => l.id === fh.activeLessonId);
+      if (active) {
+        const lines = [`From Her — ${active.title} (${active.englishTitle || ""})`, ""];
+        active.sentences.forEach((s, i) => lines.push(`${i + 1}. ${s.pl} — ${s.en}`));
+        API.copyText(lines.join("\n"), `Copied ${active.sentences.length} items!`);
+      }
+      return;
+    }
+    if (t.id === "fh-cards-words-btn") {
+      const words = API.getData().fromHer?.words || [];
+      API.launchCards(words, "Her Words");
+      return;
+    }
+    const playCh = t.closest("[data-fh-play-ch]");
+    if (playCh) {
+      const ch = (API.getData().fromHer?.challenges || []).find((x) => x.id === playCh.dataset.fhPlayCh);
+      if (ch) {
+        API.switchSection("together", "daily5", true);
+        startDaily5Challenge(ch.title, ch.items);
+      }
+      return;
+    }
+    const copyCh = t.closest("[data-fh-copy-ch]");
+    if (copyCh) {
+      const ch = (API.getData().fromHer?.challenges || []).find((x) => x.id === copyCh.dataset.fhCopyCh);
+      if (ch) {
+        const url = buildShareUrl("challenge", { t: ch.title, i: ch.items.map((x) => [x.pl, x.en]) });
+        API.copyText(url, "Challenge link copied!");
+      }
+      return;
+    }
+    const playMs = t.closest("[data-fh-play-ms]");
+    if (playMs) {
+      const ms = (API.getData().fromHer?.mistakes || []).find((x) => x.id === playMs.dataset.fhPlayMs);
+      if (ms) {
+        API.switchSection("together", "mistake", true);
+        loadCustomMistakes(ms.title, ms.items);
+      }
+      return;
+    }
+    const copyMs = t.closest("[data-fh-copy-ms]");
+    if (copyMs) {
+      const ms = (API.getData().fromHer?.mistakes || []).find((x) => x.id === copyMs.dataset.fhCopyMs);
+      if (ms) {
+        const url = buildShareUrl("mistake", { t: ms.title, i: ms.items.map((x) => [x.sentence, x.wrongIndex, x.fix, x.en || "", x.explain || ""]) });
+        API.copyText(url, "Mistake challenge link copied!");
+      }
+      return;
+    }
+    const delSaved = t.closest("[data-fh-del-saved]");
+    if (delSaved) {
+      API.deleteFromHerSaved(delSaved.dataset.fhDelSaved);
+      return;
+    }
+
     // ── 3-Sentence Journal clicks ──
     if (t.id === "jrn-deal-btn") { dealJournalWords(); return; }
     const jrnReroll = t.closest("[data-jrn-reroll]");
@@ -1564,6 +1858,7 @@
   API.onSubtab("dictation", () => { if (!dict.current) loadNewDictation(false); else renderDictation(); });
   API.onSubtab("scramble", () => { if (!scr.current) loadNewScramble(); else renderScramble(); });
   API.onSubtab("cases", () => { if (!cs.items.length) startCaseSprint(cs.selectedId); else renderCaseSprints(); });
+  API.onSubtab("fromher", () => renderFromHer());
   API.onSubtab("daily5", () => renderDaily5());
   API.onSubtab("mistake", () => { if (!sm.items.length && sm.view === "play") loadBuiltInMistakes(); else renderMistake(); });
   API.onSubtab("journal", () => renderJournal());
@@ -1602,6 +1897,7 @@
   });
 
   API.onRefresh(() => {
+    if (document.getElementById("fromher-root")?.innerHTML) renderFromHer();
     if (document.getElementById("scramble-root")?.innerHTML) renderScramble();
     if (document.getElementById("wordbuilder-root")?.innerHTML) renderWordBuilder();
   });
