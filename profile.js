@@ -20,6 +20,8 @@ window.POLISH_HUB_PROFILE = {
     "Foundations & Identity",
     "Everyday Life",
     "Social & Relationships",
+    "School & Work",
+    "Life Maintenance",
     "Economics, Politics & Law",
     "Argumentation"
   ],

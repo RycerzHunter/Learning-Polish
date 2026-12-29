@@ -827,6 +827,104 @@ window.POLISH_HUB_READING = {
         "pl": "Czy zgadzasz się, że historia pomaga lepiej rozumieć dzisiejszą politykę?",
         "en": "Do you agree that history helps us better understand today's politics?"
       }
+    ],
+    "lesson-free-time": [
+      {
+        "pl": "Jaka jest dzisiaj pogoda i co najchętniej robisz w taki dzień?",
+        "en": "What's the weather like today and what do you most like doing on a day like this?"
+      },
+      {
+        "pl": "Którą porę roku w Polsce lubisz najbardziej, a której najmniej?",
+        "en": "Which season in Poland do you like the most, and which the least?"
+      },
+      {
+        "pl": "Opowiedz mi w trzech zdaniach, jak zwykle spędzasz wolny weekend.",
+        "en": "Tell me in three sentences how you usually spend a free weekend."
+      }
+    ],
+    "lesson-restaurant": [
+      {
+        "pl": "Zamów u mnie po polsku obiad, napój i deser — jestem kelnerką.",
+        "en": "Order lunch, a drink, and dessert from me in Polish — I'm the waitress."
+      },
+      {
+        "pl": "Jak grzecznie poprosisz o stolik przy oknie, rachunek i resztę na wynos?",
+        "en": "How do you politely ask for a window table, the bill, and leftovers to go?"
+      },
+      {
+        "pl": "Jakie polskie dania najbardziej ci smakują, a za czym nie przepadasz?",
+        "en": "Which Polish dishes do you enjoy most, and what are you not fond of?"
+      }
+    ],
+    "lesson-travel": [
+      {
+        "pl": "Kup u mnie bilet na pociąg do Krakowa i zapytaj o peron oraz opóźnienie.",
+        "en": "Buy a train ticket to Kraków from me and ask about the platform and delay."
+      },
+      {
+        "pl": "Wytłumacz mi po polsku, jak dojść z naszego mieszkania na najbliższy przystanek.",
+        "en": "Explain to me in Polish how to walk from our apartment to the nearest stop."
+      },
+      {
+        "pl": "Dokąd w Polsce chciałbyś pojechać pociągiem w następny długi weekend?",
+        "en": "Where in Poland would you like to take a train on the next long weekend?"
+      }
+    ],
+    "lesson-university": [
+      {
+        "pl": "Opowiedz po polsku, jakie zajęcia masz w tym semestrze i który przedmiot lubisz najbardziej.",
+        "en": "Tell me in Polish what classes you have this semester and which subject you like best."
+      },
+      {
+        "pl": "Zwróć się grzecznie do profesora i zapytaj o termin oddania pracy albo godziny konsultacji.",
+        "en": "Address a professor politely and ask about a paper deadline or office hours."
+      },
+      {
+        "pl": "Jak zwykle przygotowujesz się do trudnego egzaminu?",
+        "en": "How do you usually prepare for a difficult exam?"
+      }
+    ],
+    "lesson-work": [
+      {
+        "pl": "Opowiedz mi jak na rozmowie kwalifikacyjnej, w czym jesteś dobry i czego szukasz w pracy.",
+        "en": "Tell me as if in a job interview what you're good at and what you're looking for in a job."
+      },
+      {
+        "pl": "Wolisz pracę w biurze czy zdalną z domu? Uzasadnij w dwóch zdaniach.",
+        "en": "Do you prefer office work or remote work from home? Justify in two sentences."
+      },
+      {
+        "pl": "Jak grzecznie przełożysz spotkanie na jutro rano?",
+        "en": "How do you politely reschedule a meeting to tomorrow morning?"
+      }
+    ],
+    "lesson-admin": [
+      {
+        "pl": "Jestem urzędniczką — zapytaj o dokumenty potrzebne do karty pobytu i czas oczekiwania.",
+        "en": "I'm a clerk — ask about the documents needed for a residence card and the wait time."
+      },
+      {
+        "pl": "Zadzwoń do właściciela mieszkania i powiedz, że nie działa internet albo zepsuło się ogrzewanie.",
+        "en": "Call the landlord and say the internet isn't working or the heating broke."
+      },
+      {
+        "pl": "Co trzeba zrobić w Polsce, kiedy zgubisz kartę bankową albo chcesz nadać list polecony?",
+        "en": "What do you have to do in Poland when you lose a bank card or want to send a registered letter?"
+      }
+    ],
+    "lesson-doctor": [
+      {
+        "pl": "Jestem lekarzem — opisz dokładnie, co cię boli i od kiedy źle się czujesz.",
+        "en": "I'm the doctor — describe clearly what hurts and since when you've felt unwell."
+      },
+      {
+        "pl": "Jesteś w aptece: poproś o coś bez recepty na przeziębienie i zapytaj, jak brać tabletki.",
+        "en": "You're at the pharmacy: ask for something OTC for a cold and ask how to take the pills."
+      },
+      {
+        "pl": "Jaka jest różnica między „boli mnie głowa” a „bolą mnie plecy”?",
+        "en": "What is the difference between 'boli mnie głowa' and 'bolą mnie plecy'?"
+      }
     ]
   },
   "caseSprints": [
