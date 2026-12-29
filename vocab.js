@@ -880,6 +880,10 @@ window.POLISH_HUB_VOCAB = [
       {
         "form": "możliwość",
         "note": "opportunity / possibility (noun)"
+      },
+      {
+        "form": "mogę",
+        "note": "I can"
       }
     ]
   },
@@ -3486,7 +3490,13 @@ window.POLISH_HUB_VOCAB = [
     "en": "painting",
     "category": "Professions & Hobbies",
     "source": "krok1",
-    "krokUnit": "Krok 1 • Unit 5"
+    "krokUnit": "Krok 1 • Unit 5",
+    "variants": [
+      {
+        "form": "malować",
+        "note": "to paint (verb)"
+      }
+    ]
   },
   {
     "pl": "osiemdziesiąt",
@@ -3904,7 +3914,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "spacer",
     "en": "walk / stroll",
     "category": "Home, Places & Time",
-    "source": "inferred"
+    "source": "inferred",
+    "variants": [
+      {
+        "form": "spacerować",
+        "note": "to stroll / walk (verb)"
+      }
+    ]
   },
   {
     "pl": "zakupy",
@@ -4857,7 +4873,13 @@ window.POLISH_HUB_VOCAB = [
     "pl": "dyskusja",
     "en": "discussion",
     "category": "Communication & Ideas",
-    "source": "notebook"
+    "source": "notebook",
+    "variants": [
+      {
+        "form": "dyskutować",
+        "note": "to discuss (verb)"
+      }
+    ]
   },
   {
     "pl": "ciągle",
@@ -5054,5 +5076,67 @@ window.POLISH_HUB_VOCAB = [
         "note": "perf."
       }
     ]
+  },
+  {
+    "pl": "gospodarz",
+    "en": "host",
+    "category": "People & Family",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6",
+    "variants": [
+      {
+        "form": "gospodyni",
+        "note": "hostess (fem.)"
+      }
+    ]
+  },
+  {
+    "pl": "koszykówka",
+    "en": "basketball",
+    "category": "Professions & Hobbies",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "nudzić się",
+    "en": "to be bored",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "oczywiście",
+    "en": "of course",
+    "category": "Numbers & Connectors",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "pierogi",
+    "en": "dumplings",
+    "category": "Food & Traditions",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "podróżować",
+    "en": "to travel",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "szkoda",
+    "en": "shame / pity / damage",
+    "category": "Feelings & Life",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
+  },
+  {
+    "pl": "umieć",
+    "en": "to know how / be able to",
+    "category": "Verbs & Adjectives",
+    "source": "krok1",
+    "krokUnit": "Krok 1 • Unit 6"
   }
 ];

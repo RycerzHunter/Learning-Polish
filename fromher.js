@@ -1,235 +1,385 @@
 window.POLISH_HUB_FROM_HER = {
-  "lessons": [
+  "lessons": [],
+  "words": [
     {
-      "id": "gf-lekcja-6-z-p",
-      "number": 1,
-      "title": "Lekcja 6 z podręcznika",
-      "englishTitle": "Lesson 6 from the coursebook",
-      "category": "Everyday Life",
+      "pl": "nie bardzo",
+      "en": "not really",
+      "category": "Krok 1 • Lekcja 6",
       "krokUnit": "Krok 1 • Unit 6",
-      "source": "gf",
-      "sentences": [
-        {
-          "pl": "nie bardzo",
-          "en": "not really"
-        },
-        {
-          "pl": "tylko",
-          "en": "only"
-        },
-        {
-          "pl": "to szkoda",
-          "en": "what a shame"
-        },
-        {
-          "pl": "coś",
-          "en": "something"
-        },
-        {
-          "pl": "móc",
-          "en": "can"
-        },
-        {
-          "pl": "mogę",
-          "en": "I can"
-        },
-        {
-          "pl": "możesz",
-          "en": "you can / can you"
-        },
-        {
-          "pl": "jasne",
-          "en": "obviously"
-        },
-        {
-          "pl": "pewnie",
-          "en": "certainly"
-        },
-        {
-          "pl": "niespecjalnie",
-          "en": "not really"
-        },
-        {
-          "pl": "na przykład",
-          "en": "for example"
-        },
-        {
-          "pl": "na wakacjach",
-          "en": "on holiday"
-        },
-        {
-          "pl": "mój",
-          "en": "my"
-        },
-        {
-          "pl": "twój",
-          "en": "your"
-        },
-        {
-          "pl": "jego",
-          "en": "his"
-        },
-        {
-          "pl": "jej",
-          "en": "her"
-        },
-        {
-          "pl": "bo=ponieważ",
-          "en": "because"
-        },
-        {
-          "pl": "zdjęcia",
-          "en": "photographs"
-        },
-        {
-          "pl": "ryż",
-          "en": "rice"
-        },
-        {
-          "pl": "informacje",
-          "en": "information (plural)"
-        },
-        {
-          "pl": "informacja",
-          "en": "information (singular)"
-        },
-        {
-          "pl": "szukam informacji",
-          "en": "I'm looking for information"
-        },
-        {
-          "pl": "woleć",
-          "en": "prefer"
-        },
-        {
-          "pl": "wolę",
-          "en": "I prefer"
-        },
-        {
-          "pl": "woli",
-          "en": "he prefers"
-        },
-        {
-          "pl": "w Internecie",
-          "en": "on the Internet"
-        },
-        {
-          "pl": "nudzić się",
-          "en": "be bored"
-        },
-        {
-          "pl": "oglądać stare zdjęcia",
-          "en": "look at old photos"
-        },
-        {
-          "pl": "Nie mogę",
-          "en": "I can't"
-        },
-        {
-          "pl": "szwedzkie kryminały",
-          "en": "Swedish crime books"
-        },
-        {
-          "pl": "podróżować",
-          "en": "travel"
-        },
-        {
-          "pl": "zadanie",
-          "en": "task"
-        },
-        {
-          "pl": "po Europie",
-          "en": "around Europe"
-        },
-        {
-          "pl": "turysta",
-          "en": "tourist (male)"
-        },
-        {
-          "pl": "chodzić na spacer",
-          "en": "go for a walk (repeated action)"
-        },
-        {
-          "pl": "pójść/iść na spacer",
-          "en": "go for a walk (once)"
-        },
-        {
-          "pl": "serial",
-          "en": "TV series"
-        },
-        {
-          "pl": "kończyć",
-          "en": "finish"
-        },
-        {
-          "pl": "kanał",
-          "en": "channel"
-        },
-        {
-          "pl": "subskrybować",
-          "en": "subscribe"
-        },
-        {
-          "pl": "parkować",
-          "en": "to park"
-        },
-        {
-          "pl": "rezerwować",
-          "en": "to book"
-        },
-        {
-          "pl": "telefonować",
-          "en": "to phone"
-        },
-        {
-          "pl": "kolega",
-          "en": "a friend (male)"
-        },
-        {
-          "pl": "koleżanka",
-          "en": "a friend (female)"
-        },
-        {
-          "pl": "planować",
-          "en": "to plan"
-        },
-        {
-          "pl": "komentować",
-          "en": "to comment"
-        },
-        {
-          "pl": "kolekcjonować",
-          "en": "to collect"
-        },
-        {
-          "pl": "podróż",
-          "en": "journey"
-        },
-        {
-          "pl": "oglądać telewizję",
-          "en": "watch TV"
-        },
-        {
-          "pl": "teraz",
-          "en": "now"
-        },
-        {
-          "pl": "zadanie domowe",
-          "en": "homework task"
-        },
-        {
-          "pl": "praca domowa",
-          "en": "homework"
-        },
-        {
-          "pl": "studiować",
-          "en": "study (at university)"
-        }
-      ],
-      "notes": []
+      "source": "gf"
+    },
+    {
+      "pl": "tylko",
+      "en": "only",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "to szkoda",
+      "en": "what a shame",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "coś",
+      "en": "something",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "móc",
+      "en": "can",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "mogę",
+      "en": "I can",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "możesz",
+      "en": "you can / can you",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "jasne",
+      "en": "obviously",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "pewnie",
+      "en": "certainly",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "niespecjalnie",
+      "en": "not really",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "na przykład",
+      "en": "for example",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "na wakacjach",
+      "en": "on holiday",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "mój",
+      "en": "my",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "twój",
+      "en": "your",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "jego",
+      "en": "his",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "jej",
+      "en": "her",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "bo=ponieważ",
+      "en": "because",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "zdjęcia",
+      "en": "photographs",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "ryż",
+      "en": "rice",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "informacje",
+      "en": "information (plural)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "informacja",
+      "en": "information (singular)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "szukam informacji",
+      "en": "I'm looking for information",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "woleć",
+      "en": "prefer",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "wolę",
+      "en": "I prefer",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "woli",
+      "en": "he prefers",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "w Internecie",
+      "en": "on the Internet",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "nudzić się",
+      "en": "be bored",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "oglądać stare zdjęcia",
+      "en": "look at old photos",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "Nie mogę",
+      "en": "I can't",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "szwedzkie kryminały",
+      "en": "Swedish crime books",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "podróżować",
+      "en": "travel",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "zadanie",
+      "en": "task",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "po Europie",
+      "en": "around Europe",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "turysta",
+      "en": "tourist (male)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "chodzić na spacer",
+      "en": "go for a walk (repeated action)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "pójść/iść na spacer",
+      "en": "go for a walk (once)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "serial",
+      "en": "TV series",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "kończyć",
+      "en": "finish",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "kanał",
+      "en": "channel",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "subskrybować",
+      "en": "subscribe",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "parkować",
+      "en": "to park",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "rezerwować",
+      "en": "to book",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "telefonować",
+      "en": "to phone",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "kolega",
+      "en": "a friend (male)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "koleżanka",
+      "en": "a friend (female)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "planować",
+      "en": "to plan",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "komentować",
+      "en": "to comment",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "kolekcjonować",
+      "en": "to collect",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "podróż",
+      "en": "journey",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "oglądać telewizję",
+      "en": "watch TV",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "teraz",
+      "en": "now",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "zadanie domowe",
+      "en": "homework task",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "praca domowa",
+      "en": "homework",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
+    },
+    {
+      "pl": "studiować",
+      "en": "study (at university)",
+      "category": "Krok 1 • Lekcja 6",
+      "krokUnit": "Krok 1 • Unit 6",
+      "source": "gf"
     }
   ],
-  "words": [],
   "challenges": [],
   "mistakes": []
 };
